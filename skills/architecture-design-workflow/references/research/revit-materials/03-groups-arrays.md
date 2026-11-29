@@ -14,6 +14,12 @@
 4. 重复的是可跨项目调用的标准产品：优先 Loadable Family 的类型与复制。
 5. 重复对象需独立统计时，避免把它埋在不可共享的嵌套数组里。[S1][S2]
 
+| 机制 | 重复单位 | 主要关系 |
+|---|---|---|
+| Model Group | 多个项目元素组成的单元 | 各组实例关联；修改组内容会同步到其他实例。[S3] |
+| Array | 选中的一个或多个元素 | 沿直线或弧线生成实例，可按阵列整体编辑。[S4] |
+| Curtain Wall | 墙体立面系统 | 墙体由格网划分为面板，竖梃沿边界或格网布置。[S5] |
+
 ## Group：适合“同一套”，不适合“相似但不同”
 
 - Model Group 把多种模型元素作为一个可重复单元，适合标准客房、卫生间核心、重复户型家具布置。
@@ -47,8 +53,8 @@
 - Array 适合规则重复：固定数量、固定间距、最后一项定位、沿直线或弧线的构件。
 - 对象是标准的椅子、灯具、百叶或格栅时，先确保原对象是正确类别的单件族。
 - 项目中 Array 可快速布置，但复杂阵列会使局部编辑、统计和宿主关系变脆弱。
-- 族内 Array 可用数量参数控制，但应限制极值并充分 flex。
-- Autodesk 论坛案例表明，族内阵列对象在项目明细表的计数可能只表现为“阵列父族”，而不是内部每一件。[S1]
+- 族内 Array 可用数量参数控制；在目标 Revit 版本中测试参数范围和几何变化。
+- 族内重复件是否逐件出现在项目明细表，需结合嵌套族的共享设置和类别判断，并在目标项目中核验。[S1][S2]
 - 若每个重复件都必须出现在明细表中，优先放置独立实例，或使用共享嵌套并实测明细结果。[S1][S2]
 
 ## 项目 Array 的工作规则
@@ -63,7 +69,7 @@
 ## 族内 Array 的工作规则
 
 - 用参照平面定义第一件、最后一件和总体宽度，阵列对象全部锁在骨架上。
-- 数量参数应有合理下限；例如 1 或 2，而不是允许 0/负数导致失败。
+- Revit 2025 起，Family Editor 中的线性和径向 Array 支持数量为 0 或 1。[S6] 这项说明只适用于族编辑器；不要据此推断项目 Array 或旧版 Revit 族编辑器的行为。对旧版族文件按实际目标版本测试可用范围；负数也应单独验证，不将其笼统归为所有版本的失败条件。
 - 阵列与公式一起使用时，逐个测试数量、总长和最小间距。
 - 用实例控制数量只在每个放置位置确需不同数量时采用；否则类型参数更易管理。
 - 如果内部构件必须计量，查明共享设置与明细类别，不以视觉重复推断表中数量。[S1][S2]
@@ -117,11 +123,8 @@
 
 ## 课程作业建议
 
-- 先在一个小测试区验证 Group/Array/幕墙的修改和统计，再复制到全项目。
-- 作业中 Group 数量应少而明确；典型卫生间和重复客房通常已足够。
-- 重要的家具、门窗和幕墙面板，用明细表抽查数量，别只看三维视图。
-- 立面先用 Curtain Wall 做 80% 典型规则，剩余 20% 用局部替换解决。
-- 最后一天禁止把已稳定的成片独立构件强制 regroup；变更风险高于节省的点击。
+- 先用小范围真实构件检查：组实例编辑是否同步、项目阵列删改是否符合预期、族内阵列参数是否能 flex、幕墙格网/竖梃/面板是否按系统工作。
+- 对需要计量的家具、门窗和嵌套族，用相应明细表核对统计结果，不以视图中的可见数量代替。
 
 ## 交付前快速检查
 
@@ -145,9 +148,9 @@
 
 ## 来源
 
-- [S1 Autodesk Community：Revit Schedule of Array Items in Family（高赞已解决讨论）](https://forums.autodesk.com/t5/revit-architecture-forum/revit-schedule-of-array-items-in-family/td-p/6604539)
-- [S2 Autodesk Community：Create a flex table family with array tool（高赞已解决讨论）](https://forums.autodesk.com/t5/revit-architecture-forum/create-a-flex-table-family-with-array-tool/td-p/11818451)
-- [S3 Autodesk Help：Create a Profile Family（栏杆/竖梃 Profile Usage 与闭合轮廓）](https://help.autodesk.com/view/RVT/2024/ENU/?guid=GUID-0814CCA3-8FE4-48E2-9A21-33BB9DAAEAD2)
-- [S4 Autodesk Help：Family Editor Tools](https://help.autodesk.com/view/RVT/2026/ENU?guid=GUID-253B2300-35C2-4024-AB70-43E576CEA49C)
-- [S5 Autodesk Help：Creating Loadable Families](https://help.autodesk.com/view/RVT/2026/ENU?guid=GUID-81A12807-A549-4722-BD14-FEE16DAA747E)
-- [S6 Revit Pure：2022 年热门内容（公开提及高效族、阵列、公式和共享组件实践）](https://revitpure.com/blog/top-5-most-popular-posts-and-videos-of-2022)
+- [S1 Autodesk Help：About Scheduling Shared Components](https://help.autodesk.com/cloudhelp/2022/ENU/Revit-Model/files/GUID-47B43A68-AA39-4D6D-A833-613C1A29915B.htm)
+- [S2 Autodesk Help：About Nesting and Sharing Loadable Families](https://help.autodesk.com/cloudhelp/2022/ENU/RevitLT-Customize/files/GUID-377AA649-AE44-4F1E-A588-1C9590D005F4.htm)
+- [S3 Autodesk Help：Groups of Elements](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Model/files/GUID-52612B0F-43AA-47AF-A76C-BB0E3DD24E34.htm)
+- [S4 Autodesk Help：Arrays of Elements](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Model/files/GUID-4029D78F-BE9D-4802-88E9-2881561CDFBD.htm)
+- [S5 Autodesk Help：Curtain Wall Editing](https://help.autodesk.com/cloudhelp/2025/ENU/Revit-HaveYouTried/files/GUID-43DA0959-A541-459F-8370-C5149433FFB4.htm)
+- [S6 Autodesk Help：What's New in Revit 2025 — Arrays of 1 and 0 in Families](https://help.autodesk.com/cloudhelp/2025/ENU/Revit-WhatsNew/files/GUID-C81929D7-02CB-4BF7-A637-9B98EC9EB38B.htm)
