@@ -127,8 +127,11 @@ class ResourceTests(unittest.TestCase):
             cfg={'design_case_root':str(root/'design'),'workflow_repo':str(root/'repo'),
                  'engineering_catalog':str(root/'repo/knowledge/engineering-assets/catalog.json'),
                  'revit_database':str(root/'native/database/revit-assets.sqlite')}
-            a=command(cfg,'design','中庭',mode='lexical')
-            self.assertIn('baseline',a);self.assertIn('--keyword',a);self.assertNotIn('--query',a)
+            query = '博物馆入口与湖岸高差怎么衔接？'
+            a = command(cfg, 'design', query, mode='lexical')
+            self.assertEqual(a[a.index('--mode') + 1], 'lexical')
+            self.assertEqual(a[a.index('--query') + 1], query)
+            self.assertNotIn('--keyword', a)
             a=command(cfg,'engineering','切墙',software='revit')
             self.assertIn('--software',a);self.assertNotIn('collect-local',a)
             with self.assertRaises(ValueError):command(cfg,'revit','窗')

@@ -353,9 +353,9 @@ def execute(args):
                 'open': sum(counts[name] for name in OPEN_STATUSES), 'by_status': counts,
                 'lessons': len(state['lessons']), 'lessons_by_status': lessons}
     state = load(root)
-    root.mkdir(parents=True, exist_ok=True)
     if args.action == 'report':
         record = record_report(root, state, args)
+        root.mkdir(parents=True, exist_ok=True)
         save(path, state)
         query = ' '.join([record['user_text'], record['category'], ' '.join(record['tags'])])
         return {'feedback': record, 'similar': similar(state['feedback'], query, 3, record['id'])}
@@ -387,9 +387,11 @@ def execute(args):
         other = find(state, args.duplicate_of, 'FB')
         if record['id'] == other['id']:
             raise ValueError('A record cannot duplicate itself')
-        record['duplicate_of'] = other['id']
-        record['history'].append({'from': record['status'], 'to': record['status'],
-                                  'note': 'linked to ' + other['id'], 'at': now()})
+        if record.get('duplicate_of') != other['id']:
+            record['duplicate_of'] = other['id']
+            record['history'].append({'from': record['status'], 'to': record['status'],
+                                      'note': 'linked to ' + other['id'], 'at': now()})
+            save(path, state)
         return {'feedback': record}
     elif args.action == 'show':
         record = find(state, args.id, 'FB')

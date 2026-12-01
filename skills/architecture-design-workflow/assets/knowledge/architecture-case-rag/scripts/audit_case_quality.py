@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Report evidence gaps that conflict with the Case RAG quality-star definitions."""
+"""Report missing drawing kinds in the case image register."""
 
 from __future__ import annotations
 
@@ -15,20 +15,31 @@ DEFAULT_INDEX = RAG_ROOT / "index" / "cases.json"
 
 
 def audit(records: List[Dict[str, Any]]) -> Dict[str, Any]:
-    """Flag ratings whose registered image evidence falls below the published threshold."""
+    """Check registered image kinds and links against the case rating guide."""
     issues = []
     for record in records:
         if str(record.get("quality", "")).count("★") < 4:
             continue
-        kinds = {str(image.get("kind", "")) for image in record.get("images", []) if isinstance(image, dict)}
-        site_plan = any("site-plan" in kind or "site_plan" in kind for kind in kinds)
-        plan = any("plan" in kind for kind in kinds)
-        section = any("section" in kind for kind in kinds)
-        photo = any("photo" in kind for kind in kinds)
+        kinds = {
+            str(image.get("kind", ""))
+            for image in record.get("images") or []
+            if isinstance(image, dict) and isinstance(image.get("url"), str) and image["url"].strip()
+        }
+        normalized_kinds = {kind.strip().lower().replace("_", "-") for kind in kinds}
+        site_plan = "site-plan" in normalized_kinds
+        plan = any(
+            kind == "plan"
+            or kind == "floor-plan"
+            or (kind.startswith("plan-") and not {"roof", "site", "location"}.intersection(kind.split("-")))
+            for kind in normalized_kinds
+        )
+        section = any(
+            (kind == "section" or kind.startswith("section-"))
+            and not {"detail", "perspective", "sketch", "model"}.intersection(kind.split("-"))
+            for kind in normalized_kinds
+        )
+        photo = any("photo" in kind for kind in normalized_kinds)
         stars = str(record.get("quality", "")).count("★")
-        # A four-star case is allowed to support spatial transfer only if the
-        # registered source evidence includes a plan, a section and a photo.
-        # This is a warning queue, never an automatic star downgrade.
         required = {"plan": plan, "section": section, "photo": photo}
         if stars >= 5:
             required = {"site-plan": site_plan, **required, "photo": photo}
@@ -38,7 +49,11 @@ def audit(records: List[Dict[str, Any]]) -> Dict[str, Any]:
                 "missing": [name for name, present in required.items() if not present],
                 "image_kinds": sorted(kinds),
             })
-    return {"four_star_or_higher": sum(str(item.get("quality", "")).count("★") >= 4 for item in records), "issues": issues}
+    return {
+        "four_star_or_higher": sum(str(item.get("quality", "")).count("★") >= 4 for item in records),
+        "issues": issues,
+        "scope": "图类登记与非空链接。图面及分析内容需人工核查。",
+    }
 
 
 def main(argv=None) -> int:

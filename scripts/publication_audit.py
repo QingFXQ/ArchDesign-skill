@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 import subprocess
 import sys
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / 'skills/architecture-design-workflow'
@@ -116,20 +117,53 @@ def community_state():
 def third_party():
     index = CORPUS / 'index/cases.json'
     if not index.is_file():
-        return {'case_records': 0, 'sources': {}, 'records_with_source_url': 0}
+        return {'case_records': 0, 'sources': {}, 'records_with_source_url': 0,
+                'source_url_entries': 0, 'license_field_present': False}
+
     data = json.loads(index.read_text(encoding='utf-8'))
     rows = data.get('cases', []) if isinstance(data, dict) else data
-    hosts, with_url = {}, 0
+    if not isinstance(rows, list):
+        rows = []
+
+    hosts, records_with_url, source_url_entries = {}, 0, 0
+    license_field_present = False
     for row in rows:
-        for source in row.get('sources') or []:
-            url = source.get('url', '') if isinstance(source, dict) else str(source)
-            host = re.sub(r'^https?://', '', url).split('/')[0]
-            if host:
-                hosts[host] = hosts.get(host, 0) + 1
-                with_url += 1
-    return {'case_records': len(rows), 'sources': dict(sorted(hosts.items(), key=lambda kv: -kv[1])),
-            'records_with_source_url': with_url, 'license_field_present': any(
-                'license' in row for row in rows)}
+        if not isinstance(row, dict):
+            continue
+        if 'license' in row:
+            license_field_present = True
+
+        sources = row.get('sources') or []
+        if isinstance(sources, (str, dict)):
+            sources = [sources]
+        if not isinstance(sources, list):
+            continue
+
+        row_has_url = False
+        for source in sources:
+            url = source.get('url', '') if isinstance(source, dict) else source
+            if not isinstance(url, str):
+                continue
+            try:
+                parsed = urlsplit(url.strip())
+                host = parsed.hostname
+                port = parsed.port
+            except ValueError:
+                continue
+            if parsed.scheme not in ('http', 'https') or not host or any(char.isspace() for char in host) or port == 0:
+                continue
+
+            hosts[host] = hosts.get(host, 0) + 1
+            source_url_entries += 1
+            row_has_url = True
+        if row_has_url:
+            records_with_url += 1
+
+    return {'case_records': len(rows),
+            'sources': dict(sorted(hosts.items(), key=lambda kv: (-kv[1], kv[0]))),
+            'records_with_source_url': records_with_url,
+            'source_url_entries': source_url_entries,
+            'license_field_present': license_field_present}
 
 
 def large_files():

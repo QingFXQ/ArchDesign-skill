@@ -9,7 +9,7 @@ area_m2: 19416
 site_area_m2:
 floors: 资料未提供
 building_height:
-type: [hotel, highrise]
+type: [hotel, highrise, mixed-use]
 site: [city-center, tropical-climate, urban-infill]
 strategy: [vertical-gardens, sky-terrace, passive-design]
 problem: [urban-density, tropical-climate, indoor-outdoor]
@@ -18,58 +18,75 @@ sources:
   - name: archdaily
     url: https://www.archdaily.com/800878/oasia-hotel-downtown-woha
     accessed: 2026-08-12
+  - name: WOHA
+    url: https://woha.net/zh/project/oasia-hotel-downtown/
+    accessed: 2026-12-01
 images:
+  - { kind: photo, url: "https://images.adsttc.com/media/images/5845/de59/e58e/ceb5/1900/0152/large_jpg/DSC00881.jpg?1480973906", credit: "K. Kopter" }
   - { kind: floor-plan, url: "https://images.adsttc.com/media/images/5845/dfb8/e58e/ce10/1300/0052/medium_jpg/189X_Plan_1st_storey_Context-A3_000001.jpg?1480974257" }
   - { kind: floor-plan, url: "https://images.adsttc.com/media/images/5845/dfce/e58e/ce10/1300/0053/medium_jpg/189X_Plan_6th_Storey_Skyterrace_000001.jpg?1480974280" }
   - { kind: section, url: "https://images.adsttc.com/media/images/5845/e024/e58e/ceb5/1900/0161/medium_jpg/189X_Section_000001.jpg?1480974362" }
-summary: 在新加坡高密度 CBD 以红色网格、垂直绿化和多层空中露台，把 19,416 m² 酒店塔楼作为热带城市加密的原型。
+summary: Oasia 市中心酒店是新加坡 CBD 的混合用途塔楼。WOHA 将 SOHO、酒店和 Club 分层配置空中花园，以首层、六层及纵剖可对读各层室内外边缘。
 ---
 
 # Oasia Hotel Downtown
 
 ## 1. 初始条件
-Oasia Hotel Downtown 于 2016 年在新加坡完成，位于高密度中央商务区；ArchDaily 列示面积 19,416 m²，并将其定义为热带城市土地集约利用的原型（ArchDaily 项目页）。
+
+项目位于新加坡 CBD，2016 年完成。ArchDaily 发布项目建筑面积为 19,416 m²。[ArchDaily 项目参数](https://www.archdaily.com/800878/oasia-hotel-downtown-woha)
 
 ## 2. 核心设计问题
-如何在密集 CBD 的酒店高层中，引入热带气候所需的绿化、通风与可停留的室外空间。
+
+WOHA 面对的设计问题，是如何在高密度商务区的高层混合用途建筑中，安排不同功能、可停留的室外空间与垂直绿化，并回应热带城市环境。
 
 ## 3. 核心设计意图
-建筑师称项目是“a verdant tower of green”，并以此探索都市热带环境中的高强度土地利用（ArchDaily 项目页）。
+
+WOHA 将 SOHO、Hotel 与 Club 分为不同使用层段，并为各段设置相应的空中花园。[WOHA 项目说明](https://woha.net/zh/project/oasia-hotel-downtown/)
 
 ## 4. 概念 → 体量
-塔楼以红色外网格包覆，并在不同高度嵌入开放的空中露台/花园，使绿化和空隙成为高层体量的一部分。
+
+塔楼以红色网格包覆，并在不同高度留出开放露台与花园，形成连续塔身中的多个室外节点。建筑师资料将红色铝制扩张网和热带植栽列为建筑构成；当前可核对资料未给出植物物种清单或数量，不作补充。
 
 ## 5. 体量 → 总图
-项目位于 CBD 城市街区。公开一层情境图展示塔基与城市环境的关系；道路、地下连接及精确入口资料应以原图核读。
+
+首层情境图可辨街廓、塔楼占地与外边缘的树列。先画不同街向的到达，再核地下连接、实际入口和接送位置。[首层情境图](https://images.adsttc.com/media/images/5845/dfb8/e58e/ce10/1300/0052/medium_jpg/189X_Plan_1st_storey_Context-A3_000001.jpg?1480974257)
 
 ## 6. 总图 → 功能
-主要功能为酒店；公开图集包括一层、空中露台及客房层平面。大堂、餐饮、服务和机电面积的完整分配资料未提供。
+
+塔楼内有 SOHO、酒店与 Club。各层露台、前厅、客房与屋顶空间可沿纵剖定位，各用途面积分配需项目表。[塔楼剖面](https://images.adsttc.com/media/images/5845/e024/e58e/ceb5/1900/0161/medium_jpg/189X_Section_000001.jpg?1480974362) · [WOHA 项目说明](https://woha.net/zh/project/oasia-hotel-downtown/)
 
 ## 7. 功能 → 平面
-一层、六层空中露台、7—11 层等平面公开可见，说明酒店并非由完全封闭、重复的客房层构成；具体房号、核心筒和后勤位置应以图纸核读。
+
+用首层画街道与塔基关系，六层图标 Skyterrace，可以辨平台、种植和周边出入位置。将两层平面对齐竖向交通和建筑边缘。[首层情境图](https://images.adsttc.com/media/images/5845/dfb8/e58e/ce10/1300/0052/medium_jpg/189X_Plan_1st_storey_Context-A3_000001.jpg?1480974257) · [六层空中露台](https://images.adsttc.com/media/images/5845/dfce/e58e/ce10/1300/0053/medium_jpg/189X_Plan_6th_Storey_Skyterrace_000001.jpg?1480974280)
 
 ## 8. 平面 → 剖面
-公开剖面显示地面到高层空中露台的竖向叠合；层高、结构跨度和设备层资料未提供。
+
+纵剖可读不同高度的通高露台、客房层和屋顶围合。配合首层与六层图标出塔基、露台楼板、挑空、种植边缘和上部遮盖。[首层情境图](https://images.adsttc.com/media/images/5845/dfb8/e58e/ce10/1300/0052/medium_jpg/189X_Plan_1st_storey_Context-A3_000001.jpg?1480974257) · [六层空中露台](https://images.adsttc.com/media/images/5845/dfce/e58e/ce10/1300/0053/medium_jpg/189X_Plan_6th_Storey_Skyterrace_000001.jpg?1480974280) · [塔楼剖面](https://images.adsttc.com/media/images/5845/e024/e58e/ceb5/1900/0161/medium_jpg/189X_Section_000001.jpg?1480974362)
 
 ## 9. 平剖 → 立面与形体
-红色网格与植被构成整体外观，立面将遮蔽、攀援绿化和通风的热带环境策略转译为高层城市形象（ArchDaily 项目页）。
+
+设计方将红色网格、攀援植物和露天空隙作为热带塔楼的构成。可对照光照方向与网格覆盖范围，实际遮阳和通风需环境资料。[WOHA 项目说明](https://woha.net/zh/project/oasia-hotel-downtown/) · [塔楼剖面](https://images.adsttc.com/media/images/5845/e024/e58e/ceb5/1900/0161/medium_jpg/189X_Section_000001.jpg?1480974362)
 
 ## 10. 人流与服务流线
-酒店住客经地面和竖向交通到达客房与空中设施；酒店后勤、货运和消防流线资料未提供。
+
+用不同线型分开从街道到各空中花园的候选路线。实际使用时段、客房与 SOHO 门控、货运、消防及连续无障碍由图纸和运营确认。[首层情境图](https://images.adsttc.com/media/images/5845/dfb8/e58e/ce10/1300/0052/medium_jpg/189X_Plan_1st_storey_Context-A3_000001.jpg?1480974257) · [六层空中露台](https://images.adsttc.com/media/images/5845/dfce/e58e/ce10/1300/0053/medium_jpg/189X_Plan_6th_Storey_Skyterrace_000001.jpg?1480974280) · [塔楼剖面](https://images.adsttc.com/media/images/5845/e024/e58e/ceb5/1900/0161/medium_jpg/189X_Section_000001.jpg?1480974362)
 
 ## 11. 尺度与模数
-已公开建筑面积 19,416 m²。高度、层数、客房数、开间和层高资料未提供。
+
+ArchDaily 列示建筑面积 19,416 m²。总层数、建筑高度、客房数、开间、层高及结构模数在当前可核对资料中未提供。
 
 ## 12. 室内外关系
-空中露台将酒店公共活动引向室外，绿色网格让植被进入高层外立面；植栽灌溉和气候性能数据资料未提供。
+
+项目通过分层设置的空中花园，将室外停留空间引入塔楼的垂直组织。六层平面提供了其中一处露台的图纸证据；各露台的使用边界、开放时段、植物养护和气候表现资料未提供。
 
 ## 13. 最值得学习的设计手法
-- 把空中露台当作高层公共空间而非屋顶附属物。
-- 将绿化、遮阳和城市识别统一在可见网格中。
-- 用多标高的室外空间缓解高密度塔楼的封闭感。
+
+用首层、六层和剖面画连续的分层比较，标街道到达、各空中露台、楼梯电梯以及围护和遮盖关系。
 
 ## 14. 可以迁移到其他项目的方法
-适用于热带/亚热带高层酒店、办公和混合用途塔楼；应按风环境、消防、植物维护和本地水资源重做系统设计。
+
+对高密度混合用途塔楼，可先按使用者与运营需求梳理垂直分区，再在各分区的平面和剖面中检验露台的位置、到达方式及相邻空间关系。植栽、网格和露台的系统做法应结合项目所在地气候、消防要求、维护能力和水资源条件具体设计。
 
 ## 15. 不应该机械照搬的内容
-红色网格和高空绿化依赖新加坡的气候、维护能力和法规条件；在寒冷、缺水或维护资源有限地区不能只复制外观。
+
+红网、植物范围和空中露台由本案的高密度场地、使用需求与热带气候决定。新项目按风、日照、用水、养护和实际管理条件推演。

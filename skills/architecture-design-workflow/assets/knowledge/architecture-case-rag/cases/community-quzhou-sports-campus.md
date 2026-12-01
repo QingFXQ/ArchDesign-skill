@@ -5,84 +5,85 @@ architect: MAD建筑事务所
 design_team: MAD 与景观、标识团队协作；完整顾问名单资料未提供
 year: 2021
 location: 浙江衢州, 中国
-area_m2:
-site_area_m2: 700000
+area_m2: 58565
+site_area_m2: 33731
 floors: 大部分配套功能位于覆土景观地面下；精确层数资料未提供
 building_height:
-type: [community, cultural-center]
+type: [stadium, sports]
 site: [park, urban-development]
 strategy: [landscape-integration, underground, public-space]
 problem: [public-access, landscape-response, gathering]
 quality: ★★★★
 sources:
-  - name: gooood
+  - name: MAD 项目说明（gooood）
     url: https://www.gooood.cn/quzhou-sports-campus-by-mad.htm
     accessed: 2026-08-12
-images: []
-summary: 将 30,000 座体育场的看台、配套和技术空间压入覆土起伏之下，以可攀登的地景和开放入口把大型赛事设施转为全年可用的城市公共公园。
+images:
+  - { kind: floor-plan, url: "https://oss.gooood.cn/uploads/2022/08/055-quzhou-sports-campus-by-mad-960x732.jpg", credit: "MAD" }
+  - { kind: section, url: "https://oss.gooood.cn/uploads/2022/08/057-quzhou-sports-campus-by-mad-960x312.jpg", credit: "MAD" }
+  - { kind: photo, url: "https://oss.gooood.cn/uploads/2022/08/011-quzhou-sports-campus-by-mad-960x640.jpg", credit: "CreatAR Images" }
+  - { kind: site-plan, url: "https://oss.gooood.cn/uploads/2022/08/042-quzhou-sports-campus-by-mad-960x1001.jpg", credit: "MAD" }
+summary: 衢州体育场把 30,000 座的比赛场、走廊及停车和公园覆土地形组合，首层平面与剖面可对读赛事入口、看台雨棚和日常步行边界。
 ---
 
 # 衢州体育场（Quzhou Stadium）
 
 ## 1. 初始条件
 
-- 衢州体育场为近 700,000㎡体育公园的核心，30,000 座场馆于 2021 年建成投用；gooood 于 2022 年发布。
-- 场地靠近城市中心，设计方将远山轮廓和公共公园作为大型竞技场的直接语境。
+衢州体育场位于衢州体育公园。MAD 项目表列体育场建筑面积 58,565 m²、用地 33,731 m²。2021 年 10 月浙江省第四届体育大会开幕式在此举行，设计方以此记为正式投用。[MAD 项目说明](https://www.gooood.cn/quzhou-sports-campus-by-mad.htm)
 
 ## 2. 核心设计问题
 
-- 传统大型体育场通常以围合、封闭和结构形象占据城市，项目需使大容量赛事空间在非赛事时仍对市民开放。
+如何在容纳大型比赛与演出的同时，让公园的步行与运动空间延伸到场馆边缘？
 
 ## 3. 核心设计意图
 
-- MAD 提出将竞技与日常运动放在同一界面，把场馆“消隐”于大地景观，形成人人可参与的公共艺术空间。
+MAD 以远山和地面起伏为形体参照，将看台和配套嵌入地形，把上方坡面纳入公园的日常活动。[MAD 项目说明](https://www.gooood.cn/quzhou-sports-campus-by-mad.htm)
 
 ## 4. 概念 → 体量
 
-- 看台结构被埋入类似陨石坑的覆土体量，缓坡与白色线条延续为可步行地形，建筑的外轮廓与山脊呼应。
+内场与看台围成下凹场地。覆土外坡和悬挑的环状风雨罩在剖面形成不同高度的轮廓。[#057 剖面](https://oss.gooood.cn/uploads/2022/08/057-quzhou-sports-campus-by-mad-960x312.jpg)
 
 ## 5. 体量 → 总图
 
-- 八个入口从雨棚下进入；即使场馆关闭，市民仍可攀登覆土坡面，将大体量屋顶作为公园的一部分使用。
+用总平叠绘体育场、周边公园的路径及八个入口。可分别标出与公园连续的外坡和进入场馆的开口。当前开放范围依运营资料确定。[#042 总平](https://oss.gooood.cn/uploads/2022/08/042-quzhou-sports-campus-by-mad-960x1001.jpg) · [MAD 项目说明](https://www.gooood.cn/quzhou-sports-campus-by-mad.htm)
 
 ## 6. 总图 → 功能
 
-- 看台和内场之外，多数功能置于景观地面以下，释放上部地表给步行、攀登、停留和雨水调蓄。
+一层图例区分入场大厅、运动员门厅、媒体办公、医疗室、设备与停车。剖面在覆土与看台之间标出上下层走廊及贵宾厅。[#055 一层](https://oss.gooood.cn/uploads/2022/08/055-quzhou-sports-campus-by-mad-960x732.jpg) · [#057 剖面](https://oss.gooood.cn/uploads/2022/08/057-quzhou-sports-campus-by-mad-960x312.jpg)
 
 ## 7. 功能 → 平面
 
-- 来源展示入口、看台、车道层及功能剖切示意；完整各层平面、房间面积与后勤分区资料未提供。
+在一层图上分别标观众大厅、运动员门厅、后勤节点和车行接入。用清楚的图例标明图上可见的开口与待核实的赛事管控范围。[#055 一层](https://oss.gooood.cn/uploads/2022/08/055-quzhou-sports-campus-by-mad-960x732.jpg)
 
 ## 8. 平面 → 剖面
 
-- 60 组清水混凝土柱墙支撑看台；钢结构雨棚仅以 9 个落点支承，最大跨度 95m，使看台内外视线贯通。
+沿看台剖面从公园侧依次标出外坡和下方停车、贵宾与走廊空间、看台及比赛场。根据图纸可辨的共用节点和地面轮廓与一层对应，再核明上下层接入的位置。[#055 一层](https://oss.gooood.cn/uploads/2022/08/055-quzhou-sports-campus-by-mad-960x732.jpg) · [#057 剖面](https://oss.gooood.cn/uploads/2022/08/057-quzhou-sports-campus-by-mad-960x312.jpg)
 
 ## 9. 平剖 → 立面与形体
 
-- 木纹清水混凝土片墙兼为结构与界面；PTFE 膜覆盖钢雨棚，上层防雨、下层微孔改善声学，入口双曲面形成起伏的空间节奏。
+MAD 描述 60 组混凝土柱墙，带木纹的清水混凝土片墙同时作为结构与界面。看台上部为钢结构风雨罩，上表面用半透光 PTFE 膜，下表面用带微孔的 PTFE。声学表现需专项资料。[#057 剖面](https://oss.gooood.cn/uploads/2022/08/057-quzhou-sports-campus-by-mad-960x312.jpg) · [MAD 项目说明](https://www.gooood.cn/quzhou-sports-campus-by-mad.htm)
 
 ## 10. 人流与服务流线
 
-- 观众通过八个入口进入看台；日常使用者可沿坡面和地面步道独立活动。赛事安检、物流与疏散分流资料未提供。
+设计方发布时称非活动时段场地向市民开放。可在同一张总图上另用赛事与日常两种线型比较公园、各入口和看台的连接。安检、展演接入、装卸、疏散及现行开放时段需分别核对。[#042 总平](https://oss.gooood.cn/uploads/2022/08/042-quzhou-sports-campus-by-mad-960x1001.jpg) · [MAD 项目说明](https://www.gooood.cn/quzhou-sports-campus-by-mad.htm)
 
 ## 11. 尺度与模数
 
-- 体育场容纳 30,000 人，公园规模近 700,000㎡；雨棚最大跨度 95m。看台进深、坡度、覆土厚度和结构柱距资料未提供。
+MAD 列 30,000 座、雨棚九个落点和最大 95 m 支承间跨度。体育公园项目表另列用地 610,556 m²、建筑面积 390,074 m²。正文采用约 70 万 m² 公园占地及约 34 万 m² 一、二期建筑面积的说法，统计范围差异尚待核实。[MAD 项目说明](https://www.gooood.cn/quzhou-sports-campus-by-mad.htm)
 
 ## 12. 室内外关系
 
-- 覆土植被降低室内温度波动，并与海绵城市景观协同吸、蓄、渗、净、用雨水；坡面既是围护也是市民活动面。
+按剖面标公园坡面、看台上方雨棚和停车层，再在总图定位室外活动面。雨水蓄渗及减少室温波动是设计方提出的目标，实际效果需运行资料。[#057 剖面](https://oss.gooood.cn/uploads/2022/08/057-quzhou-sports-campus-by-mad-960x312.jpg) · [MAD 项目说明](https://www.gooood.cn/quzhou-sports-campus-by-mad.htm)
 
 ## 13. 最值得学习的设计手法
 
-- 以“非赛事日的地面可达性”检验大型场馆总图。
-- 将结构柱墙、围护与视觉质感合为同一清水混凝土系统。
-- 用覆土、植被和雨水过程同时处理体量消隐与环境性能。
+用同一条看台剖面联系公园地形、覆土下停车、分层走廊和比赛场。以一层平面补出观众、运动员及设备的接近点，比较赛事与日常使用的边界。
 
 ## 14. 可以迁移到其他项目的方法
 
-- 适用于公园型大型设施：先保留连续慢行地面，再把需要封闭管理的看台和配套压入地形；需与防水、排水和维护系统同步设计。
+公园型场馆可在总图标出日常通行和活动日管控范围，并以剖面复核看台、坡面、雨棚及后勤空间之间的界面。
 
 ## 15. 不应该机械照搬的内容
 
-- 覆土场馆对结构荷载、防水、植物养护、雨水和消防组织要求很高；95m 长跨雨棚及异形混凝土入口应按当地风雪、造价和施工能力重算。
+场馆容量、覆土、钢雨棚跨度与支承由本案条件确定。其他项目的形体、开放和出入口需以实际赛事需求、地形、结构和防排水资料推演。

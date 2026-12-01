@@ -14,7 +14,7 @@ from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 
-DEFAULT_RERANK_MODEL = "qwen3.5:4b-q4_K_M"
+DEFAULT_RERANK_MODEL = "qwen3.5:4b"
 DEFAULT_RERANK_TOP = 5
 DEFAULT_GENERATE_URL = "http://127.0.0.1:11434/api/generate"
 
@@ -80,55 +80,58 @@ def _batch_prompt(query: str, candidates: Sequence[Dict[str, Any]]) -> str:
 不要输出 Markdown 或额外解释。"""
 
 
+def _unwrap_case_keyed_results(payload: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Accept a case_id-keyed object, including values that are lists."""
+    items: List[Dict[str, Any]] = []
+    for case_id, value in payload.items():
+        values = value if isinstance(value, list) else [value]
+        for item in values:
+            if not isinstance(item, dict):
+                raise ValueError(f"case_id {case_id} 的 rerank 结果不是对象")
+            copy = dict(item)
+            copy.setdefault("case_id", str(case_id))
+            items.append(copy)
+    return items
+
+
 def _parse_judgements(response_text: str, candidates: Sequence[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
     parsed = json.loads(response_text)
     if isinstance(parsed, dict):
         if "case_id" in parsed:
             parsed = [parsed]
         else:
-            parsed = parsed.get("results", parsed.get("cases", _unwrap_case_keyed_results(parsed)))
+            parsed = parsed.get("results", parsed.get("cases", parsed))
+            if isinstance(parsed, dict):
+                parsed = _unwrap_case_keyed_results(parsed)
     if not isinstance(parsed, list):
-        raise ValueError("rerank 输出不是 JSON 数组")
+        raise ValueError("rerank 输出须包含判断数组或按案例 ID 索引的对象")
+
     candidate_ids = {str(item.get("case_id", item.get("id"))) for item in candidates}
     judgements: Dict[str, Dict[str, Any]] = {}
+    required_text = ("matched_problem", "transferable_method", "limitations")
     for item in parsed:
         if not isinstance(item, dict):
-            continue
+            raise ValueError("rerank 结果项必须是对象")
         case_id = str(item.get("case_id", ""))
-        if case_id not in candidate_ids or case_id in judgements:
+        if case_id not in candidate_ids:
             continue
-        relevance = max(0, min(100, int(item["relevance"])))
-        judgements[case_id] = {
-            "relevance": relevance,
-            "matched_problem": str(item.get("matched_problem", "")),
-            "transferable_method": str(item.get("transferable_method", "")),
-            "limitations": str(item.get("limitations", "")),
-        }
+        if case_id in judgements:
+            raise ValueError(f"rerank 输出重复候选 case_id：{case_id}")
+        relevance = item.get("relevance")
+        if type(relevance) is not int or not 0 <= relevance <= 100:
+            raise ValueError(f"case_id {case_id} 的 relevance 须为 0 至 100 的整数")
+        values: Dict[str, str] = {}
+        for key in required_text:
+            value = item.get(key)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"case_id {case_id} 缺少非空字符串 {key}")
+            values[key] = value
+        judgements[case_id] = {"relevance": int(relevance), **values}
+
     if set(judgements) != candidate_ids:
         missing = sorted(candidate_ids - set(judgements))
         raise ValueError(f"rerank 输出遗漏候选 case_id：{missing}")
-    if not judgements:
-        returned = [str(item.get("case_id", "")) for item in parsed if isinstance(item, dict)]
-        raise ValueError(f"rerank 输出没有匹配的 case_id（返回：{returned}；期待：{sorted(candidate_ids)}）")
     return judgements
-
-
-def _unwrap_case_keyed_results(payload: Dict[str, Any]) -> List[Dict[str, Any]]:
-    """Accept qwen's occasional ``{case_id: [{judgement}]}`` JSON envelope.
-
-    It is still subject to the complete-candidate check below, so a model that
-    answers for only one candidate cannot silently influence a multi-case run.
-    """
-    items: List[Dict[str, Any]] = []
-    for case_id, value in payload.items():
-        values = value if isinstance(value, list) else [value]
-        for item in values:
-            if not isinstance(item, dict):
-                continue
-            copy = dict(item)
-            copy.setdefault("case_id", str(case_id))
-            items.append(copy)
-    return items
 
 
 def rerank(
@@ -158,10 +161,12 @@ def rerank(
     try:
         with urlopen(request, timeout=180) as response:
             payload = json.loads(response.read().decode("utf-8"))
+        if not isinstance(payload, dict):
+            raise ValueError("本地 LLM API 外层响应须为 JSON 对象")
         response_text = payload.get("response") or ""
         try:
             judgements = _parse_judgements(response_text, reviewed)
-        except (ValueError, json.JSONDecodeError):
+        except (KeyError, TypeError, ValueError):
             # qwen3.5 may place its structured answer in ``thinking`` while
             # leaving ``response`` empty or incomplete; retain the same
             # evidence-only parser rather than accepting prose.

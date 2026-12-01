@@ -1,77 +1,32 @@
-# Architecture Case RAG
+# 建筑案例库
 
-Architecture Case RAG 是面向建筑设计问题的本地案例知识库。案例 Markdown 是唯一事实来源；检索以“问题相似度优先于类型相同”为原则，并保留来源、图纸质量和不可照搬条件。
+从当前图上要解决的问题找案例。检索结果提供正文段落、出处和图纸线索。先打开来源页的完整图纸，再按问题对读。判断临湖入口时，把总图、首层平面和沿到达路线的剖面放在一起看。研究制图或排版时，打开整张图或整套图册，再看比例、图线、主图和图组关系。只有照片或文字的案例，结论限于资料能支持的部分。
 
-案例数量、标签统计与索引状态由脚本生成，不在文档中写死。运行 `python3 scripts/build_index.py` 可获得当前案例数。
+挑一个能借用的做法，在本项目的平剖、草模、制图样张或实际纸幅里试一次。用现有项目笔记留原图链接、适用条件和试做结论，供下一轮接着画。
 
-## 检索管线
+## 检索
 
-```text
-自然语言问题 → query normalization → section-level semantic retrieval
-                                   + metadata/tag/keyword evidence
-                                   → hybrid scoring → case aggregation
-                                   → optional local LLM rerank
+以下命令在本案例库目录运行。
+
+```sh
+python scripts/search_cases.py --query "博物馆入口与湖岸高差" --mode lexical --max 5
+python scripts/search_cases.py --query "博物馆入口与湖岸高差" --max 5
 ```
 
-- `fast mode`：默认 semantic section retrieval（v1 Benchmark 的 Recall@5/MRR 最佳）；可显式 `--mode hybrid` 叠加 metadata/tag/keyword evidence。两者均使用本机 Ollama 的 `qwen3-embedding:0.6b`，不调用 LLM。
-- `quality mode`：先取当前 semantic/hybrid Top 20，再让本机 LLM 复核最多 5 个案例的前三段证据；只在需要额外判断时使用。LLM 不可用时自动回退 fast 结果。
-- `baseline`：保留既有 `problem/type/site/strategy/quality/keyword/year` 过滤与排序，用于兼容和 Benchmark。
+`lexical` 在本地按问题找正文证据，无需模型服务。直接运行 `search_cases.py --query` 默认用语义检索，需要可用的本地 Ollama 嵌入服务和语义索引。从 Skill 根目录运行 `python scripts/resources.py design --query "博物馆入口与湖岸高差"` 时，默认先尝试语义检索，失败后回退到离线文字检索，返回实际使用的模式和回退原因。
 
-每个可检索 section 都携带 `case_id/title/section/text/type/site/problem/strategy/quality/year`。15 个正文段落以及 summary 均可独立召回；“资料未提供”一类占位段落不会进入 semantic index。
+需要缩小范围时用 `--type`、`--site` 或 `--strategy` 精确筛标签，也可用 `--quality` 筛最低资料星级。星级是线索，使用前仍需核查图纸本身。直接运行检索脚本时，`--mode baseline --problem` 可按现有问题标签精确筛选。用 `same_project_as` 关联的同项目案例笔记，检索会展示最匹配的一条。
 
-## 使用
+## 更新案例库
 
-从仓库根目录运行：
+以 [案例模板](templates/case-template.md) 整理出处、已确认的图纸链接与可借鉴的做法。缺少的资料按实际记录。[入库说明](ingestion/README.md) 和 [标签词表](ontology/tags.json) 可按需查阅。
 
-```bash
-# 初次或案例变化后：先建 metadata，再建 local embeddings
-python3 knowledge/architecture-case-rag/scripts/build_index.py
-python3 knowledge/architecture-case-rag/scripts/build_semantic_index.py
+案例出处、图纸链接、星级等元数据改变后，更新案例索引。参与检索的正文或摘要变化时，再更新语义索引。核对资料星级时可运行审计，查看哪些案例待补图纸登记。
 
-# 默认 fast semantic：自然语言是主要入口
-python3 knowledge/architecture-case-rag/scripts/search_cases.py \
-  --query "三层幼儿园如何让每个班级方便到达室外，同时避免长走廊" --max 8
-
-# 输出可直接附入 概念至方案 的交接卡
-python3 knowledge/architecture-case-rag/scripts/search_cases.py \
-  --query "坡地文化建筑如何利用高差形成连续参观路径" --max 5 --format card
-
-# 叠加明确类型与资料质量过滤
-python3 knowledge/architecture-case-rag/scripts/search_cases.py \
-  --query "坡地文化建筑如何利用高差形成连续参观路径" --mode hybrid --type museum --quality 4
-
-# 可选 evidence rerank（本机 qwen3.5 模型）
-python3 knowledge/architecture-case-rag/scripts/search_cases.py \
-  --query "遗产工业建筑如何转化为公共文化空间" --quality-mode --rerank-top 5 --max 5
-
-# 保留旧式可复现 metadata/keyword 检索
-python3 knowledge/architecture-case-rag/scripts/search_cases.py \
-  --problem indoor-outdoor --type kindergarten --quality 3
+```sh
+python scripts/build_index.py
+python scripts/build_semantic_index.py
+python scripts/audit_case_quality.py
 ```
 
-`--type`、`--site`、`--strategy` 是精确过滤；`--quality` 是最低星级；`--year-from/--year-to` 包含边界；`--keyword` 为全文 AND。`--query` 默认使用 section-level semantic，也可指定 `--mode hybrid`；结果会显示 evidence sections，而不是把整篇案例误当作相关。
-
-## 标签与入库
-
-- 受控词表：[`ontology/tags.json`](ontology/tags.json)
-- 同义映射：[`ontology/aliases.json`](ontology/aliases.json)
-- 仅预览旧标签可归一的提案：`python3 scripts/enhance_tags.py`
-- 模板：[`templates/case-template.md`](templates/case-template.md)
-- 入库流程：[`ingestion/README.md`](ingestion/README.md)
-
-标签只协助召回，不能替代正文、图纸或来源。未知数字留空，正文写“资料未提供”；质量星级衡量证据完整度，不评价项目优劣。
-
-## Benchmark
-
-[`benchmarks/queries.json`](benchmarks/queries.json) 含人工定义的真实建筑问题、`must_hit`、强相关、可接受与反例。运行：
-
-```bash
-python3 knowledge/architecture-case-rag/benchmarks/run_benchmark.py --mode baseline
-python3 knowledge/architecture-case-rag/benchmarks/run_benchmark.py --mode semantic
-python3 knowledge/architecture-case-rag/benchmarks/run_benchmark.py --mode hybrid
-python3 knowledge/architecture-case-rag/benchmarks/run_benchmark.py --mode rerank
-```
-
-输出 Recall@3/5/10、MRR、must-hit coverage 与 false-positive rate。选择默认模式必须依据结果，并回看 false positive/negative 的正文证据；检索结果始终需转成 `RAG_TRANSFER_CARD` 后交给 本项目设计，不向 Drawing 传递整篇案例。
-
-运行 `python3 scripts/audit_case_quality.py --output benchmarks/results/case-quality-audit.json` 可审计四星以上案例是否登记 floor plan、section 与 photo；五星还必须有 site plan。该报告是数据修复队列，不会静默降低星级。
+维护检索算法时，可用 [基准脚本](benchmarks/run_benchmark.py) 和 [问题样本](benchmarks/queries.json) 对比召回。

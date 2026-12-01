@@ -2,11 +2,11 @@
 id: moca-yinchuan
 title: 银川当代美术馆
 architect: waa未觉建筑
-design_team:
+design_team: waa 未觉建筑（建筑及室内），Buro Happold（幕墙与二次钢结构），宁夏建筑设计研究院（土建施工图）
 year: 2015
 location: 宁夏银川, 中国
-area_m2:
-site_area_m2:
+area_m2: 15006
+site_area_m2: 13188
 floors: 资料未提供
 building_height:
 type: [museum, gallery]
@@ -15,74 +15,81 @@ strategy: [landscape-orientation, monolithic-mass, public-space]
 problem: [urban-identity, landscape-response, public-access]
 quality: ★★★
 sources:
-  - name: gooood
+  - name: gooood 中文项目页
     url: https://www.gooood.cn/moca-yinchuan-by-waa.htm
     accessed: 2026-08-12
+  - name: gooood 英文项目页与项目参数
+    url: https://www.gooood.cn/en/moca-yinchuan-by-waa.htm
+    accessed: 2026-12-01
+  - name: 银川当代美术馆开放与票务
+    url: https://www.moca-yinchuan.com/visit_guide/opening_hours_tickets
+    accessed: 2026-12-01
+  - name: 银川当代美术馆楼层与功能
+    url: https://www.moca-yinchuan.com/visit_guide/floors_functions
+    accessed: 2026-12-01
 images:
   - { kind: photo, url: "https://oss.gooood.cn/uploads/2015/08/e209c504308980d2f7a05da19e24c9e8.jpg" }
-summary: 以黄河冲积地貌的层理意象塑造西北大型当代艺术馆的折叠外壳和内部公共展览空间，在城市发展区与自然地景之间建立可辨识的文化节点。
+summary: 银川当代美术馆借黄河河道演变、沉积与侵蚀推演 GRC 外壳层理，可将地貌过程和表皮几何放入同组概念图。
 ---
 
 # 银川当代美术馆（MOCA Yinchuan）
 
 ## 1. 初始条件
 
-项目位于银川，是西北地区的大型当代艺术美术馆。gooood原项目页公开摄影与项目说明；建筑面积、用地面积、层数及高度资料未提供。
+项目位于宁夏银川，2015 年 8 月 8 日正式启幕。项目表列用地 13,188 m²、建筑 GEA 15,006 m²，中文介绍称约 15,000 m²。[waa 中文设计说明](https://www.gooood.cn/moca-yinchuan-by-waa.htm) · [waa 英文项目参数](https://www.gooood.cn/en/moca-yinchuan-by-waa.htm)
 
 ## 2. 核心设计问题
 
-在快速发展的新区和西北地景之间，美术馆需要形成面向公众的文化机构，同时避免把地域性缩减为表面符号。
+如何把黄河周边可见的沉积与侵蚀过程转成美术馆的空间和外部形体研究？
 
 ## 3. 核心设计意图
 
-来源将项目定位为“西北最大的当代美术馆”；建筑通过层叠、折线的整体形体回应黄河沉积形成的地貌意象。关于设计方原文命题的完整中文表述，资料未提供。
+waa 从黄河河道变化、沉积和侵蚀提取表皮层理，并在设计部分阶段采用参数化工具探索褶皱和制作。[waa 中文设计说明](https://www.gooood.cn/moca-yinchuan-by-waa.htm) · [waa 英文项目参数](https://www.gooood.cn/en/moca-yinchuan-by-waa.htm)
 
 ## 4. 概念 → 体量
 
-建筑以连续、层理化的外轮廓生成整体体量，折叠边缘和水平层次构成可辨识的形象。各体块尺寸、切割逻辑和模型分析资料未提供。
+以地质过程、层理截线和表皮轮廓三张小图说明形态推演。钢结构、分板和开口的具体几何按技术资料核对。[waa 中文设计说明](https://www.gooood.cn/moca-yinchuan-by-waa.htm)
 
 ## 5. 体量 → 总图
 
-项目作为文化设施置于银川的城市发展与自然地景关系中。来源未提供可可靠转录的总平面、道路、入口和停车组织；资料未提供。
+在场地研究中可记录黄河地貌与项目的相对方位、道路接近和景观方向。完整总平、主要出入口及场地高差待图纸核实。[waa 中文设计说明](https://www.gooood.cn/moca-yinchuan-by-waa.htm)
 
 ## 6. 总图 → 功能
 
-主要功能为当代艺术展览与公共文化活动。展厅、教育、库房、办公及商业功能的具体位置和面积资料未提供。
+建筑用于当代艺术展览与公共活动。馆方提供楼层功能查询入口，装修、库房与公共分区需楼层平面。[馆方楼层与功能](https://www.moca-yinchuan.com/visit_guide/floors_functions)
 
 ## 7. 功能 → 平面
 
-来源公开摄影和项目文字，但未提供可可靠转录的完整平面组织、房间表或展览流线；资料未提供。
+当前可读项目图以照片为主。展区、服务、进出及展品转运的节点位置应依楼层平面补画。
 
 ## 8. 平面 → 剖面
 
-外部层理形体暗示内部存在不同高度的公共展览空间，但具体剖面、层高、天光和竖向交通资料未提供。
+将外壳的地貌截线单独画成示意。展厅、上空和交通另用室内剖面核实，各层净高、墙体与光线均需有标注的图。
 
 ## 9. 平剖 → 立面与形体
 
-立面以整体连续的折叠/层状表皮表达地貌关联；具体材料、分缝、结构和保温构造资料未提供。
+设计方采用玻璃纤维增强混凝土（GRC）形成双曲外部表皮，保留块间缝，并描述 1,600 余片异形板的单独制作。可用立面近照对读层理轮廓及板缝，再核构造图。[waa 中文设计说明](https://www.gooood.cn/moca-yinchuan-by-waa.htm)
 
 ## 10. 人流与服务流线
 
-作为公共美术馆，访客流线由入口进入展览与公共空间；工作人员、展品物流和后勤分流资料未提供。
+馆方票务页分冬夏列开放、售票及入场截止，并注明周一闭馆例外。各层参观路线、室外开放及馆务后勤依图纸和现行运营备查。[馆方开放与票务](https://www.moca-yinchuan.com/visit_guide/opening_hours_tickets)
 
 ## 11. 尺度与模数
 
-建筑面积、跨度、层高、模数、展墙长度与高度均资料未提供。
+建筑 GEA 15,006 m²，项目表列用地 13,188 m²。板件尺寸、结构模数及展厅高度以技术资料核实。[waa 英文项目参数](https://www.gooood.cn/en/moca-yinchuan-by-waa.htm)
 
 ## 12. 室内外关系
 
-可确认的是建筑以外部形体回应西北地景；庭院、平台、开窗方式和环境性能资料未提供。
+可对照场地地形语境与建筑外壳的分层轮廓。室内的开窗界面、天光和展厅环境需以相应图纸及实测核实。[waa 中文设计说明](https://www.gooood.cn/moca-yinchuan-by-waa.htm)
 
 ## 13. 最值得学习的设计手法
 
-- 将区域地貌作为整体体量的生成线索，而非贴附的装饰图案。
-- 在新区布置文化设施时，以可读的公共形象建立城市识别。
-- 对来源未给出图纸的部分保持研究边界，不以照片补写空间组织。
+用连续的地貌小图表现沉积、侵蚀、截线和表皮变化。另配外壳节点或展厅剖面检查可视关系和构造。
 
 ## 14. 可以迁移到其他项目的方法
 
-适用于需要与强烈地景/城市记忆建立关系的文化建筑。可迁移的是从地貌过程提取体量逻辑；必须另行核验气候、材料、展览环境及公共到达性。
+文化建筑可从现场的地貌过程提出形体假设，再独立画展厅、公共廊道及材料分板，按相同视点核对外部形态与内部使用。
 
 ## 15. 不应该机械照搬的内容
 
-层理化外观离开具体场地、展陈和结构系统后只会成为形式。当前公开资料不完整，不能据此复制平面、剖面、尺度或运营方式。
+GRC 表皮、褶皱和板件数来自本案的造型与制作条件。新项目须按自身地貌、展览、结构及维护需求推演。

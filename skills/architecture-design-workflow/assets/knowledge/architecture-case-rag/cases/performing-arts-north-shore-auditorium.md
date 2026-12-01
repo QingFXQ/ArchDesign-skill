@@ -5,7 +5,7 @@ architect: 直向建筑（Vector Architects）
 design_team: 结构、机电、照明、声学、标识及合作设计院信息见 gooood 项目页
 year: 2023
 location: 河北秦皇岛北戴河新区, 中国
-area_m2:
+area_m2: 455
 site_area_m2:
 floors: 架空层、首层、二层、三层及屋顶（公开平面图）
 building_height:
@@ -18,71 +18,71 @@ sources:
   - name: gooood
     url: https://www.gooood.cn/north-shore-auditorium-china-by-vector-architects.htm
     accessed: 2026-08-12
-images: []
-summary: 以架空的三曲面体量保留社区广场的穿透性，再以长坡道、上下叠置的音乐厅与冥想圆厅，组织声音、光与风共同参与的社区礼堂。
+images:
+  - { kind: photo, caption: "鸟瞰，Aerial View", url: "https://oss.gooood.cn/uploads/2023/11/004-North-Shore-Auditorium-China-by-Vector-Architects-960x640.jpg", credit: "摄影：存在建筑；版权：直向建筑" }
+  - { kind: floor-plan, caption: "架空层平面图，Ground floor plan", url: "https://oss.gooood.cn/uploads/2023/11/035-North-Shore-Auditorium-China-by-Vector-Architects-960x1303.jpg", credit: "直向建筑" }
+  - { kind: section, caption: "剖面图，Section", url: "https://oss.gooood.cn/uploads/2023/11/040-North-Shore-Auditorium-China-by-Vector-Architects-960x1229.jpg", credit: "直向建筑" }
+summary: 以架空底层延续社区广场，以外侧坡道接入礼堂，并用音乐厅、下沉舞台与冥想圆厅的竖向叠置联系声音、光和风。
 ---
 
 # 北岸礼堂（North Shore Auditorium）
 
 ## 1. 初始条件
 
-- 项目位于阿那亚秦皇岛友谊湾公共广场中心偏北，北邻食堂市集、西邻公寓、南邻酒店和商店；为直向建筑在该社区的第四项实践。
-- gooood 于 2023 年发布；公开架空层至屋顶平面、剖面、区位图及墙身构造图。
+项目位于阿那亚秦皇岛友谊湾社区广场，北邻食堂市集，西侧为公寓，南侧为酒店和商店。2023 年为项目发布年份，具体竣工日期待核。[直向建筑项目说明](https://www.gooood.cn/north-shore-auditorium-china-by-vector-architects.htm)
 
 ## 2. 核心设计问题
 
-- 广场中心需要音乐空间，却不能用封闭体量截断人流、遮蔽公共场地或把演出与社区日常隔开。
+如何在社区广场中设置小型演出空间，同时维持地面步行、邻近建筑到达和广场停留？
 
 ## 3. 核心设计意图
 
-- 设计方将其想象成落在广场的“精密音乐盒子”，通过调度声音、光和风建立新的音乐厅类型。
+直向建筑用“精密音乐盒子”描述设计，研究声音、光和风如何进入上下叠置的观演与冥想空间。[直向建筑项目说明](https://www.gooood.cn/north-shore-auditorium-china-by-vector-architects.htm)
 
 ## 4. 概念 → 体量
 
-- 三个端面回应进入广场和面向海的方向；三段内凹曲线向相邻建筑退让，形成多种尺度的公共空隙。
+按设计说明，三个端面回应广场到达与海侧方向，三段内凹曲线向邻近建筑退让。可从鸟瞰读出曲边和广场空隙，再回到平面核对落地边界。[广场鸟瞰](https://oss.gooood.cn/uploads/2023/11/004-North-Shore-Auditorium-China-by-Vector-Architects-960x640.jpg)
 
 ## 5. 体量 → 总图
 
-- 底层架空保持广场地面层连通并提供避雨遮荫；北侧长坡道沿曲墙由市集一侧引向抬高的入口门厅。
+北侧沿曲墙的长坡道把市集一侧的广场地面接到架高门厅。礼堂下部留出架空空间。场地小图可用两种标高分别画地面通过与坡道上行。[直向建筑项目说明](https://www.gooood.cn/north-shore-auditorium-china-by-vector-architects.htm)
 
 ## 6. 总图 → 功能
 
-- 上层为天光音乐厅、下层为冥想圆厅；礼堂居于广场中心，架空层承担公共停留，二层设室外平台。
+上部为天光音乐厅，下部为冥想圆厅，建筑下方与广场之间还有架空层。可按不同使用标高标出观演、停留与换层。[剖面](https://oss.gooood.cn/uploads/2023/11/040-North-Shore-Auditorium-China-by-Vector-Architects-960x1229.jpg)
 
 ## 7. 功能 → 平面
 
-- 公开架空层、首层、二层、三层和屋顶平面，表明演出、入口、楼梯与平台按竖向序列组织；房间面积表资料未提供。
+#035 图例标架空层和设备间，另可辨三个落地部位与外侧坡道投影。可把落地边界、设备间和上部投影用不同线型标出，再对照上层图辨入口。[#035 架空层平面](https://oss.gooood.cn/uploads/2023/11/035-North-Shore-Auditorium-China-by-Vector-Architects-960x1303.jpg)
 
 ## 8. 平面 → 剖面
 
-- 剖面是项目起点：下层冥想圆厅仰望中心下沉舞台如悬浮圆盘；音乐厅环舞台两层座席可容纳 48 人，九个黄铜传音孔把声音传至下层。
+#040 可见冥想圆厅、下沉舞台、环绕座席与升起的圆形气枕屋盖。直向建筑称两排座席边缘设 9 个铜质传音孔，用于向下层引导声音。可画两种屋盖状态，在同一位置对照座席、声口和圆厅，实际声学另核。[#040 剖面](https://oss.gooood.cn/uploads/2023/11/040-North-Shore-Auditorium-China-by-Vector-Architects-960x1229.jpg) · [直向建筑项目说明](https://www.gooood.cn/north-shore-auditorium-china-by-vector-architects.htm)
 
 ## 9. 平剖 → 立面与形体
 
-- 东立面大窗在散场时取景海平面；可升降圆形气枕屋盖可把音乐厅转换为露天剧场。材料包括清水混凝土、玻璃、ETFE 膜、金属、黄铜、木材和水磨石。
+东立面的大窗取向海平面。按设计说明，圆形气枕可以升降，在合适天气下打开观演空间。图上可分别标出海侧取景口和屋顶开合界面，操作条件及频率需设备与运营资料。[直向建筑项目说明](https://www.gooood.cn/north-shore-auditorium-china-by-vector-architects.htm)
 
 ## 10. 人流与服务流线
 
-- 公众由北侧坡道抵达门厅，再进入上下叠置的演出空间；架空层允许未购票人流穿越。后台、设备、疏散细节资料未提供。
+把广场地面、外侧坡道、架高门厅与观演空间画成两套可对位的路径。票务、架空层与平台开放、后台和设备维护通道需运营及专项图件核实。
 
 ## 11. 尺度与模数
 
-- 冥想圆厅高 9m，墙角设 50cm 宽可开启玻璃缝；其余层高、跨度、坡道坡度和座席尺寸资料未提供。
+项目建筑面积 455 m²。设计说明列环形两排座席共 48 人，冥想圆厅高 9 m，弧墙墙根开启扇宽 50 cm。坡道坡度、舞台尺寸和构件规格需技术图纸。[直向建筑项目说明](https://www.gooood.cn/north-shore-auditorium-china-by-vector-architects.htm)
 
 ## 12. 室内外关系
 
-- 架空广场、坡道、可升降屋盖、东向海景窗及墙角可开启扇共同把气候、声景与海景引入礼堂。
+设计方将屋顶开口、海侧窗、墙根开启扇和舞台周边缝隙用于组织光、风与视线。可在剖面按开口位置标注各自对应的室内空间，实际采光和通风需专项资料。[直向建筑项目说明](https://www.gooood.cn/north-shore-auditorium-china-by-vector-architects.htm)
 
 ## 13. 最值得学习的设计手法
 
-- 先以广场人流和相邻体量切出曲面边界，再放入演出功能。
-- 用剖面叠置让一个下沉舞台同时服务上下两处听觉体验。
-- 让屋盖转换、通风缝和传音孔成为空间使用方式的一部分。
+用同一标高基准配画地面架空与坡道入口。在闭顶、开顶两张剖面上保持舞台和座席不变，再用箭线单独注明设计的传声和入光位置。
 
 ## 14. 可以迁移到其他项目的方法
 
-- 适用于社区广场内的小型演艺建筑：将地面开放性、可独立穿越的慢行路径和演出状态切换作为同等的总图条件。
+广场内的小型礼堂可先比较落地空间对步行和停留的影响，再测试观演入口与场地各标高的连接。用状态剖面核开口对环境、演出模式和服务的影响。
 
 ## 15. 不应该机械照搬的内容
 
-- 气枕屋盖、声学孔和大面积可开启缝依赖海滨气候、设备维护和声学测试；不同场地必须重新校核防雨、噪声外溢与运营边界。
+气枕屋盖、声口及墙根开扇依赖气候、演出要求与维护能力。新项目应依据雨天使用、外界噪声、疏散与实际声学需要比较做法。

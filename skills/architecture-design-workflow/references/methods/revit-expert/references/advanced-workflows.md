@@ -1,10 +1,8 @@
-> 本文件是唯一建筑设计 Skill 的内部阶段参考；所有工作由当前执行者完成，决定以用户当前授权和主入口为准。历史实测数值仅为例子，不能外推为通用阈值。
-
 # Revit 高级工作流：基准、视图、协作、性能与参数治理
 
-> 适用版本：原则适用于 Revit 2021—2026；界面名称可能随版本变化。
-> 使用方式：遇到多楼层、大体量、链接协作、共享坐标或批量改参任务时按章节读取。
-> 核心原则：基准、坐标、参数、显示和协作各有唯一责任层；不要用后一层修补前一层。
+> 适用范围：本文汇总常见 Revit 工作机制，引用资料的版本见各链接。操作前按项目实际 Revit 版本、桌面/云端协作方式和交付要求核对命令可用性；不可将某一版本的菜单路径或云端流程直接套用于其他环境。
+> 使用方式：按任务选读相关章节。小型单人项目可只采用与当前风险相关的做法；多人、多模型或正式交付项目再补充相应的责任人、记录和检查点。
+> 核心原则：基准、坐标、参数、显示和协作各有责任层；先定位问题所在，再在对应层处理。
 ## 目录
 
 - 1. 高手工作流总图
@@ -36,17 +34,16 @@
 - 多人冲突先查借用、同步和模型拆分，不让每人长期占有整工作集。
 
 Autodesk 将复杂几何、多重参数关系、多重约束、复杂视图和链接文件列为 Revit 性能的主要影响因素；优化应覆盖整个控制链，而不是只盯文件大小。[Autodesk：Performance Optimization for Revit Models](https://help.autodesk.com/cloudhelp/2024/ENU/Revit-Customize/files/GUID-269DCB99-AFA2-4D3F-8666-10E30C7415B6.htm)
-### 1.2 建模前 30 分钟
+### 1.2 建模前的范围确认
 
-- 写出坐标主文件和坐标责任人。
-- 写出所有楼层标高、楼层用途、是否 Building Story。
-- 写出主轴网、局部轴网、斜翼/塔楼轴网的命名空间。
-- 写出模型拆分：建筑、结构、机电、场地、外部环境。
-- 写出浏览器分类字段：专业、用途、区域、阶段、发布状态。
-- 写出最少工作集：共享标高轴网、主体、链接、必要区域。
-- 写出五类代表视图和对应模板。
-- 写出关键共享参数的 GUID、数据类型、实例/类型归属和允许空值。
-- 写出冻结点：何时停止改标高、何时冻结共享坐标、何时冻结图纸编号。
+开工前先确认本项目需要协调的控制项，不设统一的时间门槛或必填治理清单。可按任务选择：
+
+- 多模型坐标协作：指定坐标来源、采用的定位方式和验证责任人。
+- 多楼层项目：核对批准的楼层标高、用途及是否作为 Building Story。
+- 多专业建模：明确模型拆分、链接责任和必要工作集。
+- 多视图出图：确定代表视图、View Template 及浏览器分类方式。
+- 共享参数或批量改参：记录参数身份、数据类型、实例/类型归属及迁移规则。
+- 需要阶段交付时：按项目里程碑约定标高、坐标、图纸编号等变更的复核点；不需要正式冻结流程的项目无需另设冻结点。
 ## 2. 轴网系统化建立与维护
 ### 2.1 建立顺序
 
@@ -101,7 +98,7 @@ Scope Box 能同时控制 Datum 的 3D 范围和视图裁剪；对分翼、塔�
 6. 在总控立面检查高程和上下顺序。
 7. 生成所需平面后立即套用 View Template 和浏览器分类字段。
 8. 将标高纳入合适 Scope Box，整理 2D 端头。
-9. 创建楼梯、核心筒和板洞前，先冻结主要层高。
+9. 建楼梯、核心筒和板洞时，明确它们依赖的楼层标高。标高仍在推敲时，每次变化后用剖面核对净高、坡度与楼板洞口。
 10. 导出关键剖面核对总高、净高、板厚和屋顶关系。
 ### 3.2 标高分类
 
@@ -293,17 +290,19 @@ Manage Links 会显示 Loaded、Not Loaded、Not Found、In Closed Workset、Ref
 - 不因“以后可能用”而把所有字段做共享参数。
 - 不在同一类别创建同名不同 GUID 参数。
 - 批量修改前确认目标是类型还是实例；改类型会影响全部实例。
-- 先用 Schedule 显示旧值、新值、ElementId 和范围，再执行批量写入。
+- 批量写入前，用明细表或查询核对范围和现值；如需对照 ElementId，从查询结果或 Revit 的 IDs of Selection 取得，再预览目标值。
 ### 7.3 公式模式
 
-推荐短公式和中间参数：
+以下为公式示例。参数名、数据类型和单位列开，便于核对公式应填在哪个参数行；先在 Family Types 中按项目设置相应参数，再填入 Formula 列。长度单位应与族参数和项目单位一致。
 
-```text
-Clear_Width = Width - 2 * Frame_Width
-Panel_Count = if(Width < 2400 mm, 2, 3)
-Panel_Width = Clear_Width / Panel_Count
-Has_Transom = Height > 2400 mm
-```
+| 参数 | 类型/单位 | Formula 列示例 |
+| --- | --- | --- |
+| `Clear_Width` | Length | `Width - 2 * Frame_Width` |
+| `Panel_Count` | Integer | `if(Width < 2400 mm, 2, 3)` |
+| `Panel_Width` | Length | `Clear_Width / Panel_Count` |
+| `Has_Transom` | Yes/No | `Height > 2400 mm` |
+
+Revit 的族公式支持条件比较符 `<`、`>`、`=`；Yes/No 参数可由比较表达式直接驱动，示例写法见 Autodesk 公式说明。示例仅说明语法，不代表适用于任意族或设计规范。[Autodesk：Use Conditional Statements in Formulas](https://help.autodesk.com/cloudhelp/2022/ENU/Revit-Model/files/GUID-A0FA7A2C-9C1D-40F3-A808-73CD0A4A3F20.htm) [Autodesk：Formula Examples](https://help.autodesk.com/cloudhelp/2024/ENU/Revit-Model/files/GUID-7610D11E-D1C9-44AF-9B0B-4A75EAC709B9.htm)
 
 使用规则：
 
@@ -378,21 +377,19 @@ Autodesk 将“避免过约束、移除不需要约束、Reveal Constraints 排�
 ### 9.2 单一真源
 
 - 选定一个坐标主文件，通常为场地/测量或经批准的建筑总控模型。
-- 其他模型只从这一真源 Acquire 或由真源 Publish。
-- 不从多个文件依次 Acquire；会形成互相矛盾的坐标历史。
-- Autodesk 官方提示应只从一个文件派生共享坐标。[Autodesk：About Shared Coordinates](https://help.autodesk.com/cloudhelp/2024/CHS/Revit-Collaborate/files/GUID-B82147D6-7EAB-48AB-B0C3-3B160E2DCD17.htm)
+- 其他模型按项目协作方式从这一真源派生共享坐标。桌面文件可根据模型责任方向 Acquire 或 Publish；Revit Cloud Worksharing 下不能向链接模型 Publish 坐标，应采用 Autodesk 说明的云端 Acquire 流程，并核实其对当前宿主模型坐标的影响。
+- 同一模型不要先后从不同来源 Acquire 坐标；坐标来源应保持单一且可追溯。
+- Autodesk 建议只从一个文件派生共享坐标；云端协作时要遵循 Acquire 专用流程，不能照搬桌面文件的 Publish 步骤。[Autodesk：About Shared Coordinates](https://help.autodesk.com/cloudhelp/2023/ENU/Revit-Collaborate/files/GUID-B82147D6-7EAB-48AB-B0C3-3B160E2DCD17.htm) [Autodesk：Acquire Shared Coordinates When Using Revit Cloud Worksharing](https://help.autodesk.com/cloudhelp/2023/ENU/Revit-Collaborate/files/GUID-E4D2529C-7939-4A0F-82F5-36ABC9D8A3D1.htm)
 ### 9.3 建立流程
+
+以下是协调检查点，不是适用于所有工作共享方式的逐步操作说明。云端模型按 Autodesk 的云端 Acquire 流程执行；该流程与本地文件中的 Publish/Acquire 方向并不相同。
 
 1. 确认测量单位、坐标系、北向和基准高程。
 2. 在坐标主文件建立真实场地基准。
-3. 将建筑模型以 Origin to Origin 或明确方式初次链接。
-4. 在主文件中移动/旋转链接到批准位置，不移动建筑内部几何凑坐标。
-5. 选择 Acquire Coordinates 或 Publish Coordinates 的责任方向。
-6. 保存链接共享位置，并记录 Named Position。
-7. 在各模型用 By Shared Coordinates 重载验证。
-8. 用三个以上控制点核对东、北、高程和角度。
-9. 用 Spot Coordinate、Spot Elevation、True North 交叉验证。
-10. 冻结坐标并发布坐标报告。
+3. 本地文件按已确认的原点关系链接，校正链接实例的位置和朝向，再按责任方向执行 Acquire 或 Publish。项目使用命名位置时，记录采用的位置。
+4. 云端协作在需要接收坐标的模型中按 Autodesk 的云端 Acquire 流程操作。云端链接的 Save Positions 功能有产品限制，见 [Autodesk 云端技术说明](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Changing-linked-positions-is-disabled-when-collaborating-on-Autodesk-Docs-when-trying-to-acquire-coordinates-during-Revit-cloud-worksharing.html)。
+5. 按共享坐标重载并核对平面、高程和北向。用能区分平移与转角的控制点，结合 Spot Coordinate、Spot Elevation 和 True North 复核。
+6. 需要多模型交付时，记录经核验的坐标关系及控制点。
 ### 9.4 链接定位选择
 
 - `Auto - Origin to Origin`：初次技术核对或模型原点已协调。
@@ -402,7 +399,7 @@ Autodesk 将“避免过约束、移除不需要约束、Reveal Constraints 排�
 - 不用屏幕目测把模型拖到“差不多重合”。
 ### 9.5 坐标变更协议
 
-- 变更前冻结所有专业发布版本。
+- 多专业正式交付需要统一坐标变更时，先确定各专业使用的模型版本或发布基线；小型单模型任务按实际影响复核即可。
 - 由坐标责任人发布变更说明：平移、旋转、高程、原因、控制点。
 - 在副本验证所有链接 By Shared Coordinates。
 - 逐模型核对 Internal/Project/Survey 三类基准。
@@ -411,17 +408,21 @@ Autodesk 将“避免过约束、移除不需要约束、Reveal Constraints 排�
 - 禁止每个专业独立修正后再“对齐截图”。
 ### 9.6 坐标交付卡
 
+多模型正式协调或下游接收方需要可复现定位时，可交付坐标卡；单模型或无需外部定位的任务不必强制制作。
+
 - 坐标主文件及版本。
 - Revit 版本。
 - Project Base Point 东/北/高程/角度。
 - Survey Point 东/北/高程。
-- Shared Site/Named Position 名称。
+- Shared Site/Named Position 名称（适用时）。
 - True North 与 Project North 关系。
 - 各链接定位方式和状态。
 - 控制点坐标与验证截图。
 - 导出格式的坐标约定。
 - 坐标冻结日期、责任人和变更记录。
 ## 10. 变更与交付检查清单
+
+按项目范围选用以下检查项；不涉及的专业、协作方式或交付格式可标为不适用。该清单是复核提示，不要求所有项目建立完整治理流程。
 ### 10.1 基准
 
 - 轴网和标高命名无默认残留。
@@ -468,7 +469,10 @@ Autodesk 将“避免过约束、移除不需要约束、Reveal Constraints 排�
 - [Autodesk Help：Performance Optimization for Revit Models](https://help.autodesk.com/cloudhelp/2024/ENU/Revit-Customize/files/GUID-269DCB99-AFA2-4D3F-8666-10E30C7415B6.htm)
 - [Autodesk Help：Best Practices: Working on a Team Project](https://help.autodesk.com/cloudhelp/2025/ENU/Revit-Collaborate/files/GUID-80D390B3-D751-4703-BC79-1A66497C1928.htm)
 - [Autodesk Help：Manage Links Dialog](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Collaborate/files/GUID-06B93886-3D55-4967-ABE2-4B6B262663CD.htm)
-- [Autodesk Help：About Shared Coordinates](https://help.autodesk.com/cloudhelp/2024/CHS/Revit-Collaborate/files/GUID-B82147D6-7EAB-48AB-B0C3-3B160E2DCD17.htm)
+- [Autodesk Help：About Shared Coordinates](https://help.autodesk.com/cloudhelp/2023/ENU/Revit-Collaborate/files/GUID-B82147D6-7EAB-48AB-B0C3-3B160E2DCD17.htm)
+- [Autodesk Help：Acquire Shared Coordinates When Using Revit Cloud Worksharing](https://help.autodesk.com/cloudhelp/2023/ENU/Revit-Collaborate/files/GUID-E4D2529C-7939-4A0F-82F5-36ABC9D8A3D1.htm)
+- [Autodesk Help：Use Conditional Statements in Formulas](https://help.autodesk.com/cloudhelp/2022/ENU/Revit-Model/files/GUID-A0FA7A2C-9C1D-40F3-A808-73CD0A4A3F20.htm)
+- [Autodesk Help：Formula Examples](https://help.autodesk.com/cloudhelp/2024/ENU/Revit-Model/files/GUID-7610D11E-D1C9-44AF-9B0B-4A75EAC709B9.htm)
 - [Autodesk Help：Propagate 2D Datum Extents](https://help.autodesk.com/view/RVT/2024/ENU/?guid=GUID-74EB2807-8377-4A24-A2B0-7C01163078CC)
 - [Autodesk Help：Control Visibility of Datums Using Scope Boxes](https://help.autodesk.com/view/RVT/2025/ENU/?guid=GUID-57084384-4D1E-498A-A6F9-CE5C7260A088)
 - [Autodesk Help：Audit a Model](https://help.autodesk.com/cloudhelp/2022/ENU/Revit-GetStarted/files/GUID-5A8746C7-0AC9-41EE-BA21-37A386F2EEA2.htm)
@@ -476,4 +480,3 @@ Autodesk 将“避免过约束、移除不需要约束、Reveal Constraints 排�
 - [Autodesk Help：Constrain Family Geometry](https://help.autodesk.com/cloudhelp/2018/ENU/Revit-Customize/files/GUID-26CE1E00-72C1-49D6-9295-A59F50BAA0EF.htm)
 - [Autodesk Help：About Lookup Tables](https://help.autodesk.com/cloudhelp/2022/ENU/Revit-Customize/files/GUID-91270AEF-225A-49D7-BF84-1F44D1E3E216.htm)
 - [Autodesk University：The Ultimate BIM Workflow Guide for a Design-Build Project](https://www.autodesk.com/autodesk-university/class/Ultimate-BIM-Workflow-Guide-Design-Build-Project-2017)
-

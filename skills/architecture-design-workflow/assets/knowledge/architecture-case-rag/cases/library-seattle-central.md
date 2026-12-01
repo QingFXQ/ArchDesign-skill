@@ -2,12 +2,12 @@
 id: library-seattle-central
 title: 西雅图中央图书馆
 architect: OMA + LMN
-design_team: Bruce Mau Design（平面与标识相关设计，来源页提及）
+design_team: Bruce Mau Design（视觉识别与导向设计）
 year: 2004
 location: 西雅图, 美国
 area_m2: 33700
 site_area_m2:
-floors:
+floors: 11
 building_height:
 type: [library]
 site: [city-center, urban-infill]
@@ -17,63 +17,72 @@ quality: ★★★★
 sources:
   - name: oma
     url: https://www.oma.com/projects/seattle-central-library
-    accessed: 2026-08-12
+    accessed: 2026-11-30
+  - name: lmn-architects
+    url: https://lmnarchitects.com/lmn-research/seattle-central-library-curtain-wall-design
+    accessed: 2026-11-30
+  - name: seattle-public-library
+    url: https://www.spl.org/hours-and-locations/central-library/central-library-highlights/central-library-architecture
+    accessed: 2026-11-30
   - name: archdaily
     url: https://www.archdaily.com/11651/seattle-central-library-oma-lmn
-    accessed: 2026-08-12
+    accessed: 2026-11-30
 images:
-  - { kind: floor-plan, url: "https://www.archdaily.com/11651/seattle-central-library-oma-lmn/57219129e58ece9438000004-seattle-central-library-oma-lmn-plan-2" }
-  - { kind: analysis, url: "https://www.oma.com/projects/seattle-central-library" }
-  - { kind: photo, url: "https://www.archdaily.com/11651/seattle-central-library-oma-lmn" }
-summary: 将图书馆的稳定“平台”与可变“中间层”分开组织，并以连续书籍螺旋处理实体藏书增长。
+  - { kind: "analysis", url: "https://images.adsttc.com/media/images/5721/879a/e58e/ce22/9200/000e/large_jpg/Book_Spiral_Diagram.jpg?1461815190", caption: "Dewey 分类从 000 至 999 的书籍螺旋分析图", source_page: "https://www.archdaily.com/11651/seattle-central-library-oma-lmn/5721879ae58ece229200000e-seattle-central-library-oma-lmn-diagram-book-spiral" }
+  - { kind: "floor-plan", url: "https://images.adsttc.com/media/images/5721/9129/e58e/ce94/3800/0004/large_jpg/pln-02acad.jpg?1461817621", caption: "二层建筑平面", source_page: "https://www.archdaily.com/11651/seattle-central-library-oma-lmn/57219129e58ece9438000004-seattle-central-library-oma-lmn-plan-2" }
+  - { kind: "floor-plan", url: "https://images.adsttc.com/media/images/5721/9203/e58e/ce94/3800/0009/large_jpg/pln-06graphics.jpg?1461817829", caption: "六层建筑平面，书籍螺旋下部", source_page: "https://www.archdaily.com/11651/seattle-central-library-oma-lmn/57219203e58ece9438000009-seattle-central-library-oma-lmn-plan-6" }
+  - { kind: "floor-plan", url: "https://images.adsttc.com/media/images/5721/91de/e58e/ce94/3800/0008/large_jpg/pln-08graphics.jpg?1461817792", caption: "八层建筑平面，连续书架和相邻楼面", source_page: "https://www.archdaily.com/11651/seattle-central-library-oma-lmn/572191dee58ece9438000008-seattle-central-library-oma-lmn-plan-8" }
+  - { kind: "section", url: "https://images.adsttc.com/media/images/5721/9561/e58e/ce40/8a00/0003/large_jpg/sec-bldgBgraphics.jpg?1461818711", caption: "穿过书籍平台、公共空间与错动外墙的建筑剖面", source_page: "https://www.archdaily.com/11651/seattle-central-library-oma-lmn/57219561e58ece408a000003-seattle-central-library-oma-lmn-section-1" }
+  - { kind: "photo", url: "https://images.adsttc.com/media/images/5721/889a/e58e/ce22/9200/0016/large_jpg/15.jpg?1461815420", caption: "街道视角的折面幕墙与入口实景", source_page: "https://www.archdaily.com/11651/seattle-central-library-oma-lmn/5721889ae58ece2292000016-seattle-central-library-oma-lmn-photo" }
+summary: 将馆藏、会议等相对稳定的功能组织成平台，把交流和流动空间置于平台之间；书籍螺旋让非小说馆藏沿连续、无障碍路线穿过四层。
 ---
 
 # Seattle Central Library
 
 ## 1. 初始条件
-该馆服务西雅图 28 分馆系统，建筑项目约 33,700 m²，另有约 4,600 m²停车；功能含总部、阅览室、书籍螺旋、Mixing Chamber、会议、Living Room、员工、儿童与报告厅。[ArchDaily]
+西雅图中央图书馆是“Libraries for All”建设计划完成的第八个项目，由荷兰建筑师 Rem Koolhaas 与西雅图本地 LMN Architects 联合设计。馆方公布建筑面积为 362,987 平方英尺，约合 33,723 m²（取整约 33,700 m²），共 11 层。[Seattle Public Library]
 
 ## 2. 核心设计问题
-在数字媒介扩张与公共领域收缩的背景下，让图书馆成为可读、可扩展的多媒介知识公共空间，而不只是藏书仓库。[OMA]
+在数字媒介扩张与公共领域收缩的背景下，让图书馆成为承载多种媒介知识流通的公共空间，并为持续增长的实体馆藏提供组织系统。[OMA]
 
 ## 3. 核心设计意图
-OMA 明确提出以“知识在所有媒介中的流通”及可增长的实体馆藏为目标；Books Spiral 是其组织系统。[OMA]
+OMA 将功能组织成五个平台与四个流动的“中间平面”，以相对稳定的项目与需要变化、交往的空间共同构成建筑。Books Spiral 为非小说馆藏提供连续组织路线。[OMA；Seattle Public Library]
 
 ## 4. 概念 → 体量
-不同稳定度的项目被分为五个“平台”和四个流动的“中间平面”，再由此推导出错动、折面的外形。[OMA]
+不同项目被归入五个平台；平台之间的四个流动空间承担连接、交往和活动。两者堆叠、错动并由连续折面的外皮包裹，形成建筑标志性的体量。[OMA]
 
 ## 5. 体量 → 总图
-建筑置于市中心街区，外皮包覆各错动体量；公开资料将其描述为面向城市的公共空间，但具体出入口坐标及总图尺寸资料未提供。
+建筑位于西雅图市中心。馆方资料确认 Level 3 的 Living Room 沿第五大道布置；其约 50 英尺高的空间标志着由街道进入的主要公共层。完整总图与用地范围需另查。[OMA；Seattle Public Library]
 
 ## 6. 总图 → 功能
-尺度或技术要求较明确的项目成为平台；需要交流、变化或连接的项目布置在平台间的流动层。这是一种以“项目性质”而非传统楼层类型组织的做法。[OMA]
+尺度或技术要求较明确的项目被组织成平台；需要交流、变化或连接的项目布置在平台之间。这种分组以项目的稳定程度和空间关系为依据，而非把每层处理成单一功能类型。[OMA]
 
 ## 7. 功能 → 平面
-书籍螺旋把 Dewey 十进分类的书架连续排列，避免传统图书馆随收藏增长而被迫切断分类；其余平台与中间层的具体平面可见 ArchDaily 图纸资料。[OMA；ArchDaily]
+Books Spiral 将非小说馆藏沿连续、可无障碍通行的路径布置于第 6 至第 9 层。馆方指出，它承载完整的非小说馆藏；六层和八层的平面可核对书架排列与其他空间的边界。螺旋分析图能补充连续书架分类在不同标高上的关系。[Seattle Public Library；ArchDaily]
 
 ## 8. 平面 → 剖面
-螺旋是跨多层的连续坡道；平台与流动层堆叠使竖向关系本身成为空间与形体的生成器。各层标高资料未提供。
+馆方明确 Books Spiral 从第 6 层连续至第 9 层；公开剖面可对读通高公共空间、书籍平台及外皮折面。建筑各层的完整标高资料未见于指定来源。[Seattle Public Library；LMN]
 
 ## 9. 平剖 → 立面与形体
-折面网格外壳响应内部错动的平台：形体不是附加象征，而是容纳不同项目尺寸与中间空间的结果。[OMA]
+外皮采用连续的玻璃与金属网格围护，菱形构件跨越折面并回应平台错动。LMN 说明，外壳和结构系统共同工作，形式同时受到功能、结构、热工、防水、维护与施工条件影响。[LMN]
 
 ## 10. 人流与服务流线
-读者由图书管理员引导进入 Books Spiral；公众、会议和阅读活动通过中间层发生交汇。后勤、还书及馆员专用流线的完整资料未提供。
+公共空间穿插于平台之间；Books Spiral 为第 6 至第 9 层的非小说馆藏提供连续无障碍路线。现有指定来源未完整说明馆员、还书、书车及后勤流线，相关做法不作推断。[OMA；Seattle Public Library]
 
 ## 11. 尺度与模数
-已知主要建筑项目约 33,700 m²、停车约 4,600 m²。螺旋开馆时有 6,233 组书架、约 780,000 册容量，并预留至约 1,450,000 册的增长（Archello 转引 OMA 项目资料）；柱网及层高资料未提供。
+馆方公布全馆 11 层、建筑面积 362,987 平方英尺（约 33,723 m²）。Books Spiral 跨第 6 至第 9 层。已核资料未给出可核对的完整柱网、层高及藏书容量表。[Seattle Public Library]
 
 ## 12. 室内外关系
-棱面玻璃围护将城市光线与视野引入公共空间，建筑以清晰的城市形象回应市中心；精确遮阳与热工策略资料未提供。
+玻璃与金属网外皮将不同朝向和折面纳入统一的菱形构件系统。LMN 介绍，受日照较强的玻璃面使用夹层金属网遮挡直射阳光，同时保留对外视线；外围护还针对热工、防雨和检修进行了专门设计。[LMN]
 
 ## 13. 最值得学习的设计手法
-- 先按功能的稳定/可变属性分组，再决定空间关系。
-- 用连续坡道解决“不断增长、不能断类”的馆藏系统问题。
-- 让平台之间的中间层承担偶遇、交流和方向转换，而不是把交通当作剩余空间。
-- OMA 的标志性手法是程序化推演：把功能矛盾、容量和公共性转化为体量和城市图像。
+- 先按功能的稳定程度分组，再决定平台与公共空间的关系。
+- 让馆藏组织系统回应分类连续性和无障碍使用，而非把坡道形式本身当作目标。
+- 把平台之间的空间用于交流、活动和方向转换，使交通与公共空间相互支持。
+- 让立面、结构、遮阳、防水和维护从设计早期协同推敲。[OMA；LMN]
 
 ## 14. 可以迁移到其他项目的方法
-适用于复合图书馆、文化中心和学习综合体：找出必须稳定的“硬平台”和应允许变化的“软层”。迁移时须把无障碍、疏散距离、书车与货梯等运营条件纳入连续系统。
+适用于复合图书馆、文化中心和学习综合体：识别必须稳定的功能与需要变化、交往的空间，再测试它们如何连接。迁移连续馆藏系统时，应同时核对无障碍、疏散、书车和货梯等运营条件。
 
 ## 15. 不应该机械照搬的内容
-书籍螺旋适合连续实体分类，不等于所有流线都应坡道化；高度折叠外壳也会使结构、围护、导视和维护复杂化，必须与本地公共图书馆的预算和使用频率匹配。
+连续书籍螺旋适合馆藏分类和跨层访问需求，不等于所有流线都应坡道化。高度折叠的外壳需要精细协调结构、围护、遮阳、排水和检修；是否采用应由场地、使用方式和维护能力决定。

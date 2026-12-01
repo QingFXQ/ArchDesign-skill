@@ -160,18 +160,33 @@ class StageTests(unittest.TestCase):
     def test_revision_advances_by_stage_and_revisiting_history_keeps_lineage(self):
         state = new_project(["concept", "develop"])
         prep = add_revision(state, "concept", "first")
-        add_revision(state, "concept", "revised")
-        with self.assertRaisesRegex(ValueError, "approval basis"):
-            add_revision(state, "develop", "detail")
-        approval = {"by": "user", "basis": "select concept for detailing"}
-        third = add_revision(state, "develop", "detail", approval=approval)
-        with self.assertRaises(ValueError):
-            add_revision(state, "develop", "use original", source=prep["id"])
-        restored = add_revision(state, "develop", "use original", source=prep["id"], approval=approval)
+        revised = add_revision(state, "concept", "revised")
+        third = add_revision(state, "develop", "detail")
+        restored = add_revision(state, "develop", "use original", source=prep["id"])
         self.assertEqual(third["id"], "develop/V1")
+        self.assertEqual(third["source"], revised["id"])
+        self.assertIsNone(third["approval"])
         self.assertEqual(restored["id"], "develop/V2")
         self.assertEqual(restored["source"], "concept/V1")
         self.assertEqual(restored["parent"], "develop/V1")
+        self.assertIsNone(restored["approval"])
+        validate_state(state)
+
+    def test_explicit_approval_requirement_checks_stage_changes_and_historical_sources(self):
+        state = new_project(["concept", "develop"])
+        prep = add_revision(state, "concept", "first", require_approval=True)
+        with self.assertRaisesRegex(ValueError, "approval basis"):
+            add_revision(state, "develop", "detail", require_approval=True)
+        approval = {"by": "user", "basis": "select concept for detailing"}
+        third = add_revision(state, "develop", "detail", approval=approval, require_approval=True)
+        with self.assertRaisesRegex(ValueError, "noncurrent revision"):
+            add_revision(state, "develop", "use original", source=prep["id"], require_approval=True)
+        restored = add_revision(
+            state, "develop", "use original", source=prep["id"], approval=approval,
+            require_approval=True,
+        )
+        self.assertEqual(third["approval"], approval)
+        self.assertEqual(restored["approval"], approval)
         validate_state(state)
 
     def test_pause_blocks_revisions_until_approval_to_resume(self):
@@ -203,11 +218,18 @@ class StageTests(unittest.TestCase):
             subprocess.run([sys.executable, str(script), str(path), "init", "study", "detail"],
                            check=True, capture_output=True)
             before = path.read_bytes()
-            result = subprocess.run([sys.executable, str(script), str(path), "record", "detail", "--note", "try"],
-                                    capture_output=True)
+            record = [sys.executable, str(script), str(path), "record", "detail", "--note", "try"]
+            result = subprocess.run([*record, "--require-approval"], capture_output=True)
             self.assertEqual(result.returncode, 2)
+            self.assertIn(b"approval basis", result.stderr)
             self.assertEqual(path.read_bytes(), before)
             self.assertFalse(path.with_name(path.name+".lock").exists())
+
+            result = subprocess.run(record, check=True, capture_output=True)
+            revision = json.loads(result.stdout)
+            self.assertEqual(revision["id"], "detail/V1")
+            self.assertIsNone(revision["approval"])
+            self.assertEqual(json.loads(path.read_bytes())["revisions"], [revision])
 
 
 class SiteTests(unittest.TestCase):

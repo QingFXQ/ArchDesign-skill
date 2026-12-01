@@ -2,12 +2,12 @@
 id: museum-gc-prostho
 title: GC Prostho 博物馆研究中心
 architect: Kengo Kuma & Associates
-design_team:
+design_team: Shin Oba、Sayaka Mizuno（KKAA 项目组）；Jun Sato（木格结构研究）
 year: 2010
-location: 春日井, 日本
-area_m2:
+location: 春日井市, 爱知县, 日本
+area_m2: 626
 site_area_m2:
-floors:
+floors: 地上 3 层、地下 1 层
 building_height:
 type: [museum, exhibition]
 site: [suburban]
@@ -15,62 +15,71 @@ strategy: [repeating-bays, material-weathering, public-interface]
 problem: [cultural-integration, human-scale, indoor-outdoor]
 quality: ★★★★
 sources:
+  - name: kengo-kuma-and-associates
+    url: https://kkaa.co.jp/project/gc-prostho-museum-research-center/?language=en
+    accessed: 2026-11-30
   - name: archdaily
     url: https://www.archdaily.com/199442/gc-prostho-museum-research-center-kengo-kuma-associates
-    accessed: 2026-08-12
+    accessed: 2026-11-30
 images:
-  - { kind: floor-plan, url: "https://www.archdaily.com/199442/gc-prostho-museum-research-center-kengo-kuma-associates/5004e0d728ba0d4e8d000ad9-gc-prostho-museum-research-center-kengo-kuma-associates-floor-plans" }
-  - { kind: elevation, url: "https://www.archdaily.com/199442/gc-prostho-museum-research-center-kengo-kuma-associates" }
-  - { kind: photo, url: "https://www.archdaily.com/199442/gc-prostho-museum-research-center-kengo-kuma-associates" }
-summary: 从传统 Chidori 玩具榫接推导三维木格，令结构、围护、展陈形象和可手工理解的构造成为同一系统。
+  - { kind: elevation, title: "Elevation", url: "https://images.adsttc.com/media/images/5004/e0d2/28ba/0d4e/8d00/0ad7/large_jpg/stringio.jpg?1414027324" }
+  - { kind: floor-plan, caption: "首层平面及场地定位图", url: "https://images.adsttc.com/media/images/5004/e0d4/28ba/0d4e/8d00/0ad8/large_jpg/stringio.jpg?1414027326" }
+  - { kind: floor-plan, caption: "地下层、二层、三层平面和功能图例", url: "https://images.adsttc.com/media/images/5004/e0d7/28ba/0d4e/8d00/0ad9/large_jpg/stringio.jpg?1414027328" }
+  - { kind: section, caption: "展厅、跨层木格及实验空间的剖面", url: "https://images.adsttc.com/media/images/5004/e0d9/28ba/0d4e/8d00/0ada/large_jpg/stringio.jpg?1414027329" }
+  - { kind: photo, title: "Exterior View", url: "https://images.adsttc.com/media/images/5004/e0bb/28ba/0d4e/8d00/0ad0/large_jpg/stringio.jpg?1414027311" }
+  - { kind: photo, caption: "正视外侧木格与上部挑出", url: "https://images.adsttc.com/media/images/5004/e0be/28ba/0d4e/8d00/0ad1/large_jpg/stringio.jpg?1414027313" }
+  - { kind: photo, caption: "展厅室内木格与玻璃边界", url: "https://images.adsttc.com/media/images/5004/e0c1/28ba/0d4e/8d00/0ad2/large_jpg/stringio.jpg?1414027315" }
+summary: 以飞驒高山传统木制玩具的接合逻辑为原型，用无胶木构网格形成承重体系与展品陈列架；木格外层与建筑围护共同塑造光影和立面层次。
 ---
-
 # GC Prostho Museum Research Center
 
+[KKAA]: https://kkaa.co.jp/project/gc-prostho-museum-research-center/?language=en
+[ArchDaily]: https://www.archdaily.com/199442/gc-prostho-museum-research-center-kengo-kuma-associates
+
 ## 1. 初始条件
-该中心位于日本春日井，为牙科相关企业的博物馆与研究中心；公开项目页提供建筑平面图，但完整面积、用地和层数未提供。[ArchDaily]
+项目位于日本爱知县春日井市，为 GC Prostho 博物馆研究中心。KKAA 将项目归为 Office 与 Gallery/Museum/Cultural，标注 2010 年建成、建筑面积 626 m²、地上 3 层及地下 1 层。[KKAA] ArchDaily 页面另列面积 421 m²，与 KKAA 数据不一致；本条采用建筑师官网数据，面积口径差异尚无法核实。[ArchDaily]
 
 ## 2. 核心设计问题
-如何让企业研究展示不成为封闭盒子，而可借地方木作与玩具的构造逻辑建立可感知的公共形象。
+如何把地方木制玩具的接合规则转化为中等规模木结构，使文化来源、结构表达与博物馆陈列发生直接联系。
 
 ## 3. 核心设计意图
-隈研吾在项目说明中提出：以小单元像玩具一样由手组合，创造一个“宇宙”的可能性。[ArchDaily]
+项目说明从飞驒高山地区流传的 Cidori（传统木制玩具）出发，以小木构件组合成可扩展的系统。建筑师将其视为由小单元构成整体的尝试，而非对传统形式的外观复制。[KKAA] · [ArchDaily]
 
 ## 4. 概念 → 体量
-传统 Chidori 榫接单元被扩展为三维木格；重复构件的相互咬合构成厚而多孔的外部体量。
+小截面木构件相互接合并重复，形成连续的三维格网。ArchDaily 说明该系统由 60 × 60 mm 木构件组成，构件长度包括 2 m 和 4 m，格网模数为 500 mm；KKAA 确认 6 × 6 cm 木构件构成该中等规模木结构。格网向上部延伸并挑出，保护木构件免受雨淋。[KKAA] · [ArchDaily]
 
 ## 5. 体量 → 总图
-木格建筑作为场地的显性入口与展陈容器；项目页未提供可核验的总图、道路关系和出入口坐标。
+建筑位于春日井市，整体以木构格网形成醒目的文化设施形象。首层图附小比例场地定位图，可确认与周边街廓的相对关系。详细道路、景观及运输进场图仍需另查。
 
 ## 6. 总图 → 功能
-已知用途为博物馆研究中心；展览、研究、办公、服务的确切分区与面积资料未提供。
+建筑师官网将项目列为 Office 与 Gallery/Museum/Cultural；官网说明木格网同时支持结构并作为馆内展品的陈列空间。博物馆、研究及办公功能的详细面积和分区资料未提供，不能据项目名称推定具体房间布局。[KKAA]
 
 ## 7. 功能 → 平面
-ArchDaily 图集公开平面图；可确认设计由格构体系而非传统幕墙盒子定义边界。对具体房间和流线的解读，资料未提供。
+首层的编号图例标出展厅和电气机房。另一张图含地下层、二层和三层，可核对档案、公共空间、露台与实验室的相对位置。房间面积与完整参观路线仍待核实。木格网兼作展品陈列架这一功能由建筑师官网明确说明；它不意味着所有室内功能均由格网承担。[KKAA] · [ArchDaily]
 
 ## 8. 平面 → 剖面
-木格向上叠合形成多层次厚度和顶部轮廓；正式剖面标高和跨度未在已核验来源中列出。
+项目为地上 3 层、地下 1 层。公开剖面可用于观察格网跨层延续、上部挑出与建筑围护之间的关系；剖面穿过地下公共空间、首层展厅、上部实验室以及带木格的挑空。具体净高、跨度及连接详图需另查。[KKAA] · [ArchDaily]
 
 ## 9. 平剖 → 立面与形体
-立面就是构造格网：小构件在各方向延续，透空处产生光影与半室外感，避免以独立装饰覆盖结构。
+外部木构网格是可见的结构与展示系统，不应描述为没有玻璃围护的开放木壳。公开剖面和照片显示格网与室内围护存在层次关系；木格网并不等同于气密、防水的玻璃边界。建筑师说明上部挑出用于遮护木材，边缘木构件以白色涂料保护。[KKAA] · [ArchDaily]
 
 ## 10. 人流与服务流线
-访客经入口进入展示/研究设施；员工、设备、实验流程和消防疏散资料未提供。
+平面图可作为分析入口和参观组织的依据，但已核验文字没有说明访客、员工、研究活动、后勤及疏散路线的具体安排。不要将推测流线写成已确认的设计事实。
 
 ## 11. 尺度与模数
-资料未提供总面积、构件截面、节点尺寸、跨度与层高。公开平面图可作为进一步读图的依据。[ArchDaily]
+建筑面积以 KKAA 官网的 626 m² 为准；ArchDaily 另列 421 m²，存在未解释的数据差异。已知木构件截面为 60 × 60 mm，长度有 2 m、4 m 两种，形成 500 mm 方格网。ArchDaily 还说明玩具原型的木条截面为 12 mm 方形；这不是建筑木构件尺寸。[KKAA] · [ArchDaily]
 
 ## 12. 室内外关系
-多孔木格使光、视线与空气在厚边界内渐变，而非在一张玻璃幕墙处骤然切断；热工及防雨细节资料未提供。
+木格网提供外部遮护、光影层次和展品陈列界面，室内围护仍需独立解决防雨、气密、热工与消防要求。不得把格网孔隙直接解释为可自由通风的室内外边界；现有项目页没有给出玻璃构造、热工性能或开启方式的技术参数。[KKAA]
 
 ## 13. 最值得学习的设计手法
-- 从地方玩具/手工构造抽取可重复的空间规则，而不复制传统外观。
-- 让结构、围护和视觉身份共用同一构件语言。
-- 用“厚边界”的孔隙调节光影与接近感。
-- 隈研吾的标志性手法是以细小、可触的材料单元消解大体量，让建筑与环境呈现渐变关系。
+- 从地方木制玩具提取接合与扩展规则，再通过结构测试验证尺度放大。ArchDaily 记载结构工程师进行了抗压与抗弯测试。
+- 让木格网同时承担结构作用和展品陈列作用，减少概念与室内使用之间的脱节。
+- 通过 500 mm 格网重复组织构件，并用上部挑出及边缘白色涂层回应木材耐候问题。
+- 将外部格网、室内围护和展陈功能视为相关但不同的系统，避免把视觉上的通透等同于围护性能。[KKAA] · [ArchDaily]
 
 ## 14. 可以迁移到其他项目的方法
-适用于小型文化馆、校园入口和展亭：先确认本地材料与连接工艺，再以原型节点测试视觉、受力和维护。潮湿或高火险地区需要重新设计耐久、防火和防虫体系。
+适用于小型文化设施、校园展厅或入口空间的，是先研究本地构造原型，再制作节点样件并验证受力、装配、公差、展示适配与维护。木格网方案仍需按当地雨水、火灾、虫害、耐久和围护要求进行工程设计，不应直接照搬本项目构件尺寸。
 
 ## 15. 不应该机械照搬的内容
-可手工理解的木榫不等同于可无工程验证地放大；复杂格构会带来节点公差、防水、耐候和清洁成本，尤其不应把“透明”误作没有围护性能。
+玩具接合逻辑不能替代结构设计。ArchDaily 提到工程师通过抗压和抗弯试验验证系统；KKAA 说明本项目未使用胶粘剂，但这不能外推为任何木格网都可无胶放大。上部挑檐和边缘涂层是针对木材保护的项目做法，不能单独证明木材免于维护。格网也不是玻璃或其他气密防水围护的替代品；博物馆、研究和办公功能的具体分区、流线及各专业系统应以项目图纸与规范核定。

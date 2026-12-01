@@ -2,81 +2,93 @@
 id: museum-menil-collection
 title: 梅尼尔收藏馆
 architect: Renzo Piano Building Workshop
-design_team:
-year: 1986
+design_team: Piano & Fitzgerald
+year: "1982–1987"
 location: 休斯敦, 美国
-area_m2:
-site_area_m2:
-floors:
-building_height:
+area_m2: 9290
+site_area_m2: 19100
+floors: 地上2层、地下1层（基金会档案）
+building_height: 13.4
 type: [museum]
 site: [urban-infill, landscape]
 strategy: [daylight-ventilation, repeating-bays, public-interface]
 problem: [daylight-ventilation, human-scale, cultural-integration]
 quality: ★★★★
 sources:
-  - name: archdaily
-    url: https://www.archdaily.com/171974/ad-classics-menil-collection-renzo-piano
-    accessed: 2026-08-12
-  - name: rpbw
-    url: https://www.rpbw.com/publications/renzo-piano-the-menil-collection-monograph-renzo-piano-foundation-2007
-    accessed: 2026-08-12
-  - name: great-buildings-archive
-    url: https://web.archive.org/web/20091130195451/http:/www.greatbuildings.com/buildings/Menil_Collection.html
-    accessed: 2026-08-12
+  - name: RPBW project record
+    url: https://www.rpbw.com/project/the-menil-collection
+    accessed: 2026-11-30
+  - name: Menil main building history
+    url: https://www.menil.org/index.php/campus/main-building
+    accessed: 2026-11-30
+  - name: Menil press release (area and opening date)
+    url: https://www.menil.org/press/the-menil-collection-to-reopen-main-museum-building-on-september-22-2018-with-reimagined-gallery-spaces-devoted-entirely-to-the-growing-permanent-collection
+    accessed: 2026-11-30
+  - name: Fondazione Renzo Piano project archive and drawings
+    url: https://fondazionerenzopiano.org/en/project/menil-collection/
+    accessed: 2026-11-30
 images:
-  - { kind: floor-plan, url: "https://web.archive.org/web/20091130195451/http:/www.greatbuildings.com/buildings/Menil_Collection.html" }
-  - { kind: section, url: "https://web.archive.org/web/20091130195451/http:/www.greatbuildings.com/buildings/Menil_Collection.html" }
-  - { kind: photo, url: "https://www.archdaily.com/171974/ad-classics-menil-collection-renzo-piano" }
-summary: 以低矮、可变的画廊与“叶片”天光屋顶，使博物馆顺从住宅区尺度并把自然光变成精细的展陈系统。
+  - kind: floor-plan
+    title: Floor plan level (MEN_E_036, March 1987; Piano & Fitzgerald)
+    url: https://fondazionerenzopiano.org/en/project/menil-collection/drawing-533.pdf
+  - kind: section
+    title: Section B (MEN_E_022, December 1981; Piano & Fitzgerald)
+    url: https://fondazionerenzopiano.org/it/project/menil-collection/drawing-536.pdf
+  - kind: roof-detail
+    title: Ferrocement leaf setting out (MEN_E_045, 10 September 1983; Gentry, Haynes & Whaley)
+    url: https://fondazionerenzopiano.org/en/project/menil-collection/drawing-543.pdf
+  - kind: photo
+    title: Exterior photograph, RPBW project archive; Hickey & Robertson Photography
+    url: https://cdn.sanity.io/images/zi3g9jaq/production/171088892f07c8d8ed38e3c1959658d495f1ffc2-1400x1097.jpg?fm=webp&q=80&w=1224
+summary: 以低矮的邻里尺度、连续展厅和过滤自然光的“叶片”屋顶，将艺术展示、保存与周边住宅环境结合。
 ---
 
 # The Menil Collection
 
 ## 1. 初始条件
-多米尼克·德·梅尼尔希望新馆既容纳藏品，也成为音乐、文学、戏剧和文化教育中心；场地是低密住宅环绕的小公园，1982–1986 年建设。[Great Buildings Archive；ArchDaily]
+梅尼尔收藏馆位于休斯敦一处 1920 年代住宅区公园内。项目由 Renzo Piano 与 Richard Fitzgerald 合作设计，RPBW 将项目年代列为 1982–1987，基金会档案另记设计为 1981–1984、施工为 1984–1987。博物馆于 1987 年 6 月向公众开放。[RPBW 项目记录](https://www.rpbw.com/project/the-menil-collection)；[Menil 建筑史](https://www.menil.org/index.php/campus/main-building)
 
 ## 2. 核心设计问题
-如何取得艺术展陈需要的自然光和可控环境，同时保持对住宅区的低姿态与亲近尺度。
+如何让展厅获得可调控的自然光，同时保护藏品，并让大型文化设施保持住宅街区的低矮尺度和亲近感。
 
 ## 3. 核心设计意图
-业主要求“外面小、里面大”；RPBW 记录项目从这一协作开始，并以顶部采光为核心议题。[RPBW]
+设计回应 Dominique de Menil 提出的“外面小、里面大”：建筑比例和材料呼应邻近平房，并以自然光与藏品保护作为并行的设计原则。[RPBW](https://www.rpbw.com/project/the-menil-collection)；[Menil 建筑史](https://www.menil.org/index.php/campus/main-building)
 
 ## 4. 概念 → 体量
-低而平的展馆以重复的薄型屋顶“叶片”覆盖自由平面和画廊；叶片下方采光、上方密闭空间被分层处理。[Great Buildings Archive]
+低长体量围绕展厅和内部公共空间展开。灰色柏木外墙、深檐和周边住宅的材料及尺度相呼应；建筑的低轮廓与院落草坪共同构成临街界面。[RPBW](https://www.rpbw.com/project/the-menil-collection)；[Menil 主馆](https://www.menil.org/index.php/campus/main-building)
 
 ## 5. 体量 → 总图
-建筑置于低层住宅间的草坪公园，外墙木构语汇回应周边住宅。具体道路、入口及总图标注资料未提供。[Great Buildings Archive]
+主馆置于住宅区街块与草坪公园中，周边设有遮阴步行廊和停留空间。Fondazione Renzo Piano 档案列有 1987 年 3 月的总平面图；具体道路、入口与场地尺寸应以该原图核读，不由照片推断。[Menil 主馆](https://www.menil.org/index.php/campus/main-building)；[基金会图纸档案](https://fondazionerenzopiano.org/en/project/menil-collection/)
 
 ## 6. 总图 → 功能
-来源确认展览、文化活动及未展出作品的空调“库藏”上层；完整功能面积与行政后勤分区资料未提供。
+Menil 官方新闻稿记载主馆总建筑面积为 100,000 平方英尺，约 9,290 平方米；其中展览画廊为 30,000 平方英尺，约 2,787 平方米，其余空间包括藏品储存、保护修复、图书馆、档案及员工办公空间。Fondazione Renzo Piano 项目档案另列总建筑面积 10,900 平方米，与 Menil 新闻稿数据不一致；本条目面积字段暂按博物馆新闻稿记录，需确认两者统计口径后再消除差异。不能把画廊面积当作全馆面积。[Menil 官方新闻稿](https://www.menil.org/press/the-menil-collection-to-reopen-main-museum-building-on-september-22-2018-with-reimagined-gallery-spaces-devoted-entirely-to-the-growing-permanent-collection)
 
 ## 7. 功能 → 平面
-展厅以可变、开放为目标；公开档案列有平面图。逐展厅尺寸、展线与可移动隔墙资料未提供。[Great Buildings Archive]
+基金会档案中的 1987 年 3 月平面图标有展厅、门厅、长廊、图书馆、阅览室、员工空间、收件登记区和保护修复实验室。该图可用于识读空间关系；未从图纸测算房间尺寸或声称隔墙可移动。[平面图 MEN_E_036](https://fondazionerenzopiano.org/en/project/menil-collection/drawing-533.pdf)
 
 ## 8. 平面 → 剖面
-剖面关键是下方展厅、上方密闭藏品库与叶片式天光构件的叠合，天然光被置于所有设计阶段的优先位置。[Great Buildings Archive]
+基金会档案的早期设计剖面 Section B（MEN_E_022，1981 年 12 月）呈现展厅、长廊、藏品储存、工作空间和地下服务空间的剖面关系。该剖面用于核对建筑空间层次；屋顶叶片的构造和尺寸应另看屋顶详图，不能从建筑剖面本身推断。[建筑剖面 MEN_E_022](https://fondazionerenzopiano.org/it/project/menil-collection/drawing-536.pdf)
 
 ## 9. 平剖 → 立面与形体
-外部呈低长的灰白钢、玻璃和木质细部；轻盈细部服务于住宅区尺度和内部均匀采光，而非纪念碑式体量。
+主馆以灰色柏木覆面、低长轮廓和连续遮檐融入住宅街区。基金会档案有建筑立面原图，并记录地上两层、地下一层，建筑高度 13.4 米。[RPBW](https://www.rpbw.com/project/the-menil-collection)；[基金会图纸档案](https://fondazionerenzopiano.org/en/project/menil-collection/)
 
 ## 10. 人流与服务流线
-公众进入开放画廊；藏品库位于上部的受控空间。装卸、艺术品流线及安保节点资料未提供。
+1987 年平面图标有门厅、公共长廊、收件登记和后勤空间，可用于追踪参观与工作空间的相邻关系。具体装卸路线、安保节点及藏品流线未由现有图纸条目完整核实，保留为待查项。[平面图 MEN_E_036](https://fondazionerenzopiano.org/en/project/menil-collection/drawing-533.pdf)
 
 ## 11. 尺度与模数
-已核验来源未提供建筑面积、柱网、层高及叶片精确尺寸；平面与剖面资料可供进一步图纸研究。[Great Buildings Archive]
+Menil 新闻稿记录全馆约 9,290 平方米、展厅约 2,787 平方米；Fondazione Renzo Piano 项目档案记全馆 10,900 平方米，面积口径差异待核实。基金会列项目用地为 19,100 平方米。阅读模数可从平面的规则柱网和叶片布置详图入手。[Menil 官方新闻稿](https://www.menil.org/press/the-menil-collection-to-reopen-main-museum-building-on-september-22-2018-with-reimagined-gallery-spaces-devoted-entirely-to-the-growing-permanent-collection)；[基金会图纸档案](https://fondazionerenzopiano.org/en/project/menil-collection/)
 
 ## 12. 室内外关系
-草坪、低檐和邻里木构语汇降低文化设施的距离感；天光通过屋顶系统被过滤，室内并非简单玻璃盒。
+围绕建筑的步行廊提供遮阴与座位，草坪用于休憩及公共活动；馆内自然光经过专门的屋顶系统过滤，以兼顾观展体验和藏品保护。[Menil 主馆](https://www.menil.org/index.php/campus/main-building)；[RPBW](https://www.rpbw.com/project/the-menil-collection)
 
 ## 13. 最值得学习的设计手法
-- 将展陈采光置于体量、构造和细部共同推导的起点。
-- 以低姿态与材料尺度回应住宅邻里。
-- 把可变画廊和高要求库藏叠置但分开环境条件。
-- 伦佐·皮亚诺的标志性手法是把技术细部、轻盈结构与自然光调校为服务艺术和人的系统。
+- 从展陈采光和藏品保护共同推导屋顶、结构与构造细部。
+- 以低矮体量、灰色柏木和遮檐回应住宅邻里。
+- 将展厅、藏品储存、修复与研究空间纳入同一座博物馆，并在平面和剖面中辨析各自关系。
+- 把技术构件作为环境调节系统的一部分，而非独立装饰。
 
 ## 14. 可以迁移到其他项目的方法
-适用于住宅区内的美术馆、学校展厅：以可维护的顶光装置提供均匀光，再分开受控库房。须按当地日照、紫外线、湿度和展品敏感度重新计算。
+住宅区内的美术馆或学校展厅可研究其低檐尺度、邻里界面和自然采光策略。屋顶采光需根据当地日照、紫外线、湿度和展品敏感度重新计算。
 
 ## 15. 不应该机械照搬的内容
-“叶片”屋顶只在严密的防水、清洁、遮阳与恒温体系中才成立；低体量也会占用较大地面，不适合高密度地块直接复制。
+叶片屋顶依赖精细的结构、遮光、防水和维护安排；低矮布局也需要较大的场地面积。迁移前应先核对气候、维护能力、藏品要求和用地条件。

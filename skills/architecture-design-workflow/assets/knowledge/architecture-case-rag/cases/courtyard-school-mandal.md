@@ -3,11 +3,11 @@ id: courtyard-school-mandal
 title: 庭院学校
 architect: Manayan Architects
 design_team: "资料未提供"
-year: 2024
+year:
 location: Mandal, India
 area_m2:
 site_area_m2:
-floors: 两层（来源文字说明）
+floors: 两层（设计方说明）
 building_height:
 type: [school, education]
 site: [rural, flood-prone]
@@ -15,60 +15,72 @@ strategy: [courtyard, stilted-structure, incremental-growth]
 problem: [flood-resilience, community]
 quality: ★★
 sources:
-  - name: divisare
+  - name: Manayan Architects 项目说明（Divisare）
     url: https://divisare.com/projects/527912-manayan-architects-manthan-mevada-the-courtyard-school
     accessed: 2026-08-11
 images:
   - { kind: photo, url: "https://images.divisare.com//images/c_limit,f_auto,h_2000,q_auto,w_3000/v1743429304/f44f3c3d-57c6-466e-b938-1f3419e2c960/manayan-architects-manthan-mevada-the-courtyard-school.jpg" }
-summary: 在季节性洪泛的村庄边缘，以架空的两层庭院学校应对洪水，并借混凝土网格支持按需增建教室。
+summary: 印度 Mandal 的两层学校把教室与户外活动空间排在中央庭院周边。设计方以抬高结构回应季节性洪泛，以混凝土网格预留调整和增建。
 ---
 
 # The Courtyard School
 
 ## 1. 初始条件
-项目位于印度 Mandal 的村庄边缘，所在区域受邻近河流的可控季节性洪水影响。项目为两层教育空间，来源未提供面积；既有树木被保留并纳入设计。
+
+学校位于印度 Mandal 村庄边缘，邻河场地受季节性洪泛影响。Divisare 图文于 2025 年发布，完工年份尚待核实。[Manayan Architects 项目说明](https://divisare.com/projects/527912-manayan-architects-manthan-mevada-the-courtyard-school)
 
 ## 2. 核心设计问题
-在季节性洪水风险下，提供可使用、可扩展且有社区凝聚力的学校空间。
+
+在可能发生季节性洪泛的场地，如何抬高教学空间并维持教室与庭院、树下活动的联系？
 
 ## 3. 核心设计意图
-设计以庭院为中心，用教室围合出遮阴的多功能空间，并通过保留树木、架空结构和可增量扩展的体系，使学校适应环境与未来需求。
+
+Manayan Architects 以庭院为中心布置教室和遮阴活动空间，保留既有树木，并以抬高结构回应邻河洪泛。[Manayan Architects 项目说明](https://divisare.com/projects/527912-manayan-architects-manthan-mevada-the-courtyard-school)
 
 ## 4. 概念 → 体量
-教室围绕宽敞庭院布置，形成两层遮阴空间；建筑整体架在柱上，以抬升体量回应洪水。
+
+项目说明描述两层教室环绕庭院，建筑架在柱上，使下方形成有遮阴的空间。可画抬升体量、庭院和架空边缘的关系示意。[Manayan Architects 项目说明](https://divisare.com/projects/527912-manayan-architects-manthan-mevada-the-courtyard-school)
 
 ## 5. 体量 → 总图
-学校位于村庄边缘，并结合既有树木形成庭院周围及更小尺度的阴影口袋空间。完整总图、道路与入口位置资料未提供。
+
+将村庄、近河环境、既有树木及庭院作为总图分析要素。树木位置、入口及岸线高程需场地测绘。[Manayan Architects 项目说明](https://divisare.com/projects/527912-manayan-architects-manthan-mevada-the-courtyard-school)
 
 ## 6. 总图 → 功能
-中央庭院兼作露天剧场和祈祷厅；教室沿庭院组织，每间教室均有相邻的室外活动空间。
+
+设计方描述中央庭院兼作露天剧场与祈祷空间，庭院楼梯联系聚集与日常使用，教室各有相邻的室外活动空间。[Manayan Architects 项目说明](https://divisare.com/projects/527912-manayan-architects-manthan-mevada-the-courtyard-school)
 
 ## 7. 功能 → 平面
-来源说明教室围绕庭院、跨两层排列；具体房间尺寸、门窗位置及完整平面资料未提供。
+
+可用关系图表达各教室与邻接的户外空间，再把楼梯和中央庭院作为共同节点。已核资料以文字和照片为主，具体教室数量、门窗位置与几何边界需平面图。[Manayan Architects 项目说明](https://divisare.com/projects/527912-manayan-architects-manthan-mevada-the-courtyard-school)
 
 ## 8. 平面 → 剖面
-整座建筑架空在柱上，下方形成遮阴、可使用空间；庭院内突出楼梯成为聚集、庆典与安静反思的焦点。具体剖面图资料未提供。
+
+按说明画无尺寸分析剖面，标出课堂、庭院、树冠、遮阴和抬高楼层。将洪水设计标高、雨季接入和架空层通行列为待核位置。[Manayan Architects 项目说明](https://divisare.com/projects/527912-manayan-architects-manthan-mevada-the-courtyard-school)
 
 ## 9. 平剖 → 立面与形体
-资料未提供。
+
+设计方描述地面水磨石铺装与可供倚坐的栏杆。可用照片标出使用界面，再向相应节点图核对材料和尺寸。[Manayan Architects 项目说明](https://divisare.com/projects/527912-manayan-architects-manthan-mevada-the-courtyard-school)
 
 ## 10. 人流与服务流线
-庭院的楼梯与中央空间服务于集会、庆典与日常活动；学生、教师及服务流线的具体分流资料未提供。
+
+把教室到相邻室外活动区和庭院的联系画成日常示意，并另核雨季入口、无障碍接入、疏散和服务路线。[Manayan Architects 项目说明](https://divisare.com/projects/527912-manayan-architects-manthan-mevada-the-courtyard-school)
 
 ## 11. 尺度与模数
-来源说明采用混凝土网格系统，便于在地面层和二层改造、扩展；网格尺寸资料未提供。
+
+混凝土网格用于预留调整和增建。可在同一剖面比较现状与拟增接段，标出落柱、结构连接、疏散与施工影响。网格尺寸和可增容量需结构资料。[Manayan Architects 项目说明](https://divisare.com/projects/527912-manayan-architects-manthan-mevada-the-courtyard-school)
 
 ## 12. 室内外关系
-教室连接室外活动空间；既有树下的口袋空间用于室外游戏与集会。架空底层也提供遮阴的可居留空间。
+
+各教室的户外活动区与既有树下的小空间形成不同尺度的遮阴位置。架空层在洪季是否允许使用，需要水位和校园管理资料。[Manayan Architects 项目说明](https://divisare.com/projects/527912-manayan-architects-manthan-mevada-the-courtyard-school)
 
 ## 13. 最值得学习的设计手法
-- 用架空底层同时应对洪水并创造阴影公共空间。
-- 把庭院复合为剧场、祈祷与日常集会的中心。
-- 保留既有树木，组织不同尺度的户外活动场所。
-- 以混凝土网格预设低成本、按需扩建的可能。
+
+用同一套线型画教室、外部活动空间与庭院。增加一张抬高剖面叠画地面、水位与高位到达，再与增建阶段对照。
 
 ## 14. 可以迁移到其他项目的方法
-适用于有季节性积水、预算分期或需要户外教学空间的乡村学校。迁移时需按当地洪水标高、土壤承载力及防灾规范确定架空高度和结构体系。
+
+临河学校可将日常教学、户外活动、雨季到达与后续建设放进同一场地分析。以实测地形、历史水位及拟增部分的结构疏散资料修订示意。
 
 ## 15. 不应该机械照搬的内容
-庭院兼作祈祷厅的安排依赖具体校园文化与运营要求；架空下方的开放使用也需配合安全、排水与维护能力。
+
+庭院的祈祷用途、架空方式与网格安排由本案的校园运营和场地环境决定。防洪、湿季使用及可增建能力分别按相关资料核实。

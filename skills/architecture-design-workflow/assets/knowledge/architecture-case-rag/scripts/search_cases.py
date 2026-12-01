@@ -16,7 +16,7 @@ from semantic_index import (
     SemanticIndexError,
     aggregate_case_sections,
     cosine_similarity,
-    corpus_fingerprint,
+    semantic_index_matches,
     embed_texts,
     extract_sections,
     hybrid_score,
@@ -28,6 +28,19 @@ from rerank_cases import DEFAULT_RERANK_MODEL, DEFAULT_RERANK_TOP, RerankError, 
 RAG_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INDEX = RAG_ROOT / "index" / "cases.json"
 DEFAULT_SEMANTIC_INDEX = RAG_ROOT / "index" / "semantic-sections.json"
+LEXICAL_ALIASES = (
+    ("高差", "坡地", "台地", "台阶", "下沉", "退台", "地形"),
+    ("滨水", "临水", "湖岸", "水岸", "河岸", "湖畔"),
+    ("夜间", "独立开放", "独立运营", "独立入口", "门禁", "闭馆", "分时开放", "24小时"),
+    ("开放楼梯", "内梯", "楼梯", "挑空", "竖向联系", "垂直交通"),
+    ("后勤", "馆员", "服务流线", "书流", "采编", "卸货"),
+    ("遮阳", "百叶", "西晒", "日照"),
+)
+LEXICAL_STOP_WORDS = {
+    "如何", "设计", "建筑", "空间", "方案", "处理", "组织", "可以", "一个", "一些",
+    "联系", "公共", "同时", "需要", "问题", "通过",
+}
+UNKNOWN_EVIDENCE = re.compile(r"未提供|未说明|资料不足|无法核实|尚不明确")
 
 
 class SearchError(ValueError):
@@ -154,6 +167,7 @@ def search(
     year_from: int | None = None,
     year_to: int | None = None,
     maximum: int = 10,
+    deduplicate_projects: bool = True,
 ) -> List[Dict[str, Any]]:
     """组合过滤案例，并按问题标签命中数、质量、年份降序排序。"""
     if maximum < 1:
@@ -224,6 +238,101 @@ def search(
             normalize(item.get("id", "")),
         )
     )
+    if deduplicate_projects:
+        results = _group_project_results(results)
+    return results[:maximum]
+
+
+def _group_project_results(results: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Keep the highest-ranked record for each explicitly linked project."""
+    grouped: List[Dict[str, Any]] = []
+    seen: set[str] = set()
+    for record in results:
+        related = record.get("same_project_as")
+        if isinstance(related, list):
+            related = related[0] if related else None
+        group_id = normalize(related or record.get("id") or record.get("case_id", ""))
+        if group_id in seen:
+            continue
+        seen.add(group_id)
+        grouped.append(record)
+    return grouped
+
+
+def lexical_terms(query: str) -> set[str]:
+    query = normalize(query)
+    terms = set(re.findall(r"[a-z][a-z0-9_-]{2,}|\d+(?:\.\d+)?", query))
+    for chunk in re.findall(r"[\u4e00-\u9fff]+", query):
+        for size in (2, 3, 4):
+            terms.update(chunk[i:i + size] for i in range(len(chunk) - size + 1))
+    terms.difference_update(LEXICAL_STOP_WORDS)
+    for aliases in LEXICAL_ALIASES:
+        if any(alias in query for alias in aliases):
+            terms.update(aliases)
+    return terms
+
+
+def lexical_search(
+    index_path: Path,
+    rag_root: Path,
+    *,
+    query: str,
+    maximum: int = 10,
+    **filters: Any,
+) -> List[Dict[str, Any]]:
+    """Rank visible text evidence without an embedding service."""
+    if maximum < 1:
+        raise SearchError("--max 必须大于等于 1")
+    query = normalize_query(query)
+    if not query:
+        raise SearchError("--query 不能为空")
+    terms = lexical_terms(query)
+    records = search(
+        index_path, rag_root, maximum=max(1, len(load_index(index_path))),
+        deduplicate_projects=False, **filters,
+    )
+    if not terms:
+        return []
+    results = []
+    for record in records:
+        markdown = (rag_root / record["path"]).read_text(encoding="utf-8-sig")
+        matches = []
+        evidence_gaps = []
+        for section in extract_sections(record, markdown):
+            sentences = re.split(r"(?<=[。！？；])|\n+", section["text"])
+            snippets = []
+            matched_terms = set()
+            for sentence in sentences:
+                sentence = sentence.strip()
+                matched = {term for term in terms if term in sentence.casefold()}
+                if not matched:
+                    continue
+                if UNKNOWN_EVIDENCE.search(sentence):
+                    evidence_gaps.append(sentence)
+                    continue
+                snippets.append(sentence)
+                matched_terms.update(matched)
+            if not matched_terms:
+                continue
+            score = sum(min(len(term), 6) for term in matched_terms)
+            matches.append((score, section["section"], "\n".join(snippets), matched_terms))
+        if not matches:
+            continue
+        matches.sort(key=lambda item: (-item[0], item[1]))
+        chosen = matches[:3]
+        results.append({
+            **record,
+            "score": round(chosen[0][0] + sum(item[0] * 0.2 for item in chosen[1:]), 3),
+            "retrieval_mode": "lexical",
+            "query": query,
+            "evidence_sections": [item[1] for item in chosen],
+            "evidence_texts": [item[2] for item in chosen],
+            "matched_terms": sorted({term for item in chosen for term in item[3]}),
+            "evidence_gaps": list(dict.fromkeys(evidence_gaps)),
+            "visual_evidence_checked": False,
+        })
+    results.sort(key=lambda item: (-item["score"], str(item.get("id", ""))))
+    results = _group_project_results(results)
     return results[:maximum]
 
 
@@ -242,6 +351,7 @@ def semantic_search(
     year_from: int | None = None,
     year_to: int | None = None,
     maximum: int = 10,
+    deduplicate_projects: bool = True,
 ) -> List[Dict[str, Any]]:
     """Retrieve sections semantically, then aggregate results to architecture cases."""
     if mode not in {"semantic", "hybrid"}:
@@ -258,11 +368,8 @@ def semantic_search(
 
     semantic_payload = load_semantic_index(semantic_index_path)
     case_record_list = load_index(index_path)
-    indexed_fingerprint = semantic_payload.get("corpus_sha256")
-    if indexed_fingerprint:
-        current_fingerprint = corpus_fingerprint(case_record_list, rag_root)
-        if current_fingerprint != indexed_fingerprint:
-            raise SearchError("semantic index 已过期：案例正文或摘要已变化；请运行 build_semantic_index.py")
+    if not semantic_index_matches(semantic_payload, case_record_list, rag_root):
+        raise SearchError("semantic index 已过期，案例标题或正文输入已变化。请运行 build_semantic_index.py")
     model = str(semantic_payload.get("model") or DEFAULT_MODEL)
     query_vector = embed_texts([normalized_query], model=model)[0]
     if len(query_vector) != semantic_payload["embedding_dimensions"]:
@@ -320,6 +427,8 @@ def semantic_search(
     for result in results:
         result["_query"] = normalized_query
         result["_mode"] = mode
+    if deduplicate_projects:
+        results = _group_project_results(results)
     return results[:maximum]
 
 
@@ -369,7 +478,7 @@ def rag_transfer_cards(
     semantic_metadata: Dict[str, Any] | None = None,
     index_metadata: Dict[str, Any] | None = None,
 ) -> List[Dict[str, Any]]:
-    """Serialize retrieval evidence into the compact, reproducible project evidence contract."""
+    """Serialize retrieval evidence for optional use in project notes."""
     metadata = semantic_metadata or index_metadata or {}
     index = {
         key: metadata.get(key)
@@ -377,6 +486,7 @@ def rag_transfer_cards(
             "version",
             "model",
             "corpus_sha256",
+            "embedding_inputs_sha256",
             "embedding_dimensions",
             "index_sha256",
             "cases",
@@ -404,15 +514,16 @@ def rag_transfer_cards(
                     for section, text in zip(sections, texts)
                 ],
                 "sources": record.get("sources") or [],
-                "transferable_operation": record.get("transferable_method", "待 本项目设计 基于证据转译"),
-                "do_not_copy_or_gap": record.get("limitations", "需阅读案例第 15 节并记录本项目差异"),
+                "visual_evidence_checked": False,
+                "transferable_operation": record.get("transferable_method"),
+                "do_not_copy_or_gap": record.get("limitations"),
                 "scheme_decision": {
                     "status": "unresolved",
                     "required_fields": [
                         "project_problem", "same_conditions", "different_conditions",
                         "transferable_operation", "target_artifact", "validation", "reject_reason",
                     ],
-                    "note": "本卡是检索证据，不是已批准的方案迁移决定；采用前须补齐项目验证字段。",
+                    "note": "本卡供按需记录。沿用旧字段名兼容既有工具。打开相关图纸，留下值得试用的做法及适用条件即可。",
                 },
             }
         )
@@ -442,6 +553,13 @@ def format_results(results: Iterable[Dict[str, Any]]) -> str:
     for number, record in enumerate(rows, 1):
         if "score" in record:
             evidence = ", ".join(record.get("evidence_sections", [])) or "—"
+            if record.get("retrieval_mode") == "lexical":
+                lines.append(
+                    f"{number}. {record.get('id', '—')} | {record.get('title', '—')} | "
+                    f"mode=lexical | score={record['score']:.3f} | "
+                    f"文字证据：{evidence} | 图纸尚未查看 | {record.get('path', '—')}"
+                )
+                continue
             judgement = ""
             if record.get("relevance") is not None:
                 judgement = (
@@ -499,7 +617,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--query",
-        help="自然语言建筑设计问题；提供后默认使用 semantic section-level retrieval",
+        help="自然语言建筑设计问题，默认使用 semantic。显式 baseline 模式仅用该文本选取证据摘录",
     )
     parser.add_argument(
         "--problem",
@@ -514,11 +632,14 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--year-from", type=int, help="最早年份（含）")
     parser.add_argument("--year-to", "--to", dest="year_to", type=int, help="最晚年份（含）")
     parser.add_argument("--max", dest="maximum", type=positive_integer, default=10, help="最多输出条数（默认 10）")
-    parser.add_argument("--mode", choices=("baseline", "semantic", "hybrid"), default=None, help="检索方式；--query 默认 semantic")
+    parser.add_argument(
+        "--mode", choices=("baseline", "lexical", "semantic", "hybrid"), default=None,
+        help="检索方式。--query 默认 semantic，lexical 支持离线自然语言检索",
+    )
     parser.add_argument("--quality-mode", action="store_true", help="对当前 semantic/hybrid Top 20 启用可选本地 LLM evidence rerank")
-    parser.add_argument("--rerank-model", default=DEFAULT_RERANK_MODEL, help=argparse.SUPPRESS)
+    parser.add_argument("--rerank-model", default=DEFAULT_RERANK_MODEL, help="本地重排模型名称，可按实际安装覆盖")
     parser.add_argument("--rerank-top", type=positive_integer, default=DEFAULT_RERANK_TOP, help="quality mode 最大复核案例数（默认 5）")
-    parser.add_argument("--format", choices=("text", "json", "card"), default="text", help="输出格式；card 供 项目案例证据")
+    parser.add_argument("--format", choices=("text", "json", "card"), default="text", help="输出格式；card 为可选的案例笔记")
     parser.add_argument("--index", type=Path, default=DEFAULT_INDEX, help=argparse.SUPPRESS)
     parser.add_argument("--semantic-index", type=Path, default=DEFAULT_SEMANTIC_INDEX, help=argparse.SUPPRESS)
     return parser.parse_args(argv)
@@ -558,6 +679,26 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "index_sha256": hashlib.sha256(index_path.read_bytes()).hexdigest(),
                 "cases": len(load_index(index_path)),
             }
+        elif mode == "lexical":
+            if not args.query:
+                raise SearchError("lexical 模式需要 --query")
+            if args.problem:
+                raise SearchError("--problem 仅用于 baseline 精确检索；lexical 支持 --keyword")
+            if args.quality_mode:
+                print("lexical 使用离线文字检索，未运行质量重排。", file=sys.stderr)
+            results = lexical_search(
+                index_path, rag_root, query=args.query, type_filter=args.type_filter,
+                site=args.site, strategy=args.strategy, minimum_quality=args.quality,
+                keyword=args.keyword, year_from=args.year_from, year_to=args.year_to,
+                maximum=args.maximum,
+            )
+            if args.format == "card":
+                baseline_metadata = {
+                    "version": "lexical-v1",
+                    "index_path": str(index_path.relative_to(rag_root)),
+                    "index_sha256": hashlib.sha256(index_path.read_bytes()).hexdigest(),
+                    "cases": len(load_index(index_path)),
+                }
         else:
             if not args.query:
                 raise SearchError("semantic/hybrid 模式需要 --query")
@@ -567,16 +708,16 @@ def main(argv: Sequence[str] | None = None) -> int:
                 index_path, args.semantic_index.resolve(), rag_root, query=args.query, mode=mode,
                 type_filter=args.type_filter, site=args.site, strategy=args.strategy,
                 minimum_quality=args.quality, keyword=args.keyword, year_from=args.year_from,
-                year_to=args.year_to, maximum=(20 if args.quality_mode else args.maximum),
+                year_to=args.year_to, maximum=(max(20, args.maximum) if args.quality_mode else args.maximum),
             )
             semantic_metadata = load_semantic_index(args.semantic_index.resolve())
             if args.quality_mode:
-                results, rerank_warning = rerank_with_fallback(
-                    args.query, results, model=args.rerank_model, top_n=args.rerank_top
+                head, rerank_warning = rerank_with_fallback(
+                    args.query, results[:20], model=args.rerank_model, top_n=args.rerank_top
                 )
                 if rerank_warning:
                     print(rerank_warning, file=sys.stderr)
-                results = results[:args.maximum]
+                results = (head + results[20:])[:args.maximum]
     except (OSError, SearchError, SemanticIndexError, RerankError) as exc:
         print(f"检索失败：{exc}", file=sys.stderr)
         return 1

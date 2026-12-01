@@ -18,10 +18,10 @@
 
 - 房间面积表的前提是房间边界闭合、标高正确、Room 已放置。
 - 墙、楼板开口、分隔线与 Room Bounding 设置会影响面积；先解决边界再修表。
-- 字段至少包括 Number、Name、Level、Area；按课程要求加入部门、用途或备注。
+- 常用字段有 Number、Name、Level 和 Area，按本次交付需要取舍。
 - 用 Sorting/Grouping 按楼层或功能分组；合计只在需要汇总时显示。
 - 面积单位、舍入和显示格式应在表内或项目单位中明确，避免不同图纸不一致。
-- 若房间未放置或未封闭，应单独建 QA 表或在平面用颜色 Filter 标出。
+- 用房间明细表查找未放置、未封闭或冗余的房间，回到有房间位置的相关平面检查边界。
 
 ## 门窗表
 
@@ -30,20 +30,27 @@
 - 用实例 Mark 作为每樘编号，用 Type Mark/Family and Type 表示型号；不要把二者混为一谈。
 - 窗宽高是类型还是实例取决于族设计；表格字段应反映真实参数归属。[S2]
 - 同一门型多樘时，按需要选择逐实例列出或按类型汇总；不要为了好看牺牲编号可追踪性。
-- 在门窗表前先建立门窗 Tag；Tag 与表读取同一套数据，能相互校验。
+- 明细表和 Tag 都读取模型对象的参数，先建表还是先放 Tag 没有先后要求。若两者引用同一参数，修改模型参数后都反映该值；用它们互相抽查编号与规格。[S10]
+- Tag 只标识视图中被标注的对象，不代表对象已纳入明细表；仍要核对明细表类别、筛选条件和模型实例。
 
 ## 计算字段和条件格式
 
-- Calculated Value 适合从已有可靠字段得到面积、合计长度或显示字符串。
-- 计算前确认单位和空值行为；字符串拼接不能代替可计算的原始数值字段。
-- Conditional Formatting 适合标红超限面积、空编号、异常门宽等 QA 状态。
-- 条件格式应服务于审核，而非做彩色装饰；高对比色用完后要能解释含义。
-- 课程交付可保留一张 QA 表，不必上图纸；正式表保持简洁。
+- Calculated Value 用公式或百分比从字段计算报告值；字段属于该明细表，不会自动成为可在别处复用的类别参数。[S6]
+- Combine Parameters 只把多个参数拼成一个只读显示字段，适合呈现“宽 × 高”等组合信息；不能用于筛选或排序/分组，也不会成为可复用参数。[S7]
+- 需要数值计算、统计或后续筛选排序时，保留原始数值字段；只需合并显示时再用 Combine Parameters。计算前确认单位、公式和空值行为。
+- Conditional Formatting 可按条件给明细表单元格加背景色，适合提示异常值。若要在图纸上打印这些颜色，需启用相应的“在图纸上显示条件格式”选项。[S8]
+- 条件格式应服务于审核，而非做彩色装饰；为异常设置清楚且可解释的规则。
 
-## 明细表驱动标注
+## 房间配色与视图过滤
 
-- 正确路径是：族/项目参数 → 标签 Label → 明细表字段 → 图纸核对。
-- 门窗标签读取共享参数或类别可用参数时，表和图可同步更新。[S2]
+- Room Color Scheme 按房间参数或数值范围为平面图、剖面图中的房间着色，可配色彩填充图例；它是空间分类/表达工具。[S9]
+- View Filter 是视图级的元素显示控制，可按所选对象或类别/参数规则控制元素可见性与图形覆盖。两者用途不同：按房间用途或面积表达空间关系时用 Color Scheme；按元素条件控制可见性或图形覆盖时考虑 View Filter。[S11]
+- Color Scheme 仅适用于已定义的房间、面积、空间、区域、管道或风管等相应类别；先核对视图类型、对象类别和可用参数。[S9]
+
+## 明细表与标注
+
+- 模型参数是数据源；Tag Label 与明细表字段分别读取适用的对象参数，不存在“先建标签才能建表”或相反的顺序依赖。要让二者一致，应配置为读取同一参数。[S10]
+- 门窗标签可读取类别可用参数或适用的共享参数；确认族、标签和表字段引用的是同一个参数定义。[S2]
 - 不要在标签里手打规格；那会在改族或改编号时与表脱节。
 - 图例可放置代表类型，配合类型名称、尺寸或说明；它不是实时数量统计表。
 - 某类对象若需要独立计数，必须以正确类别、共享设置和实例放置方式建模。[S3]
@@ -55,14 +62,14 @@
 3. 将表按楼层、房间或类型排序，观察是否有异常空值、重复编号或漏项。
 4. 修模型/参数，而不是用表格文字掩盖问题。
 5. 增加需要的计算、筛选、分组和格式。
-6. 建立对应 Tag，检查图面编号与表格一致。
+6. 按图纸需要放置 Tag；检查图面编号与表格是否引用同一参数且显示一致。
 7. 在图纸上放置正式表，预览 PDF 检查列宽、换行和分页。
 
 ## 优点
 
 - 表能反向暴露对象类别错误、未编号实例和房间边界问题。
 - 正确参数化后，改模型会同步更新数量、尺寸和标签。
-- 一张清晰门窗表常比复杂三维表现更能证明 BIM 模型的完整性。
+- 门窗表可快速检查数量、规格与编号；对应墙洞和立面仍需看图。
 
 ## 风险与坑
 
@@ -79,72 +86,30 @@
 
 ## 课程作业建议
 
-- 至少交付：房间面积表、门表、窗表；它们也是模型 QA 清单。
-- 从第一天起给门窗编号，避免最后一天面对几十个空 Mark。
-- 抽查表中三项数据，回到平面/立面确认实体、标高和标签都一致。
-- 将未编号、未命名、零面积房间做成 QA 筛选或 Filter，交付前清零。
-- 最终 PDF 中检查长表没有被裁掉，标题和单位可读。
+- 按任务书与图纸表达需要选择房间、门窗或材料等明细表，不预设每个项目都必须交付相同的表格组合。
+- 对需要编号的对象尽早建立一致的编号规则，减少交付前补录和冲突。
+- 抽查有代表性的记录，回到平面/立面核对实体、楼层、参数和标签；对空值、重复编号或异常面积按项目规则处理。
+- 最终 PDF 中检查明细表是否完整，标题、单位、列宽与分页是否可读。
 
 ## 来源
 
 - [S1 Autodesk Help：Load Families](https://help.autodesk.com/view/RVT/2025/ENU/?guid=GUID-2A6C26DE-63D7-48E8-A986-CAB6C362049A)
 - [S2 Autodesk Help：Family Editor Tools（Label、类型与参数）](https://help.autodesk.com/view/RVT/2026/ENU?guid=GUID-253B2300-35C2-4024-AB70-43E576CEA49C)
-- [S3 Autodesk Community：Revit Schedule of Array Items in Family（高赞已解决讨论）](https://forums.autodesk.com/t5/revit-architecture-forum/revit-schedule-of-array-items-in-family/td-p/6604539)
+- [S3 Autodesk Help：About Scheduling Shared Components](https://help.autodesk.com/cloudhelp/2022/ENU/Revit-Model/files/GUID-47B43A68-AA39-4D6D-A833-613C1A29915B.htm)
 - [S4 Autodesk Community：Create a schedule from families loaded into the project（高赞已解决讨论）](https://forums.autodesk.com/t5/revit-architecture-forum/create-a-schedule-from-families-loaded-into-the-project-but/td-p/12258803)
-- [S5 Revit Pure：MANAGE 课程目录（Schedules、Parameters、Keynotes 的公开课程范围）](https://learn.revitpure.com/manage)
+- [S6 Autodesk Help：Calculated Values](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Model/files/GUID-44EC6734-D36B-4083-8FCD-833B166D6C0A.htm)
+- [S7 Autodesk Help：Combine Parameters in a Schedule](https://help.autodesk.com/cloudhelp/2024/ENU/RevitLT-DocumentPresent/files/GUID-FB1AD8E6-86C1-422D-98F2-869A989C8EA2.htm)
+- [S8 Autodesk Help：Specify Conditional Formatting for a Schedule](https://help.autodesk.com/cloudhelp/2023/ENU/Revit-DocumentPresent/files/GUID-AA4D5759-AF09-466C-85A1-F0D1F8299584.htm)
+- [S9 Autodesk Help：Color Schemes](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-DocumentPresent/files/GUID-4809E31D-8385-4EB9-89C2-B58D7FB25B00.htm)
+- [S10 Autodesk Help：About Tag Labels](https://help.autodesk.com/cloudhelp/2023/ENU/Revit-DocumentPresent/files/GUID-C524A9F5-B014-4917-AC1A-96EF56E224D5.htm)
+- [S11 Autodesk Help：View Filters](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-DocumentPresent/files/GUID-145815E2-5699-40FE-A358-FFC739DB7C46.htm)
 
 ## 明细表检查清单
 
-- 确认表的类别与目标对象类别一致。
-- 确认字段只保留读者需要的信息。
-- 确认字段名称是清楚的人类语言。
-- 确认 Door Mark 是实例级编号。
-- 确认 Type Mark 的规则一致。
-- 确认类型尺寸来自正确参数。
-- 确认房间名称没有空值。
-- 确认房间编号没有重复。
-- 确认房间面积单位写清楚。
-- 确认面积舍入符合任务书。
-- 确认房间按楼层或功能正确排序。
-- 确认合计只在需汇总处显示。
-- 确认门表没有遗漏主要入口。
-- 确认窗表没有漏掉幕墙门窗边界。
-- 确认每条 Mark 能在图中找到。
-- 确认图中 Tag 能在表中找到。
-- 确认表中空值都已经解释或修复。
-- 确认筛选条件没有排除关键对象。
-- 确认过滤条件不会误伤相似类型。
-- 确认计算字段采用数值而非手写文字。
-- 确认计算字段的单位正确。
-- 确认条件格式说明异常而非装饰。
-- 确认 QA 表和正式表分开。
-- 确认正式表不包含调试字段。
-- 确认列宽在 Sheet 上可读。
-- 确认文字不会被换行截断。
-- 确认长表的分页或续表策略。
-- 确认表标题含有明确对象范围。
-- 确认不同表的同名字段语义一致。
-- 确认共享参数没有被同名族参数冒充。
-- 确认嵌套/阵列对象的计数经过实测。
-- 确认未放置族没有被误当成数量。
-- 确认样本对象已回到模型核查。
-- 确认总数与视觉/计划数量相符。
-- 确认导出 PDF 后表格没有裁切。
-- 确认最终表由模型更新而非手改。
-- 确认交付前重新刷新所有正式表。
-- 确认表中没有遗留测试对象。
-- 确认门窗高度与立面抽查相符。
-- 确认房间面积与平面边界抽查相符。
-- 确认表的排序能支持评阅顺序。
-- 确认关键说明不靠颜色单独表达。
-- 确认图例不被误用为数量表。
-- 确认表格驱动的标注同步更新。
-- 确认最终 Sheet 上表的字体可读。
-- 确认数量异常先修模型再修表。
-- 确认每张表都能回答一个明确问题。
-- 确认表格是 BIM 数据链的一部分。
-- 确认表格更新前项目已经保存。
-- 确认排序规则便于按图纸检索。
-- 确认异常值有明确处理责任。
-- 确认提交版本不含临时测试字段。
-- 确认最终数据能够从模型复现。
+- 表类别、字段和筛选条件覆盖本次要表达的对象，且没有误排除关键实例。
+- 编号、类型/实例参数归属、单位、舍入和异常值处理符合任务书与项目规则。
+- 对代表性记录回查模型；Tag 与表引用同一参数时，抽查两处显示一致。
+- 计算字段公式与单位正确；合并显示字段仅用于展示，不依赖它做数值计算或筛选排序。
+- 条件格式表达明确的 QA 规则；若表格上图且需打印颜色，确认已启用图纸显示。
+- 列宽、换行、分页、标题和单位在最终图纸/PDF中可读。
+- 交付表由模型数据更新；修正异常时优先修复模型参数、对象类别或边界。

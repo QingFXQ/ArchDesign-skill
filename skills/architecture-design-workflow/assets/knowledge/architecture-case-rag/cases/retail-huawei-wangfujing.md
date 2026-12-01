@@ -6,6 +6,7 @@ design_team: Carolyn Leung、Ben de Lange、Ruben Bergambagt、JunWei Loh、Xiao
 year: 2024
 location: 北京王府井, 中国
 area_m2: 1233
+area_basis: "项目资料标注规模；未注明计量口径，不据此认定为建筑面积或室内设计面积"
 site_area_m2:
 floors: 2层
 building_height:
@@ -13,20 +14,27 @@ type: [retail, commercial]
 site: [city-center, urban-infill]
 strategy: [urban-grid, program-loop, public-interface]
 problem: [urban-character, public-realm, program-integration]
-quality: ★★★★
+quality: ★★★
 sources:
+  - name: Superimpose Architecture（建筑师项目页）
+    url: https://superimpose.nl/projects/huawei-flagship-store-beijing
+    accessed: 2026-11-30
   - name: gooood
     url: https://www.gooood.cn/huawei-flagship-store-beijing-by-superimpose-architecture.htm
     accessed: 2026-08-12
-images: []
-summary: 以中轴与“城市客厅”组织1233㎡两层旗舰店，用石灰岩墙将主销售区与绿洲咖啡区重新校正为面向王府井的连续体验。
+images:
+  - { kind: floor-plan, caption: "一层平面图 / First floor plan", url: "https://oss.gooood.cn/uploads/2024/02/005-huawei-flagship-store-beijing-by-superimpose-architecture-960x649.jpg", source_page: "https://www.gooood.cn/huawei-flagship-store-beijing-by-superimpose-architecture.htm", credit: "Superimpose Architecture" }
+  - { kind: photo, caption: "建成项目照片 / Built project photo", url: "https://oss.gooood.cn/uploads/2024/02/018-huawei-flagship-store-beijing-by-superimpose-architecture-960x640.jpg", source_page: "https://www.gooood.cn/huawei-flagship-store-beijing-by-superimpose-architecture.htm", credit: "Kris Provoost" }
+  - { kind: detail-section, caption: "幕墙垂直大样（局部剖面） / Detailed section of facade", url: "https://oss.gooood.cn/uploads/2024/02/003-huawei-flagship-store-beijing-by-superimpose-architecture-960x771.jpg", source_page: "https://www.gooood.cn/huawei-flagship-store-beijing-by-superimpose-architecture.htm", credit: "Superimpose Architecture" }
+evidence_gap: "现有收录图纸包括一层平面和幕墙垂直大样，另有建成照片；缺建筑整体剖面，无法核对楼层、空间与层高关系。"
+summary: 通过中轴和石灰岩墙组织不规则商业基底，将主要销售区与可供停留、办活动的咖啡区连在同一空间序列中。
 ---
 
 # 华为旗舰店·北京王府井（Huawei Flagship Store Beijing）
 
 ## 1. 初始条件
 
-项目位于北京王府井、邻近故宫，是华为北京首家旗舰店。功能为零售，室内及立面设计面积 1,233㎡，共两层，2024年1月完成。
+项目位于北京王府井、邻近故宫，是华为北京首家旗舰店。功能为零售，共两层，2024年1月完成。建筑师项目页标注规模为 1,233㎡、设计范围为建筑与室内；来源未说明面积计量口径，不能据此认定为建筑面积或室内及立面设计面积。
 
 ## 2. 核心设计问题
 
@@ -62,11 +70,11 @@ summary: 以中轴与“城市客厅”组织1233㎡两层旗舰店，用石灰�
 
 ## 10. 人流与服务流线
 
-访客经入口依次体验产品展示与咖啡区，并通过两层功能延续停留；员工、补货及设备后勤的分流资料未提供。
+发布文字将全店布局描述为一系列连续空间，并指出中心产品展厅与绿洲咖啡区等功能。现有资料不足以确认访客从入口到各区的具体路线或两层间的流线关系；员工、补货及设备后勤的分流资料未提供。
 
 ## 11. 尺度与模数
 
-面积 1,233㎡、两层；具体层高、开间及石灰岩墙厚度资料未提供。
+项目资料标注规模 1,233㎡、两层；面积计量口径未说明。具体层高、开间及石灰岩墙厚度资料未提供。
 
 ## 12. 室内外关系
 

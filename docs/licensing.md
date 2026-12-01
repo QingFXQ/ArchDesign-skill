@@ -2,11 +2,13 @@
 
 本项目采用 **MIT License**。完整文本见仓库根目录 [LICENSE](../LICENSE)。
 
+版权声明见 `LICENSE` 第 3 行。
+
 ```text
 Copyright (c) 2026 QingFXQ
 ```
 
-如需变更版权持有人名称，直接修改 `LICENSE` 第一行；这是唯一需要改动的位置。
+如需变更版权持有人名称，请核对并同步更新 `LICENSE` 与本页的声明。
 
 ## 为什么选 MIT
 
@@ -22,9 +24,8 @@ MIT 不包含显式专利授权。若将来引入专利敏感的实现，可在�
 
 MIT 覆盖本仓库的原创内容：
 
-- `skills/architecture-design-workflow/` 下的脚本、`SKILL.md` 与 `references/` 文本。
-- `scripts/`、`tests/`、`references/knowledge/` 下的原创代码与文字。
-- 根目录社区文件与 `docs/`。
+- `skills/architecture-design-workflow/` 下的 `SKILL.md`、脚本、`references/`、`assets/knowledge/` 与 `assets/templates/`。
+- 仓库根目录的 `scripts/`、`tests/`、`docs/` 与社区文件。
 
 **不覆盖**以下内容，它们仍属于各自权利人：
 

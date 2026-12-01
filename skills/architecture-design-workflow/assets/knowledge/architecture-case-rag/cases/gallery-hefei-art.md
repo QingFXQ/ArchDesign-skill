@@ -2,7 +2,7 @@
 id: gallery-hefei-art
 title: 合肥美术馆
 architect: 同济大学建筑设计研究院（集团）有限公司
-design_team: 同济大学建筑设计研究院建筑设计四院
+design_team: 同济大学建筑设计研究院建筑设计四院，江立敏、谭劲松（项目总负责）
 year: 2025
 location: 安徽合肥政务区文博园, 中国
 area_m2: 36000
@@ -10,79 +10,86 @@ site_area_m2:
 floors: 地下二层至地上四层及屋顶层
 building_height:
 type: [gallery]
-site: [waterfront]
+site: [urban-development]
 strategy: [atrium]
 problem: [urban-landmark]
-quality: ★★★
+quality: ★★★★
 sources:
   - name: gooood
     url: https://www.gooood.cn/hefei-art-museum-by-tongji-architectural-design.htm
     accessed: 2026-08-11
 images:
+  - { kind: floor-plan, url: "https://oss.gooood.cn/uploads/2026/01/047-Hefei-Art-museum-by-Tongji-Architectural-Design-960x678.jpg", caption: "一层 / 同济院" }
+  - { kind: floor-plan, url: "https://oss.gooood.cn/uploads/2026/01/028-Hefei-Art-museum-by-Tongji-Architectural-Design-960x609.jpg", caption: "二层 / 同济院" }
+  - { kind: floor-plan, url: "https://oss.gooood.cn/uploads/2026/01/039-Hefei-Art-museum-by-Tongji-Architectural-Design-960x617.jpg", caption: "三层 / 同济院" }
+  - { kind: floor-plan, url: "https://oss.gooood.cn/uploads/2026/01/041-Hefei-Art-museum-by-Tongji-Architectural-Design-960x599.jpg", caption: "四层 / 同济院" }
+  - { kind: floor-plan, url: "https://oss.gooood.cn/uploads/2026/01/020-Hefei-Art-museum-by-Tongji-Architectural-Design-960x699.jpg", caption: "地下二层 / 同济院" }
+  - { kind: floor-plan, url: "https://oss.gooood.cn/uploads/2026/01/021-Hefei-Art-museum-by-Tongji-Architectural-Design-960x701.jpg", caption: "地下一层 / 同济院" }
+  - { kind: roof-plan, url: "https://oss.gooood.cn/uploads/2026/01/044-Hefei-Art-museum-by-Tongji-Architectural-Design-960x597.jpg", caption: "屋顶层 / 同济院" }
+  - { kind: section, url: "https://oss.gooood.cn/uploads/2026/01/038-Hefei-Art-museum-by-Tongji-Architectural-Design-960x669.jpg", caption: "剖面 / 同济院" }
+  - { kind: photo, url: "https://oss.gooood.cn/uploads/2026/01/018-Hefei-Art-museum-by-Tongji-Architectural-Design-960x571.jpg", caption: "北入口广场鸟瞰 / 马元" }
   - { kind: photo, url: "https://oss.gooood.cn/uploads/2026/01/022-Hefei-Art-museum-by-Tongji-Architectural-Design-960x719.jpg" }
-summary: 以面向巢湖的文化地标和铜画卷幕墙，将多层美术馆空间与地方水景意象并置。
+summary: 合肥美术馆以四个混凝土卷筒组织展厅、公共廊道与中庭。入口桥式桁架、悬挂旋梯与多层展厅可用公开平剖对读。
 ---
 
 # 合肥美术馆（Hefei Art Museum）
 
 ## 1. 初始条件
 
-项目为公共文化建筑，位于安徽省合肥市政务区文博园，建设单位为合肥市文学艺术界联合会。设计始于2018年12月，完成年份为2025年9月，建筑面积36,000平方米。
+项目位于安徽合肥政务区文博园。同济院项目表列 2018 年 12 月开始设计、2025 年 9 月完成，建筑面积 36,000 m²。[同济院项目说明](https://www.gooood.cn/hefei-art-museum-by-tongji-architectural-design.htm)
 
 ## 2. 核心设计问题
 
-来源将其定位为巢湖之滨的文化新地标；项目需要同时建立城市识别度与现代艺术活动的空间载体。
+如何让多个独立展厅共享清楚的公共廊道和中庭，并在沿城市主路的界面建立馆舍识别？
 
 ## 3. 核心设计意图
 
-设计以“文化塑源：合于一源、分而为二”为题（来源原文），将地方水景和文化意象转译为可识别的建筑语言。
+同济院以“文化塑源”描述构思。石涛《巢湖图》启发临主路的东立面铜卷幕墙，场地关系按建筑和街道图核对。[同济院项目说明](https://www.gooood.cn/hefei-art-museum-by-tongji-architectural-design.htm)
 
 ## 4. 概念 → 体量
 
-来源强调建筑的空间形态与现代艺术创新活力的关系；精确体量生成步骤资料未提供。
+四个混凝土卷筒作为结构核心，限定展厅，并在其间形成公共廊道与中庭。可在两层平面描出实墙、开口及上空。[一层](https://oss.gooood.cn/uploads/2026/01/047-Hefei-Art-museum-by-Tongji-Architectural-Design-960x678.jpg) · [二层](https://oss.gooood.cn/uploads/2026/01/028-Hefei-Art-museum-by-Tongji-Architectural-Design-960x609.jpg) · [同济院项目说明](https://www.gooood.cn/hefei-art-museum-by-tongji-architectural-design.htm)
 
 ## 5. 体量 → 总图
 
-美术馆位于文博园、面向巢湖一侧。与周边道路、景观及出入口的精确关系资料未提供。
+首层图标主入口、次入口和贵宾入口，北入口广场照片可补充建筑与前场的关系。将主路、广场与各入口的接点放到同一底图核对。[一层](https://oss.gooood.cn/uploads/2026/01/047-Hefei-Art-museum-by-Tongji-Architectural-Design-960x678.jpg) · [北入口广场鸟瞰](https://oss.gooood.cn/uploads/2026/01/018-Hefei-Art-museum-by-Tongji-Architectural-Design-960x571.jpg)
 
 ## 6. 总图 → 功能
 
-资料仅明确其公共文化建筑属性；展厅、公共服务、库房与后勤的面积关系资料未提供。
+首层图例包含门厅、开幕大厅、展厅、艺术品商店和各类电梯厅。剖面另标创作室、图书阅览、地下库房、摄影室和车库。[一层](https://oss.gooood.cn/uploads/2026/01/047-Hefei-Art-museum-by-Tongji-Architectural-Design-960x678.jpg) · [剖面](https://oss.gooood.cn/uploads/2026/01/038-Hefei-Art-museum-by-Tongji-Architectural-Design-960x669.jpg)
 
 ## 7. 功能 → 平面
 
-来源公开地下二层、地下一层、一至四层及屋顶层平面图。具体展厅分区、房间面积及柱网资料未提供。
+用门厅上空和主廊对齐各层，追踪展厅、走廊、电梯与公共服务。另核地下库房、备展与展厅的到达关系。[地下二层](https://oss.gooood.cn/uploads/2026/01/020-Hefei-Art-museum-by-Tongji-Architectural-Design-960x699.jpg) · [地下一层](https://oss.gooood.cn/uploads/2026/01/021-Hefei-Art-museum-by-Tongji-Architectural-Design-960x701.jpg) · [一层](https://oss.gooood.cn/uploads/2026/01/047-Hefei-Art-museum-by-Tongji-Architectural-Design-960x678.jpg) · [二层](https://oss.gooood.cn/uploads/2026/01/028-Hefei-Art-museum-by-Tongji-Architectural-Design-960x609.jpg) · [三层](https://oss.gooood.cn/uploads/2026/01/039-Hefei-Art-museum-by-Tongji-Architectural-Design-960x617.jpg) · [四层](https://oss.gooood.cn/uploads/2026/01/041-Hefei-Art-museum-by-Tongji-Architectural-Design-960x599.jpg) · [屋顶层](https://oss.gooood.cn/uploads/2026/01/044-Hefei-Art-museum-by-Tongji-Architectural-Design-960x597.jpg)
 
 ## 8. 平面 → 剖面
 
-来源公开剖面图；可确认建筑由地下两层至地上四层并含屋顶层。具体层高和剖面空间关系资料未提供。
+公开剖面可辨门厅中庭、悬挂旋梯、两侧展厅与下方库房和停车。先用相邻层楼板、上空和图角切线对位，再另作一张经过主入口桥式桁架的分析剖面。[剖面](https://oss.gooood.cn/uploads/2026/01/038-Hefei-Art-museum-by-Tongji-Architectural-Design-960x669.jpg) · [一层](https://oss.gooood.cn/uploads/2026/01/047-Hefei-Art-museum-by-Tongji-Architectural-Design-960x678.jpg) · [二层](https://oss.gooood.cn/uploads/2026/01/028-Hefei-Art-museum-by-Tongji-Architectural-Design-960x609.jpg) · [同济院项目说明](https://www.gooood.cn/hefei-art-museum-by-tongji-architectural-design.htm)
 
 ## 9. 平剖 → 立面与形体
 
-东侧临主路立面采用9,286片铜画卷模块组成“巢湖金粼”铜画卷幕墙。每片模块高300毫米、长500—600毫米，U形卷曲与开口方向产生随视角变化的光影与图底反转。
+东立面临主路。设计方说明 9,286 片 U 形铜模块由三种规格组合，单片高 300 mm、长 500–600 mm。另有“桂花”浮雕 UHPC 幕墙。可将模块方向、立面分区和观察方向并列研究。[同济院项目说明](https://www.gooood.cn/hefei-art-museum-by-tongji-architectural-design.htm)
 
 ## 10. 人流与服务流线
 
-资料未提供观众、工作人员和艺术品运输的流线组织。
+按一层图分别标公众接近、观众电梯、货梯厅和贵宾或办公电梯，再用剖面对应公共路径与地下库房。完整运输路径和分时访问以运营资料核对。[一层](https://oss.gooood.cn/uploads/2026/01/047-Hefei-Art-museum-by-Tongji-Architectural-Design-960x678.jpg) · [剖面](https://oss.gooood.cn/uploads/2026/01/038-Hefei-Art-museum-by-Tongji-Architectural-Design-960x669.jpg)
 
 ## 11. 尺度与模数
 
-建筑面积36,000平方米；铜画卷共9,286片，单片高300毫米、长500—600毫米。其余尺度资料未提供。
+建筑面积 36,000 m²。设计方给中庭旋梯半径约 6.12 m，并说明由 8 根钢索悬拉。位置关系可从剖面观察，结构节点与安装尺寸需要技术图件。[剖面](https://oss.gooood.cn/uploads/2026/01/038-Hefei-Art-museum-by-Tongji-Architectural-Design-960x669.jpg) · [同济院项目说明](https://www.gooood.cn/hefei-art-museum-by-tongji-architectural-design.htm)
 
 ## 12. 室内外关系
 
-建筑以巢湖水景为文化意象，铜幕墙将“水波”转成面向城市道路的外部界面。室内外公共空间的具体衔接资料未提供。
+对照北入口前场、门厅、中庭与顶部采光。可用剖面标入口和旋梯视点，另用屋顶图定位上方光源。照度、眩光与实际季节表现需证据。[北入口广场鸟瞰](https://oss.gooood.cn/uploads/2026/01/018-Hefei-Art-museum-by-Tongji-Architectural-Design-960x571.jpg) · [一层](https://oss.gooood.cn/uploads/2026/01/047-Hefei-Art-museum-by-Tongji-Architectural-Design-960x678.jpg) · [剖面](https://oss.gooood.cn/uploads/2026/01/038-Hefei-Art-museum-by-Tongji-Architectural-Design-960x669.jpg) · [屋顶层](https://oss.gooood.cn/uploads/2026/01/044-Hefei-Art-museum-by-Tongji-Architectural-Design-960x597.jpg)
 
 ## 13. 最值得学习的设计手法
 
-- 把地方山水意象落实为可制造、可重复的幕墙模块。
-- 利用模块曲率和开口方向获取非静态的立面光影。
-- 以完整的多层平面与剖面体系支撑文化地标，而不只依赖外观。
+以一组公共动线平剖标入口桥、主廊、中庭旋梯和各展厅。另画铜幕墙立面分区及 U 形模块近图，沿用同一方向标记比较远近视点。
 
 ## 14. 可以迁移到其他项目的方法
 
-适用于有明确地域叙事的公共文化建筑。迁移时可用本地纹样或水文意象替换铜画卷，并结合耐候性、眩光和清洗维护重新确定材料。
+多层公共馆可先以平剖比较展厅实体、共享廊道及上下联系。需要验证表达时，制作表皮节点、采光和视线的几组对照。
 
 ## 15. 不应该机械照搬的内容
 
-9,286片异形铜模块依赖特定立面尺度、加工与预算；“巢湖金粼”的图像语义不应脱离其城市与湖岸语境复制。
+混凝土卷筒、铜卷数量和旋梯半径由本案展陈、结构与围护设计决定。新馆按真实流线、荷载、制作与维护条件推演。

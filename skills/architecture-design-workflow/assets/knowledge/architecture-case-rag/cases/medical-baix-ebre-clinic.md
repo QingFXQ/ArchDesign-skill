@@ -2,87 +2,93 @@
 id: medical-baix-ebre-clinic
 title: Baix Ebre 医疗诊所
 architect: Vora Arquitectura
-design_team: eva cotman、jordi palà；结构：Manuel Arguijo y Asociados；机电：AIA
-year: 2009
+design_team: Eva Cotman、Jordi Palà。结构 Manuel Arguijo y Asociados，机电 AIA
+year: 2014
 location: Paüls, 西班牙
-area_m2: 185
+area_m2:
 site_area_m2:
-floors: 地上1层，设地下服务空间
+floors: 地面入口层及地下服务空间
 building_height:
 type: [medical, clinic]
 site: [rural, landscape]
-strategy: [courtyard, landscape-orientation]
-problem: [daylight-ventilation, views, access]
+strategy: [landscape-orientation]
+problem: [daylighting, views, access]
 quality: ★★★★
 sources:
-  - name: gooood
-    url: https://www.gooood.cn/baix-ebre-doctor-surgery-by-vora-arquitectura.htm
-    accessed: 2026-08-12
-images: []
-summary: 用门廊—挑高候诊厅—低矮诊疗区的剖面序列，把小型乡村诊所的候诊焦虑转化为面向山景的安静体验。
+  - name: Vora Arquitectura 项目记录
+    url: https://www.vora.cat/en/projects/consultori-local-pauls/
+    accessed: 2026-11-29
+  - name: gooood 项目介绍
+    url: https://www.gooood.cn/en/baix-ebre-doctor-surgery-by-vora-arquitectura.htm
+    accessed: 2026-11-29
+images:
+  - { kind: photo, caption: "外观", url: "https://oss.gooood.cn/uploads/2016/11/2-Baix-Ebre-Doctor-Surgery-by-Vora-Arquitectura-960x402.jpg", source_page: "https://www.gooood.cn/en/baix-ebre-doctor-surgery-by-vora-arquitectura.htm", credit: "Adrià Goula" }
+  - { kind: floor-plan, caption: "入口层平面（pb）", url: "https://www.vora.cat/wp-content/uploads/2025/06/pb_1600px.jpg", source_page: "https://www.vora.cat/en/projects/consultori-local-pauls/" }
+  - { kind: floor-plan, caption: "地下层平面（p-1）", url: "https://www.vora.cat/wp-content/uploads/2025/06/p-1_1600px.jpg", source_page: "https://www.vora.cat/en/projects/consultori-local-pauls/" }
+  - { kind: section, caption: "剖面", url: "https://www.vora.cat/wp-content/uploads/2025/06/sec_1600px.jpg", source_page: "https://www.vora.cat/en/projects/consultori-local-pauls/" }
+  - { kind: floor-plan, caption: "平面图（gooood 图版 #10；与 p-1 地下层平面对应）", url: "https://oss.gooood.cn/uploads/2016/11/10-Baix-Ebre-Doctor-Surgery-by-Vora-Arquitectura-650x398.jpg", source_page: "https://www.gooood.cn/en/baix-ebre-doctor-surgery-by-vora-arquitectura.htm" }
+  - { kind: section, caption: "剖面图（gooood 图版 #12）", url: "https://oss.gooood.cn/uploads/2016/11/12-Baix-Ebre-Doctor-Surgery-by-Vora-Arquitectura-650x810.jpg", source_page: "https://www.gooood.cn/en/baix-ebre-doctor-surgery-by-vora-arquitectura.htm" }
+summary: 诊所通过低矮的有顶门廊、进入后升高的候诊空间，以及朝向山景的窗，将到达、候诊与诊疗组织成连续的空间体验。
 ---
 
 # Baix Ebre 医疗诊所（Baix Ebre Doctor Surgery）
 
 ## 1. 初始条件
 
-项目位于西班牙 Paüls 村庄建筑肌理中，用地面积/建筑面积资料仅明确为 185㎡。建筑为一层，候诊空间一侧设垂直交通通往地下服务空间。
+项目位于西班牙 Paüls。Vora 项目档案列年份 2014，谷德的项目信息另记 2008 年设计及预计 2009 年开工。[Vora 项目说明](https://www.vora.cat/en/projects/consultori-local-pauls/) · [谷德项目页](https://www.gooood.cn/en/baix-ebre-doctor-surgery-by-vora-arquitectura.htm)
 
 ## 2. 核心设计问题
 
-如何使一座小型诊所融入村庄，同时在候诊与诊疗过程中用景观和自然光减轻患者可能的焦虑。
+如何在小体量门诊内让到达、候诊和诊疗依次可辨，并使各环节获得适当的空间高度、视线和采光？
 
 ## 3. 核心设计意图
 
-设计方提出，建筑不是从外部观看的对象，而应成为能观看并感受山景的场所；到达路径被设计为安静、平和的过程（gooood 项目页）。
+Vora 将门廊、随坡屋顶抬高的候诊厅与面向山景的窗组织成到达序列。诊室内部以较高接诊区和低顶治疗区对应不同环节，建筑师将治疗区的光线描述为间接天然光。[Vora 项目说明](https://www.vora.cat/en/projects/consultori-local-pauls/)
 
 ## 4. 概念 → 体量
 
-一层、与邻屋相近高度的体量以白色外皮及屋顶融入村庄；入口以低屋顶门廊压低尺度，进入后候诊厅向屋顶方向升高。
+坡屋顶下形成两种室内高度，入口低门廊与候诊厅的升高相接。下层服务用房顺坡藏入入口层下方。
 
 ## 5. 体量 → 总图
 
-建筑嵌入村庄肌理，并以到达小路和面向山景的大窗建立与周边景观的关系；完整总平面资料未提供。
+诊所位于村庄肌理中。设计方用面向山景的大窗建立视线联系。道路到达、用地边界和窗朝向以完整总图核实。[Vora 项目说明](https://www.vora.cat/en/projects/consultori-local-pauls/)
 
 ## 6. 总图 → 功能
 
-入口门廊通往大堂与候诊室；候诊室一侧为地下服务空间的垂直交通，另一侧两扇大门通向医疗病房。各房间面积资料未提供。
+公共到达由门廊进入候诊厅，诊室在一侧，另一侧楼梯通地下服务空间。功能和门的对应关系可用入口层与下层图复核。
 
 ## 7. 功能 → 平面
 
-来源提供平面图。候诊厅位于进入诊室前的中枢；两侧诊疗区分别形成较高、面向大窗的接诊环境及较低、温暖并有直接自然光的治疗环境。
+官网入口层 pb 图可辨入口双扇门、候诊座位和两组诊室分间。地下层 p-1 的楼梯和墙线与谷德图版 #10 相对照。用同一图例标出两层楼梯、房间入口与座位。[入口层平面](https://www.vora.cat/wp-content/uploads/2025/06/pb_1600px.jpg) · [地下层平面](https://www.vora.cat/wp-content/uploads/2025/06/p-1_1600px.jpg)
 
 ## 8. 平面 → 剖面
 
-来源提供剖面图。候诊厅的高顶与低顶治疗区形成高度对比；北向自然光进入候诊区，地下服务空间通过候诊厅侧的楼梯联系。
+剖面可读坡屋面、入口层与下层及地形落差。对照建筑师描述及入口层图，追踪门廊至候诊的高度变化，再定位诊室内接诊区和低顶治疗区。图示比例用于对位，净高与光环境指标需技术资料。[Vora 剖面](https://www.vora.cat/wp-content/uploads/2025/06/sec_1600px.jpg) · [Vora 项目说明](https://www.vora.cat/en/projects/consultori-local-pauls/)
 
 ## 9. 平剖 → 立面与形体
 
-灰白色外墙和屋顶延续当地常见建造资源；深窗与白色简洁体量把内部看景需求转译为外部开口。
+剖面和外观摄影可对读坡屋顶、门廊及看景开口。结合窗的位置图解山景与光线的进入方向，围护构造与材料来源需正式图文。[Vora 剖面](https://www.vora.cat/wp-content/uploads/2025/06/sec_1600px.jpg) · [谷德项目页](https://www.gooood.cn/en/baix-ebre-doctor-surgery-by-vora-arquitectura.htm)
 
 ## 10. 人流与服务流线
 
-患者从门廊进入候诊室，再经两扇门到达病房；服务流经候诊室侧的地下竖向交通联系。门诊人员的精确分流资料未提供。
+以候诊厅为参照标出进入两间诊室的门和通地下服务层的楼梯。使用者分流、专用权限与实际无障碍路径需医疗流程和运营资料。
 
 ## 11. 尺度与模数
 
-建筑面积为 185㎡；其他跨度、层高、开间资料未提供。
+Vora 项目页列 Surface area 185 m²。建筑面积与用地口径需要另取资料，房间单项面积、层高及模数也需正式尺寸图。[Vora 项目说明](https://www.vora.cat/en/projects/consultori-local-pauls/)
 
 ## 12. 室内外关系
 
-低门廊作为内外缓冲；候诊室的大窗把山景引入视线，北向光塑造平静氛围，诊疗区则以不同高度及自然光条件调节私密与舒适度。
+低门廊提供从室外进入候诊厅的过渡，候诊窗框取山景。治疗区间接天然光属于建筑师说明，实际照度与就诊体验需独立记录。[Vora 项目说明](https://www.vora.cat/en/projects/consultori-local-pauls/)
 
 ## 13. 最值得学习的设计手法
 
-- 用到达路径和门廊建立医疗空间的心理缓冲。
-- 把候诊厅作为看景、采光和分流的空间核心。
-- 以高低顶区分候诊/接诊与治疗的感受。
-- 让体量高度与材料服从村庄尺度。
+把低门廊、候诊厅与诊室的高度、门和窗放到同一剖面上，另用平面核对入口、候诊、两间诊室与下行服务层的位置。
 
 ## 14. 可以迁移到其他项目的方法
 
-适用于小体量基层医疗、心理健康或疗愈空间；需结合当地医疗流程、无障碍、候诊容量与采光朝向重新组织。
+小型门诊可以用两层平面和同一基准剖面推敲候诊与接诊位置、景观视线及私密性。结合项目的医疗分区核对人员、用品及服务路径。
 
 ## 15. 不应该机械照搬的内容
 
-面向山景的大窗和一层低密度布局依赖具体村庄景观与用地；地下服务空间也需另行核查防水、疏散和设备条件。
+门廊高度、朝景开口和地下服务层根据场地、气候及就诊流程确定，疏散、无障碍和照明以当地要求及对应资料校核。

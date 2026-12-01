@@ -1,50 +1,34 @@
-# 资源与工具接入
+# 查找与使用设计资源
 
-skill内部只有一个SKILL.md；references与scripts属于同一能力，不转而要求安装其他skill。设计软件、模型生成和规范来源由当前环境提供。
+从当前设计问题出发，先看用户已提供的参考、项目资料和已有案例。需要补充时，优先找建筑师、馆方、学校、档案馆或正式出版物发布的完整图纸与作品集。打开命中案例的原页，核图名、比例、页序和出处。先挑能回答当前问题的一张总图、平剖或作品集全页，读出具体做法。
 
-## 本地绑定
+## 本机资源
 
-可在`$CODEX_HOME/architecture-resources.json`（未设CODEX_HOME时为`~/.codex/architecture-resources.json`）登记本机资源。它不属于公共skill内容，不存凭据、浏览器令牌或私人工程。
+Skill 自带案例索引和方法资料；外部案例库、工程资料、Revit 资源库及排版案例目录按需在本机登记。默认配置文件为 `$CODEX_HOME/architecture-resources.json`；未设置 `CODEX_HOME` 时为 `~/.codex/architecture-resources.json`。可选字段为 `workflow_repo`、`design_case_root`、`layout_catalog`、`engineering_catalog`、`revit_database`。路径可以是绝对路径；相对路径按配置文件所在目录解析。不要把凭据、浏览器令牌或私人工程放进公共 Skill。
 
-字段：`workflow_repo`、`design_case_root`、`layout_catalog`、`engineering_catalog`、`revit_database`。排版案例脚本的目录优先级：`--catalog` > 环境变量`ARCH_LAYOUT_CATALOG` > 本地JSON的`layout_catalog`。方案设计库根目录包含cases／index／scripts；排版库与设计库用途不同，不能混为同一个索引。
+需要确认资源位置时，可运行 `python -X utf8 scripts/resources.py status`。它检查配置路径是否存在。实际能否使用，打开所需图纸或查询一次即可验证。
 
-## 三类库的实际使用链
+## 按问题检索
 
-统一skill内部`resources.py status`检查绑定；`design`、`engineering`、`revit`复用原有库的只读检索工具，不转调子skill，也不复制或重建数据库。使用脚本实际路径，所有示例的宿主年份服从当前项目。
+以下命令从 Skill 根目录运行。查询词和示例中的 Revit 年份按项目替换。
 
-| 当前问题 | 工具 | 找到之后做什么 |
+| 问题 | 示例 | 检索后 |
 | --- | --- | --- |
-| 场地高差、中庭、开放梯、体量和功能 | `resources.py design --query "开放楼梯与阅览空间" --mode lexical --limit 3` | 读实际来源与图纸，模型试验并记录采用理由 |
-| 宿主、单位、门切墙、剖面、导出方法 | `resources.py engineering --query "门切不开墙" --software revit` | 读命中的操作卡和相关例子，做代表对象／图面小样 |
-| 真实RVT、RTE、RFA与RFT | `resources.py revit --query "窗" --asset-kind family --revit 2021` | 核版本、类别、类型参数和预览；复制工作文件后在宿主验证 |
-| 展板构图和画风 | `cases.py --query "竖向 景观 爆炸"` | 打开整套案例，结合本项目真实图件做实尺预案 |
+| 场地高差、中庭、楼梯、体量或功能关系 | `python -X utf8 scripts/resources.py design --query "博物馆入口与湖岸高差" --mode lexical --limit 3` | 根据结果打开原案例图纸，确认空间和场地关系；选一个做法试入当前平剖或草模。 |
+| Revit 或 CAD 操作方法 | `python -X utf8 scripts/resources.py engineering --query "门切不开墙" --software revit` | 阅读实际命中的操作卡与例子，再在当前项目用代表对象验证。未配置外部工程库时，入口检索 Skill 内的参考文档。 |
+| Revit 族或项目资源 | `python -X utf8 scripts/resources.py revit --query "窗" --asset-kind family --revit 2021` | 使用当前宿主的实际年份；选中后再查看类型信息，并在宿主里验证。RFT 是族样板，不是可直接载入的族。 |
+| 展板构图与图面关系 | `python -X utf8 scripts/cases.py --query "竖向 景观 爆炸"` | 查看案例目录可用的整页图像，用当前项目的真实图件按实际纸幅试排。 |
 
-方案库默认使用本 Skill 随附 `assets/knowledge/architecture-case-rag`；本地配置可覆盖。`resources.py` 将 lexical 映射为原 `search_cases.py` 的 baseline，并用 --keyword 实际筛选正文；auto 先语义检索，失败后记录原因并回退 baseline。JSON输出包含 requested_mode、actual_mode、fallback_reasons、results。明确指定semantic／hybrid时失败不伪装语义成功。检索工具不会安装模型或启动服务；链路测试可指定lexical。旧星级、标签、图像URL不等于图纸已核或方法已适用于本方案。
+排版目录依次取 `--catalog`、环境变量 `ARCH_LAYOUT_CATALOG`、本机配置的 `layout_catalog`。排版查询列出匹配图像的路径。加 `--contact layout-review.jpg` 可另存图像对照。先看整页的主图位置和图组对应，再打开原图看比例、标注和局部。案例目录也可能包含截取的细节图，应确认哪张是完整展板。
 
-未绑定外部工程目录时，engineering 直接按关键词检索本 Skill 内部 references 并返回真实命中行。已绑定时使用原 `find_asset.py`。原生库使用原`library.py search`并传入由配置数据库推导的库根及真实宿主年份。原库`types --id`可读类型；`stage --id --dest --revit`复制工作副本与类型目录，这两步只在实际选材时按原工具实时帮助执行，不在查询时批量载入或升级文件。系统族可来自RVT／RTE，RFT是作者样板，不是可直接载入族。
+`design` 的 `auto` 优先用语义检索，语义后端运行失败时尝试词检索。默认模式返回空结果时，换一组关键词或手动查类型、场地与策略标签。无需语义服务时直接用 `lexical`。更多用法见[案例检索](RAG.md)。
 
-原有工具不可用就说明具体缺口；绑定路径存在只表示资源可定位，真实查询成功才算检索链路通过，最终仍须看案例图或工程宿主对象。
+工程和 Revit 查询复用配置指向的现有工具。选中构件后，按原工具提供的参数查看类型、复制工作副本，再核对宿主、尺寸及图纸显示。外部资源暂时用不了时，可以用原项目图纸和随附参考继续做设计。
 
-路径缺失就记录实际缺项，不重新扫描所有磁盘。找到资源后先读结构：案例JSON可以是cases／entries／顶层列表；SQLite先查表结构，不猜列名。工程样板复制后用当前宿主验证。
+## 核对与保存图面
 
-## 保存可用图面
+可取得的整页图放进已有本地库或项目参考目录，保留原清晰度、比例、页序和出处。暂缺文件时留下原始页面链接及页码。每个案例记下哪张图、什么做法、在什么条件下有用。仅有实景照片时，按画面可见信息读；未标注的尺寸和隐藏构造回图纸核对。公开库可留出处和原创解读，分享原图按原发布方授权。
 
-优先找作者、馆方、学校、档案和正式出版物的原图或完整作品集。可取得的图页以原始清晰度保存在已有本地库或项目参考目录，保留整张页、比例信息、页序和出处。无法取得文件时保留原始页面和页码。一个案例留下“哪张图、哪个做法、什么条件下有用”即可；已经试进项目的可以附自己的对照图。公开仓库用来源链接和原创解读，具备分享授权的原图可随案例分享。
+本地库缺相关原图时再找公开出处或用户可访问的原件。扩充案例库的写法见[案例库说明](../assets/knowledge/architecture-case-rag/README.md)。
 
-## 工具选择
-
-优先现有专用连接、CLI、API或宿主脚本；UI用于真实看图与必要交互。没有工具不假装完成，先推进不依赖它的资料、构图或计算。
-
-本地案例库已具备图面时，不默认重新抓取。用户明确要求扩库时发现当前OpenCLI命令与帮助，再使用现有登录态读取和下载；不能编造版本参数或默认批准点赞／关注／发布。登录或限频阻断时保存断点，原图、来源与运行日志分别保存。
-
-实时站点变更的浏览器回退须遵守当前工具权限；过去某个eval或私有接口可用，不提升为通用绕过方案。遇到失败用记录定位，不在每轮重新发明爬虫。
-
-## 便携性和边界
-
-公共skill只含原创方法、脚本和合成样例，案例图片、作者信息、账号数据、RVT、RFA与SQLite留在本机资源目录。跨机器提供资源配置或用户参考即可，不搬动数据库来适配作者盘符。
-
-规范引用按当前地区和项目查官方有效版本；机型、软件年版、端口、族ID与源文档状态只记在本机／项目断点。公共skill不声称已经验证所有宿主。
-
-安装后未被当前会话发现时，下次新会话重新载入，或直接给智能体SKILL.md路径；目录存在不代表当前聊天已热加载。
-
-配置路径统一展开 ~，相对资源路径以配置文件所在目录为基准。显式 --config 不存在时失败；未提供配置则允许使用随附案例与方法。status 中其他库为可选，只有本次所用资源必须齐备。
+公共 Skill 只承载原创方法、脚本、合成样例及带出处的案例说明和图纸链接。私有图像、账号资料、RVT/RFA 和本机数据库留在本地资源目录。跨机器使用时按实际位置配置，并重新确认当前环境能读取与检索。

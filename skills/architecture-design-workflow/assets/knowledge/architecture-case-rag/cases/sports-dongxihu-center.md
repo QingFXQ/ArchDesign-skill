@@ -1,24 +1,41 @@
 ---
 id: sports-dongxihu-center
-title: 东西湖体育中心
+title: 武汉五环体育中心（原东西湖体育中心）
 architect: 中信建筑设计研究总院有限公司（CITIC DESIGN）
-design_team: 肖明路建筑创作工作室
+design_team: 陆晓明（首席总建筑师）、李治（总工程师）
 year: 2019
 location: 湖北武汉东西湖区金山大道45号, 中国
 area_m2: 144000
 site_area_m2:
-floors: 体育场、体育馆与游泳馆；具体层数资料未提供
+floors:
 building_height:
 type: [sports, stadium, gymnasium]
 site: [urban-development, landscape]
 strategy: [landscape-integration, large-roof, public-space]
 problem: [public-realm, urban-connection, daylight-ventilation]
-quality: ★★★★
+quality: ★★★
 sources:
   - name: gooood
     url: https://www.gooood.cn/dongxihu-sports-center-by-citic-design.htm
-    accessed: 2026-08-12
-images: []
+    accessed: 2026-11-30
+  - name: CITIC DESIGN
+    url: https://design.citic/portal/article/index/id/2560/cid/25.html
+    accessed: 2026-11-30
+images:
+  - caption: 体育场二层平面图
+    url: https://oss.gooood.cn/uploads/2022/06/031-Dongxihu-Sports-Center-by-CITIC-DESIGN-1.jpg
+    credit: 中信设计
+    kind: plan
+  - caption: 室外人视（建成实景）
+    url: https://oss.gooood.cn/uploads/2022/06/015-Dongxihu-Sports-Center-by-CITIC-DESIGN-960x536.jpg
+    credit: 李扬
+    kind: photo
+  - caption: 体育馆剖面透视图
+    url: https://oss.gooood.cn/uploads/2022/06/025-Dongxihu-Sports-Center-by-CITIC-DESIGN.jpg
+    credit: 中信设计
+    kind: perspective
+evidence_gap:
+  - 建筑师官网项目页补充确认了总体规划与屋顶设计意图，但未提供可核对的正投影剖面；现有“体育馆剖面透视图”可用于理解空间和天窗关系，不能据此核定高度、跨度或结构尺寸。
 summary: 将体育场、体育馆和游泳馆的叶形屋顶、天窗与地面绿化连续组织，使大型运动设施成为可步行穿越的体育公园。
 ---
 
@@ -34,31 +51,31 @@ summary: 将体育场、体育馆和游泳馆的叶形屋顶、天窗与地面�
 
 ## 3. 核心设计意图
 
-设计以自然环境与具有美感的建筑形式整合为目标；项目页说明地面停车被安排在绿化及建筑下方，以保持地面公共环境的连续性。
+设计以自然环境与具有美感的建筑形式整合为目标；项目页说明地面停车被安排在公园缓坡下方，以保持地面公共环境的连续性。
 
 ## 4. 概念 → 体量
 
-体育馆与游泳馆采用叶形屋顶和纺锤形天窗；屋顶构造、天窗与结构被作为整体设计，使大跨度运动空间获得顶部采光。
+体育馆与游泳馆采用叶形屋顶和纺锤形天窗；设计说明将屋顶、天窗造型与结构体系作为整体处理，使大跨度运动空间获得顶部采光。现有图示可支持这一概念关系，不能替代结构尺寸资料。
 
 ## 5. 体量 → 总图
 
-体育场、体育馆和游泳馆与周边绿化、地面公共空间共同组织。来源提供场地分析图；精确用地边界及各单体位置尺寸资料未提供。
+体育场、体育馆和游泳馆与周边绿化、地面公共空间共同组织。来源提供场地分析图及总平面；精确用地边界及各单体位置尺寸资料未提供。
 
 ## 6. 总图 → 功能
 
-赛事场馆、室内体育馆和游泳馆组成复合运动中心；停车置于绿化与建筑下方。其他配套用房的面积和分区资料未提供。
+赛事场馆、室内体育馆和游泳馆组成复合运动中心；停车布置于公园缓坡下方。其他配套用房的面积和分区资料未提供。
 
 ## 7. 功能 → 平面
 
-来源提供体育场二层、三层、四层平面图。平面可用于核对看台及场馆层级关系；未据图补写具体房间名称与面积。
+公开供稿标明体育场二层、四层平面图。平面可用于核对看台及场馆层级关系；未据图补写具体房间名称与面积。
 
 ## 8. 平面 → 剖面
 
-来源提供体育馆透视剖面图。纺锤形天窗嵌入叶形屋顶，说明大空间的采光与屋面结构在剖面中被一体化处理；精确跨度和标高资料未提供。
+来源提供体育馆剖面透视图。图中可辨认纺锤形天窗与叶形屋顶、大空间的概念关系；结合设计说明，可将其作为屋面采光与结构一体化意图的示意证据，但不能当作正投影剖面，也不能用于核定跨度、标高或构件尺寸。
 
 ## 9. 平剖 → 立面与形体
 
-叶形屋顶、连续绿化和天窗共同构成轻薄、面向公园的场馆形象；立面材料的具体构造资料未提供。
+叶形屋顶、连续绿化和天窗共同构成轻薄、面向公园的场馆形象；设计说明列体育馆及游泳馆使用单索玻璃系统与穿孔铝板，体育场飘带另用双层穿孔铝板。
 
 ## 10. 人流与服务流线
 
@@ -70,7 +87,7 @@ summary: 将体育场、体育馆和游泳馆的叶形屋顶、天窗与地面�
 
 ## 12. 室内外关系
 
-场馆屋顶天窗将自然光引入室内运动空间；地面绿化与建筑下停车共同维持室外公园空间的连续性。
+场馆屋顶天窗将自然光引入室内运动空间；地面绿化与缓坡下方的停车共同维持室外公园空间的连续性。
 
 ## 13. 最值得学习的设计手法
 

@@ -22,19 +22,24 @@ def cli(script,*args,cwd=None):
 
 
 class ResourceIntegrationTests(unittest.TestCase):
-    def test_real_baseline_filters_corpus_and_returns_existing_sources(self):
+    def test_real_lexical_search_returns_case_sources_and_text_evidence(self):
         with tempfile.TemporaryDirectory(prefix='建筑 resource space ') as folder:
             cfg=Path(folder)/'resources.json'
             cfg.write_text(json.dumps({'design_case_root':str(RAG)}),encoding='utf-8')
-            result=cli(SCRIPTS/'resources.py','design','--config',cfg,'--query','图书馆','--mode','lexical',cwd=folder)
+            result=cli(SCRIPTS/'resources.py','design','--config',cfg,'--query','博物馆入口与湖岸高差',
+                       '--mode','lexical',cwd=folder)
             self.assertEqual(result.returncode,0,result.stderr)
             data=json.loads(result.stdout)
-            self.assertEqual(data['actual_mode'],'baseline')
+            self.assertEqual(data['actual_mode'],'lexical')
+            self.assertEqual(data['fallback_reasons'],[])
             self.assertTrue(data['results'])
             for row in data['results']:
                 source=RAG/row['path']
                 self.assertTrue(source.is_file())
-                self.assertIn('图书馆',source.read_text(encoding='utf-8'))
+                self.assertTrue(row['evidence_sections'])
+                self.assertTrue(all(row['evidence_texts']))
+                self.assertEqual(len(row['evidence_sections']),len(row['evidence_texts']))
+                self.assertIs(row['visual_evidence_checked'],False)
             miss=cli(SCRIPTS/'resources.py','design','--config',cfg,'--query','zzzz_no_such_case_9384','--mode','lexical')
             self.assertEqual(json.loads(miss.stdout)['results'],[])
 
@@ -50,8 +55,10 @@ class ResourceIntegrationTests(unittest.TestCase):
             result=cli(SCRIPTS/'resources.py','design','--config',cfg,'--query','图书馆',cwd=base)
             self.assertEqual(result.returncode,0,result.stderr)
             data=json.loads(result.stdout)
-            self.assertEqual(data['actual_mode'],'baseline');self.assertTrue(data['fallback_reasons'])
+            self.assertEqual(data['actual_mode'],'lexical')
+            self.assertTrue(data['fallback_reasons'])
             self.assertTrue(data['results'])
+            self.assertTrue(all(row['evidence_texts'] for row in data['results']))
             result=cli(SCRIPTS/'resources.py','design','--config',cfg,'--query','图书馆','--mode','semantic')
             self.assertNotEqual(result.returncode,0)
             self.assertEqual(before,hashlib.sha256((backend/'index/cases.json').read_bytes()).hexdigest())
@@ -111,8 +118,11 @@ class DeliveryIntegrationTests(unittest.TestCase):
             project('check','--layout','layout.json','--pdf','boards.pdf')
             project('deliver',ok=False)
             project('review','--kind','visual','--evidence','visual.md','--note','Fixture assertion only')
-            project('decision','--scope','delivery','--text','Synthetic test acceptance')
             self.assertEqual(project('deliver')['delivery'],'accepted')
+            unsigned=project('deliver','--require-user-decision',ok=False)
+            self.assertEqual(unsigned['errors'],['Missing explicit user delivery decision for this revision'])
+            project('decision','--scope','delivery','--text','Synthetic test acceptance')
+            self.assertEqual(project('deliver','--require-user-decision')['delivery'],'accepted')
             # A scale error in the checked input invalidates approval even if the PDF is unchanged.
             layout['pages'][0]['items'][0]['claimed_scale']=100
             (base/'layout.json').write_text(json.dumps(layout))
@@ -122,7 +132,9 @@ class DeliveryIntegrationTests(unittest.TestCase):
             project('checkpoint','--revision','R2','--stage','scheme','--reason','Changed scheme')
             result=project('deliver',ok=False)
             self.assertTrue(any('Stale artifact' in e for e in result['errors']))
-            self.assertTrue(any('user delivery decision' in e for e in result['errors']))
+            self.assertNotIn('Missing explicit user delivery decision for this revision',result['errors'])
+            signed_check=project('deliver','--require-user-decision',ok=False)
+            self.assertIn('Missing explicit user delivery decision for this revision',signed_check['errors'])
             outside=base.parent/'outside-unavailable.rvt'
             project('artifact','--path',outside,'--kind','source',ok=False)
 

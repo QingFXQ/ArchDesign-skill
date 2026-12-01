@@ -5,7 +5,8 @@
 - 适用于一套课程图纸中有多层平面、立面、剖面、三维和明细表视图的项目。
 - 目标是将“同类视图必须一致”的规则从人工记忆转为模板控制。
 - View Template 保存一组视图属性；模板能应用到多个同类视图。[S1]
-- Filter 是按类别与参数条件选中元素后，统一覆盖其显示方式的机制。
+- Filter 按规则或保存的元素选择识别对象，并可在视图中统一控制这些对象的可见性和图形显示。
+- Revit 有两类视图 Filter：规则型按类别和参数值识别元素；选择型保存手动选中的元素。需要随模型参数变化的表达或检查时用规则型；只针对一组明确元素时可用选择型。选择型不会因元素参数变化而自动重新识别对象。[S6]
 
 ## 核心决策
 
@@ -17,10 +18,10 @@
 
 ## 先建立视图分类
 
-- 建议最少建立：总平、建筑平面、天花、立面、剖面、局部详图、三维表现、协调检查。
+- 从任务实际需要的总平、平立剖、细部或表现视图中选取分类。
 - 每类视图明确比例、细节级别、视觉样式、裁剪、范围、标注密度与打印目的。
 - 不同用途不要共用一个模板；1:100 总平与 1:50 平面通常应分离。
-- 课程作业先控制模板数量在 5—8 个，足以保证一致又不增加维护负担。
+- 模板数量按实际视图用途决定：为确有不同表达目标的视图类型分别建模板，避免为了凑数量拆分或把不同用途硬合并。
 - 模板名称包含用途、比例、阶段，例如 `A-PLAN-100-提交`。
 
 ## 方法步骤：由一张正确视图反推模板
@@ -30,7 +31,7 @@
 3. 在 VG 中控制类别、子类别、线型、填充、透明度和导入链接。
 4. 添加必要 Filter，再检查标注类别和模型类别的层级。
 5. 保存为模板，明确哪些参数受模板控制。
-6. 批量赋给同类视图，再只处理合理例外。
+6. 将模板属性应用到同类视图；若希望后续模板修改持续传递给这些视图，则将模板指派给视图。按项目需要选择一次性应用或持续关联。[S7]
 7. 打印一张图纸验证线宽和信息密度，不只在屏幕上判断。
 
 ## 模板应优先控制的项目
@@ -39,36 +40,34 @@
 - Model Categories 与 Annotation Categories 的可见性。
 - 过滤器及其图形覆盖。
 - 视觉样式、阴影、环境光、背景和透明度。
-- View Range、Crop Region、Scope Box（视项目需求）。
+- View Range、裁剪显示、Scope Box（视项目需求）。Scope Box 可统一适用平面、立面和剖面的范围；它控制范围边界，不等同于任意绘制的非矩形裁剪轮廓。非矩形裁剪需在对应视图中编辑裁剪区域。[S8][S9]
 - Imported Categories、Revit Links 与 Underlay 的显示策略。
 - Phase 与 Phase Filter（改造/分期项目尤其重要）。
 - Linework 的通用层级不宜靠逐元素覆盖完成。
 
 ## Filter：把审图规则变成可重复规则
 
-- Filter 必须有可筛选类别和可比较参数；先确认参数在目标类别上可用。
+- 创建规则型 Filter 时，先确认所选类别支持待比较的参数。
 - 用 Filter 突出“新建墙”“防火门”“待检查房间”“未编号门”比手工上色可靠。
 - 一条 Filter 只承担一个审查/表达语义，避免条件过多后无法解释。
 - 颜色是辅助，不应是唯一信息载体；配合填充、线型或文字说明。
 - 用 `Comments` 等临时参数做课程检查可行，但交付前要清理或转为明确标准字段。
 - Filter 覆盖优先在模板中配置，使所有同类图一致。
 
-## 可见性覆盖的优先级
+## 可见性与图形覆盖的优先级
 
-- 项目 Object Styles 是基准，不应为一张图随意改动。
-- View Template 是同类图的标准。
-- View Filter 是条件化标准。
-- 单视图 VG 是明确例外。
-- Override by Element 是最后手段，应尽量少且可追踪。
+- View Template 是批量控制视图属性的方式，不是图形覆盖层级中的独立一层。Include 勾选的属性会随模板应用；指派模板后，这些属性由模板持续控制。取消某项 Include 可让该属性继续按视图单独设置；也可直接修改模板，影响所有关联视图。[S1][S7][S10]
+- 对同一元素同时存在多种图形覆盖时，常见层级由高到低为：Linework、按元素的半色调、图形显示选项中的轮廓边、按元素覆盖、View Filter、视图深度、阶段覆盖、VG 类别/宿主层、投影与剖切线、Object Styles。实际显示依 Autodesk 列出的覆盖层级判断，按元素覆盖通常高于 Filter，类别 VG 通常低于 Filter。[S11]
+- 同一视图中若多个 Filter 都作用于一个元素，Filter 列表靠上的 Filter 优先；这是多个 Filter 之间的次序，不代表 Filter 高于所有其他图形覆盖。[S6][S11]
+- Object Styles 是项目级图形基准；避免为一张图随意修改。单视图 VG 可用于明确的视图例外，按元素覆盖尽量少用且保持可追踪。
 - 家族内的子类别/可见性决定构件如何被项目视图控制；建族时要预留这个层级。[S2]
 
 ## 大量图纸的管理方法
 
-- 新建视图后立即套模板，而不是出图前统一补救。
+- 创建或整理视图时尽早应用或指派合适模板，避免在出图阶段才统一补救。
 - 复制视图时先判断复制方式：仅模型、带标注、带细节各有不同用途。
-- 用 View Template 作为 Project Browser 的组织字段之一，可快速发现未归类视图。
-- 为“工作中”“待出图”“已出图”建立浏览器组织或参数，避免选错草稿视图上图纸。
-- 一张图纸上的视图命名应可追溯到模板和比例。
+- 用清晰的视图命名区分用途、比例和工作状态；如需按浏览器规则分类，先确认当前项目的浏览器组织方案支持所选字段。
+- 一张图纸上的视图命名应能追溯其用途和比例。
 
 ## 图形层级建议
 
@@ -101,11 +100,11 @@
 
 ## 课程作业建议
 
-- 第一天即创建最少五个模板：总平、平面、立面、剖面、三维。
+- 按实际用途先建立所需模板，例如总平、平面、立面、剖面和三维；合并或拆分以表达目标是否相同为准。
 - 先完成一张“样板平面”和一张“样板剖面”，再复制/套模板。
-- 最后两天只允许修模板和少量记录在案的视图例外，避免逐张重调。
-- 做一个未编号门/窗的红色 Filter，导出前逐项清零。
-- 导出 PDF 后随机抽查三张图：比例、裁剪、隐藏类别、线宽和文字都应符合模板目标。
+- 接近交付时优先修正模板和少量有记录的视图例外，减少逐张重调。
+- 要出门窗表时，可用明细或过滤器识别漏编号对象。
+- 导出 PDF 后用代表性平面、剖面与特殊视图复查比例、裁剪、类别、线宽及文字。
 
 ## 来源
 
@@ -114,6 +113,12 @@
 - [S3 Revit Pure：17 Tips to Understand Line Weights](https://learn.revitpure.com/view/courses/manage/904434-chapter-3-line-weights/2687754-3-1-17-tips-to-understand-line-weights)
 - [S4 Revit Pure：BASICS 课程目录（Views、View Templates 的公开课程范围）](https://learn.revitpure.com/basics)
 - [S5 Autodesk University：Creating Revit Templates for Fabrication Parts（模板含 Visibility Graphics、Filters、Tags 与 Schedules）](https://au.autodesk.com/au-online/classes-on-demand/class-catalog/classes/year-2017/revit/msf126240)
+- [S6 Autodesk Help：About View Filters（规则型与选择型 Filter）](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-DocumentPresent/files/GUID-87A63C25-99A6-428D-A0FF-112E4FC9C3D7.htm)
+- [S7 Autodesk Help：Apply a View Template；Assign a View Template（一次应用与持续指派）](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Customize/files/GUID-DA062846-32C9-4FFF-9BC1-BBB548868ACA.htm)；[Assign a View Template](https://help.autodesk.com/cloudhelp/2021/ENU/RevitLT-Customize/files/GUID-04997596-563C-4F09-B623-A77A320A8B65.htm)
+- [S8 Autodesk Help：View Properties（Crop View、Crop Region Visible 与 Scope Box）](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-DocumentPresent/files/GUID-8BEBCEF0-CE2C-4635-8C7C-9D03503C0B79.htm)
+- [S9 Autodesk Help：Edit a Crop Region（矩形与非矩形裁剪）](https://help.autodesk.com/cloudhelp/2022/ENU/RevitLT-DocumentPresent/files/GUID-9CCF8F61-B0DF-40A4-8EC6-788D3C554304.htm)
+- [S10 Autodesk Help：Cannot Change a View Property（Include 与模板控制）](https://help.autodesk.com/cloudhelp/2026/ENU/RevitLT-Troubleshoot/files/GUID-3FD6E8C6-AA45-4A46-814C-859278455FD9.htm)
+- [S11 Autodesk Help：Element Visibility Override Hierarchy（覆盖层级）](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-DocumentPresent/files/GUID-67D3D6DB-E78D-4711-B9C3-4D30F1C22205.htm)；[About View Filters（Filter 列表优先顺序）](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-DocumentPresent/files/GUID-87A63C25-99A6-428D-A0FF-112E4FC9C3D7.htm)
 
 ## 模板发布检查清单
 
@@ -121,8 +126,8 @@
 - 核对每张新视图是否已套正确模板。
 - 核对模板控制的比例是否符合图纸。
 - 核对模板控制的细节级别是否一致。
-- 核对裁剪区域是否留出标注空间。
-- 核对 Scope Box 是否应用到对应视图。
+- 核对模型裁剪与注释裁剪是否为视图内容和标注留出所需空间。
+- 核对需要协调范围的视图是否关联正确 Scope Box；若需要非矩形轮廓，检查该视图实际裁剪形状。
 - 核对视图范围是否切到正确标高。
 - 核对墙、门窗、家具类别的可见性。
 - 核对注释类别没有被意外隐藏。
@@ -147,7 +152,7 @@
 - 核对 Project Browser 可区分工作与发布视图。
 - 核对复制视图后的模板未丢失。
 - 核对出图前不再无记录地改模板。
-- 核对模板修改后至少抽检平、立、剖三类。
+- 核对模板修改后抽查受影响的视图类型，确认表达、范围和标注仍符合图纸目标。
 - 核对最后 PDF 页没有隐藏/显示意外。
 - 核对模板仍服务图纸信息而非单纯特效。
 - 核对所有例外在提交前是有意为之。

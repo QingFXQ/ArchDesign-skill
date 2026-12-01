@@ -17,7 +17,7 @@
 | 机制 | 重复单位 | 主要关系 |
 |---|---|---|
 | Model Group | 多个项目元素组成的单元 | 各组实例关联；修改组内容会同步到其他实例。[S3] |
-| Array | 选中的一个或多个元素 | 沿直线或弧线生成实例，可按阵列整体编辑。[S4] |
+| Array | 选中的一个或多个元素 | 沿直线或弧线生成实例；勾选 Group and Associate 时可按关联阵列调整。[S4] |
 | Curtain Wall | 墙体立面系统 | 墙体由格网划分为面板，竖梃沿边界或格网布置。[S5] |
 
 ## Group：适合“同一套”，不适合“相似但不同”
@@ -69,19 +69,19 @@
 ## 族内 Array 的工作规则
 
 - 用参照平面定义第一件、最后一件和总体宽度，阵列对象全部锁在骨架上。
-- Revit 2025 起，Family Editor 中的线性和径向 Array 支持数量为 0 或 1。[S6] 这项说明只适用于族编辑器；不要据此推断项目 Array 或旧版 Revit 族编辑器的行为。对旧版族文件按实际目标版本测试可用范围；负数也应单独验证，不将其笼统归为所有版本的失败条件。
+- Revit 2025 起，Family Editor 中的线性和径向 Array 支持数量为 0 或 1。[S6] 这项说明只适用于族编辑器；不要据此推断项目 Array 或旧版 Revit 族编辑器的行为。按实际目标版本测试设计所需的非负数量范围，特别是 0、1 与多件之间的切换。
 - 阵列与公式一起使用时，逐个测试数量、总长和最小间距。
 - 用实例控制数量只在每个放置位置确需不同数量时采用；否则类型参数更易管理。
 - 如果内部构件必须计量，查明共享设置与明细类别，不以视觉重复推断表中数量。[S1][S2]
 
 ## 幕墙系统：立面规则优先于对象复制
 
-- 连续玻璃立面、有规则网格/竖梃/嵌板的对象，Curtain Wall 是首选系统。[S3]
+- 连续玻璃立面、有规则网格/竖梃/嵌板的对象，可优先试用 Curtain Wall 系统。[S5]
 - 网格是规则，竖梃和嵌板是规则的结果；先建立格网逻辑，再微调特殊区域。
 - 典型流程：墙类型 → 垂直/水平网格规则 → 竖梃类型 → 面板类型 → 门/特殊面板替换。
 - 固定距离适合模数明确的分格；固定数量适合总宽变化时保持视觉节奏的分格。
 - 面板若有独特几何、材料或信息，做 Curtain Panel Family，而不是用普通 Generic Model 贴在玻璃上。
-- 竖梃截面适合用正确用途的 Profile Family；Profile Usage 能限制它在对应构件中出现。[S3]
+- 竖梃截面适合用正确用途的 Profile Family；Profile Usage 能限制它在对应构件中出现。[S7]
 
 ## 幕墙的例外处理
 
@@ -154,3 +154,4 @@
 - [S4 Autodesk Help：Arrays of Elements](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Model/files/GUID-4029D78F-BE9D-4802-88E9-2881561CDFBD.htm)
 - [S5 Autodesk Help：Curtain Wall Editing](https://help.autodesk.com/cloudhelp/2025/ENU/Revit-HaveYouTried/files/GUID-43DA0959-A541-459F-8370-C5149433FFB4.htm)
 - [S6 Autodesk Help：What's New in Revit 2025 — Arrays of 1 and 0 in Families](https://help.autodesk.com/cloudhelp/2025/ENU/Revit-WhatsNew/files/GUID-C81929D7-02CB-4BF7-A637-9B98EC9EB38B.htm)
+- [S7 Autodesk Help：Create a Profile Family](https://help.autodesk.com/cloudhelp/2023/ENU/Revit-Customize/files/GUID-0814CCA3-8FE4-48E2-9A21-33BB9DAAEAD2.htm)

@@ -104,9 +104,9 @@
 
 ## 10. 萨尔克研究所与丹麦海事博物馆：远景和低位空域
 
-**可核事实**：萨尔克官方建筑指南将两座实验楼之间的庭院作为建筑核心；BIG公开项目说明描述以既有干船坞为开放中心、用桥梁与环绕空间连接参观路径。
+**可核事实**：萨尔克官方建筑指南将两座实验楼之间的庭院作为建筑核心；丹麦海事博物馆将展览空间主要布置在干船坞外缘墙体周围，保留露天船坞作为中心庭院，并用桥梁连接参观路径。
 
-**来源**：[Salk Institute 建筑指南](https://www.salk.edu/explore-salk-architecture-guide/)、[BIG Danish Maritime Museum](https://js.big.dk/projects/danish-maritime-museum-1699)（完整页面本次未成功打开，船坞方法依据公开检索摘要，详细设计前需补查图纸）。
+**来源**：[Salk Institute 建筑指南](https://www.salk.edu/explore-salk-architecture-guide/)、[BIG Danish Maritime Museum](https://big.dk/projects/danish-maritime-museum-1699)；《Architectural Record》2014年2月刊第68页提供地面平面、两张地下层平面、总平面及剖面，可用于核对空间关系：[原刊第68页](https://www.usmodernist.org/AR/AR-2014-02.pdf#page=68)。
 
 **转译（P04、P08）**：外部空域可以拥有与室内同等的建筑地位。先确定它在地景中的方向、围合边界和使用方式，再组织两侧建筑及跨越路径。低位空间需要与上方城市界面和真实路径同时成立。
 

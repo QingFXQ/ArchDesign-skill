@@ -1,4 +1,4 @@
-"""Versioned project records, artifact lifecycle and delivery validation gates."""
+"""Versioned project records, artifact lifecycle and delivery validation."""
 import argparse
 import hashlib
 import json
@@ -483,8 +483,10 @@ def execute(args):
     elif args.action == 'deliver':
         result = gate(root, state)
         errors = list(result['errors'])
-        if not any(d['revision'] == state['revision'] and d['scope'] == 'delivery'
-                   for d in state['decisions']):
+        if args.require_user_decision and not any(
+            d['revision'] == state['revision'] and d['scope'] == 'delivery'
+            for d in state['decisions']
+        ):
             errors.append('Missing explicit user delivery decision for this revision')
         if errors:
             return {'delivery': 'blocked', 'revision': state['revision'], 'errors': errors,
@@ -551,7 +553,9 @@ def main():
     q = sub.add_parser('check')
     q.add_argument('--layout', required=True)
     q.add_argument('--pdf', required=True)
-    sub.add_parser('deliver')
+    q = sub.add_parser('deliver')
+    q.add_argument('--require-user-decision', action='store_true',
+                   help='also require a recorded user delivery decision for the current revision')
     sub.add_parser('status')
     try:
         result = execute(p.parse_args())

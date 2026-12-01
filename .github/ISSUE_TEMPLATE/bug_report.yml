@@ -1,12 +1,12 @@
 name: Bug Report
-description: 工具报错、门禁误判、脚本失败、流程走不通。请先脱敏。
+description: 工具报错、脚本异常、检查误报或工作流中断。提交前请先脱敏。
 title: "[bug] "
 labels: ["type:bug", "status:needs-triage"]
 body:
   - type: markdown
     attributes:
       value: |
-        报缺陷前请确认：这不是设计偏好问题，也不是还没看文档。
+        请描述遇到的问题，并附相关版本、操作步骤和报错。
         不要在公开表单里贴客户图纸、未公开方案、完整工程文件或聊天记录。
         安全和隐私问题请走 [SECURITY.md](https://github.com/QingFXQ/ArchDesign-skill/blob/main/SECURITY.md)。
 
@@ -14,7 +14,7 @@ body:
     id: summary
     attributes:
       label: 一句话说明问题
-      description: 例如「checkpoint 到 R2 后旧产物没有被替代，deliver 一直报 stale」。
+      description: 例如「仓库检查将存在的相对路径报告为断链」。
       placeholder: 用一句话描述你看到的错误
     validations:
       required: true
@@ -103,9 +103,9 @@ body:
       label: 复现步骤
       description: 从哪一步开始、点了什么、跑了哪条命令。能写成编号列表最好。
       placeholder: |
-        1. project.py init ...
-        2. project.py checkpoint --revision R2 ...
-        3. project.py deliver → 报错
+        1. 在本地仓库中打开涉及的 Markdown 文件并确认链接目标
+        2. 在仓库根目录运行 python scripts/audit_repository.py --check
+        3. 记录命令报告的断链位置及退出状态
     validations:
       required: false
 

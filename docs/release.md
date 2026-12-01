@@ -7,7 +7,7 @@
 | 内容 | 路径 |
 | --- | --- |
 | Skill 唯一入口与全部专业参考 | `skills/architecture-design-workflow/`（`SKILL.md`、`references/`、`assets/knowledge/`、`assets/templates/`） |
-| 项目状态与交付门禁 | `skills/architecture-design-workflow/scripts/project.py` |
+| 项目状态、版本记录与交付验证 | `skills/architecture-design-workflow/scripts/project.py` |
 | 问题记录与改进 | `skills/architecture-design-workflow/scripts/feedback.py` |
 | 专业知识库 | `skills/architecture-design-workflow/references/knowledge/`（Markdown） |
 | 检索与检查工具 | `check_layout.py`、`resources.py`、案例 RAG 脚本 |
@@ -29,8 +29,8 @@
 
 ## 缺少私人素材时会怎样
 
-- **案例检索**：随发行版提供 `index/cases.json` 与语义索引，默认 `resources.py design` 可直接使用。
-- **工程资产与 Revit 库**：属于外部本地资源，按 `references/resources.md` 用 `~/.codex/architecture-resources.json` 配置；未配置时相关命令报“资源未配置”，不影响设计流程与文档读取。
+- **案例检索**：随发行版提供 `index/cases.json` 与语义索引。不配置外部案例库时，可用随附语料进行关键词检索。
+- **工程资产与 Revit 库**：属于外部本地资源，按 `references/resources.md` 配置 `CODEX_HOME/architecture-resources.json`（未设置 `CODEX_HOME` 时为 `~/.codex/architecture-resources.json`）。未配置工程资产目录时，工程检索会退回随附方法的关键词检索；Revit 检索需要配置工作流仓库和 Revit 数据库，否则返回资源不可用错误。缺少这些外部库不影响随附方法与文档的读取。
 - **历史工程证据**：不参与任何运行时逻辑，缺失不影响 Skill 执行，也不影响测试（`test_package.py` 在没有历史目录时跳过保全校验）。
 - **专业知识库**：按具体设计问题读取随附的 Markdown 方法与案例，结合现行规范判断适用性。
 
@@ -48,13 +48,14 @@ python scripts/audit_repository.py --check
 
 ## 如何重建发行快照
 
-维护者在私有开发仓库执行：
+从开发仓库根目录运行以下命令。先检查，再生成快照。
 
 ```text
 python scripts/build_release.py --out ../ArchDesign-public --check
+python scripts/build_release.py --out ../ArchDesign-public
 ```
 
-构建器按白名单复制文件，跳过上表“不包含”的内容，写出 `RELEASE-MANIFEST.json`（逐文件 SHA256），并在 `--check` 模式下拒绝任何私有路径、凭据或超限文件。快照目录随后执行 `git init` 建立独立历史。
+构建器按白名单复制文件，跳过上表“不包含”的内容，写出 `RELEASE-MANIFEST.json`（逐文件 SHA256）。`--check` 只检查将纳入快照的文件，不复制文件、不写清单，也不改动目标目录；发现私有标记、凭据或超限文件时返回问题并以非零状态退出。它不会扫描白名单之外的文件。只有实际构建时，目标目录非空才需要 `--force` 替换。
 
 ## 已知状态
 

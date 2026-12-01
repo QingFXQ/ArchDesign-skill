@@ -1,1437 +1,1437 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-27T10:35:51+00:00",
-  "source_head": "da48b280aa284887c1b922433549f5436041ae58",
+  "built_at": "2026-12-01T02:26:19+00:00",
+  "source_head": "0ef1ae08ac9fbbe28580e71e3c0d5f3d8a8eb01e",
   "files": [
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
-      "bytes": 4238,
-      "sha256": "63cf24eb658186d2fed9152392c32191fd85ea6ad1603750d95f7b4998e167e7"
+      "bytes": 4179,
+      "sha256": "f9c6a59871bf0caa6fa46de0e478f74d05023403fb5e1efa97092b64c2b0bdc6"
     },
     {
       "path": ".github/ISSUE_TEMPLATE/config.yml",
-      "bytes": 678,
-      "sha256": "8032956aa94a7289b7a1281aed22b6c54953172d7cf3a2e5395a7d294e5dc7c7"
+      "bytes": 679,
+      "sha256": "1596c7868a44a5814db5c2b3f7c0495a5805e9ff33fc851b60d67ccb5d8f82ce"
     },
     {
       "path": ".github/ISSUE_TEMPLATE/feature_proposal.yml",
-      "bytes": 2158,
-      "sha256": "5d45e7893f324a579ca9332eb4a818c93dbdf5feae98ba4771615bf29c0e9072"
+      "bytes": 2087,
+      "sha256": "23fa3d4d27b9c5d3b32c6b06b2e2d5c40a11275345a149da290a4251ea9d79af"
     },
     {
       "path": ".github/ISSUE_TEMPLATE/knowledge_contribution.yml",
-      "bytes": 2996,
-      "sha256": "410b46c095b342b2b6f48a328810f282056fed98b76e0f36e47ec124d0ae2828"
+      "bytes": 3025,
+      "sha256": "4690c8c4e5130284595d5018234024c8dc7b55f8b2688dc3fe774f495bbbab7a"
     },
     {
       "path": ".github/ISSUE_TEMPLATE/tool_adapter.yml",
-      "bytes": 2656,
-      "sha256": "eff4b3b75daf6ec0f4e7da82bc9085a0b897669890650946b6eab0665e4a2b5b"
+      "bytes": 2569,
+      "sha256": "bf1307eb5470cb2ee4f4a7467376b1153307429048df3b425d92c82e3e8fe069"
     },
     {
       "path": ".github/PULL_REQUEST_TEMPLATE.md",
-      "bytes": 1651,
-      "sha256": "554a4712d6923bf63fe75dd9618cd49d28498f93622d29c93e3324a0ac403523"
+      "bytes": 1681,
+      "sha256": "7ec5fcf76d40291a799712b32ff15b77d403433c68d0b6d3b3d02476f6c15177"
     },
     {
       "path": ".github/workflows/test.yml",
-      "bytes": 628,
-      "sha256": "11125ab70148cec0a5fac0d6be75545362e87f636744672420783eef0e0b82f3"
+      "bytes": 606,
+      "sha256": "9989272960424a460727a88f855dab312c07b2c081a93b10dc682041d04bf4ee"
     },
     {
       "path": ".gitignore",
-      "bytes": 783,
-      "sha256": "fd097c25bbb16711b33f6b988491b8ecc61fa5603f289a828d2c78b533ff6c39"
+      "bytes": 752,
+      "sha256": "2be3f40263ea24c28212397547541d3b9a8ac2c78291fc1a0f3d8fd85c67e2d7"
     },
     {
       "path": "CODE_OF_CONDUCT.md",
-      "bytes": 2738,
-      "sha256": "c71f8d85dae3d848e64196131bbb5f0cbe2582f15c437188d417df3ca7f806b0"
+      "bytes": 2695,
+      "sha256": "d9a5ffb8e1f02f16eaacb494a418eaa2d16f1a0e57b1543628bc3627140fbf67"
     },
     {
       "path": "CONTRIBUTING.md",
-      "bytes": 5939,
-      "sha256": "6fcff0632c03c4b7e46d22a809d07cb6bb52a270766b94d04c087f9c67e69569"
-    },
-    {
-      "path": "LICENSE",
-      "bytes": 1085,
-      "sha256": "d8e8b0e8935e75e9b7c606aee75117b3c22e96b4dcb35dbf3dcd8e6243fc4a1b"
-    },
-    {
-      "path": "README.md",
-      "bytes": 5637,
-      "sha256": "ecca73383af746ebae6874e9411942886053647c83035d3237edc6ce024ba7f6"
-    },
-    {
-      "path": "SECURITY.md",
-      "bytes": 2105,
-      "sha256": "815ab03f47eff054e5123a9ca58a6d4ab4afe36d20cd73142685fc0211ff214b"
-    },
-    {
-      "path": "SUPPORT.md",
-      "bytes": 3009,
-      "sha256": "3ba127a9b0f6f9fc9adb36ce5ed9af45085bd26684f8ceedae1b9e979e30d369"
+      "bytes": 5980,
+      "sha256": "ad306e2fdf40b29e31769adaa7bdda425dd6089669ff9999130490b17d40c810"
     },
     {
       "path": "docs/community-setup.md",
-      "bytes": 3871,
-      "sha256": "42aaa647709adc96129888f5f5cd6530013ad988466f5ddeb28100e9ccc6bae2"
+      "bytes": 2397,
+      "sha256": "1af8603a628c6abf440544c4243b2e29fd0612258fa129b7f3ce770d418185bf"
     },
     {
       "path": "docs/licensing.md",
-      "bytes": 2293,
-      "sha256": "ab1e05b9efa3fcac3b00e0cb9512e7b95425caa3cf9efad8b14a36f59b30ce00"
+      "bytes": 2261,
+      "sha256": "e0dfb0cee963120ff0ce3b441821aa7d12cec6bf3d8b9e82e2ee9abddc975523"
     },
     {
       "path": "docs/release.md",
-      "bytes": 3418,
-      "sha256": "22f2d1280e081aefac9510bee2fa68f277c7d4e9192b9f8cd9a8bb0689d1c193"
+      "bytes": 3889,
+      "sha256": "2cf09b13130b7fb1e690c348471f855e3aeafaac5980fd723869d6d2237f7dfc"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1064,
+      "sha256": "e2d18ea2fe8267c89c621167b84303b5e8f0042c317e9a557aa1f302b272b285"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3559,
+      "sha256": "e1ed1105de5cde5f088db90b3d87b382250719ff4d9577999c94c0b3d261ab7d"
     },
     {
       "path": "requirements-dev.txt",
-      "bytes": 36,
-      "sha256": "f0ebbcdfa9e51b08e64b201b981c123f5c76fad924ee2b4b6ad14bec9659f922"
+      "bytes": 34,
+      "sha256": "1aaabbca3c890f9f2b737c979ba69155433d9b1500fe7e0631837c6ea21c62c4"
     },
     {
       "path": "scripts/audit_repository.py",
-      "bytes": 4979,
-      "sha256": "eb9795ffc90028fc67b778f68d0ceaceb7bc22ab59f19c43f2b3d4b99c90be61"
+      "bytes": 4903,
+      "sha256": "45010b72624e6bda93d68430af5401236d797f4633427970f117e6461be8e046"
     },
     {
       "path": "scripts/build_release.py",
-      "bytes": 6858,
-      "sha256": "9e52401995cd24fc42a18537acd194efd08ecfa8e6b90f7cba666cb40255a168"
+      "bytes": 6691,
+      "sha256": "228813914c89fb5c9a60e9bcece859c5a5040b726915333bcd2b921844e16e45"
     },
     {
       "path": "scripts/publication_audit.py",
-      "bytes": 12831,
-      "sha256": "39238ad928ac9bedc92ebd75aebdcb99cd674e39e10091e5ce6af13802995d1d"
+      "bytes": 13593,
+      "sha256": "9c97ac2345513344af02fac06f439eba9121fa976c72ac5a0ef04303ed1a6cfb"
     },
     {
       "path": "scripts/run_tests.py",
-      "bytes": 685,
-      "sha256": "423c83a3f5ee7096656426946fde5b30d23373db057142b5c6351c9eae22174e"
+      "bytes": 672,
+      "sha256": "e22a03900ad948cdd57ba396fdc6fb3fdbb099d28d0da2d2cbad8d25c47a55c9"
     },
     {
-      "path": "skills/architecture-design-workflow/CHANGELOG.md",
-      "bytes": 1509,
-      "sha256": "a5815b643d91236ec28814fe22f5618d06e730a525c8ddc2f34e6ca8b13e0530"
-    },
-    {
-      "path": "skills/architecture-design-workflow/README.md",
-      "bytes": 2638,
-      "sha256": "7434322c7c96761d4dbd8756f99d75c4e8bff4c714073401effc760db1ea140b"
-    },
-    {
-      "path": "skills/architecture-design-workflow/SKILL.md",
-      "bytes": 4025,
-      "sha256": "8e96322000ad32a585203b63ca77c2f92e48ff26a3a7e53672f1db9a09548fd7"
+      "path": "SECURITY.md",
+      "bytes": 2064,
+      "sha256": "6123633fc73a9d0f8949f35ab9afddef06222101eb556edc7d8ddf33f78a1cbc"
     },
     {
       "path": "skills/architecture-design-workflow/agents/openai.yaml",
-      "bytes": 390,
-      "sha256": "74472c9ab1719c5e4abbdc9c89dc181e81766c6989efd0d86204701d11b61358"
-    },
-    {
-      "path": "skills/architecture-design-workflow/assets/PROJECT.template.md",
-      "bytes": 523,
-      "sha256": "2cbaaead8efb4884eb32c9469682b5c69729264faaa928663de0eb39bfa02a96"
-    },
-    {
-      "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/README.md",
-      "bytes": 4798,
-      "sha256": "fe24778c4a5ecd390faa944f64155084612352e1f742d52281662d96ff545dc0"
+      "bytes": 384,
+      "sha256": "0a3f73c29d7f192de7ad554a765350daf539fa1e48599e57ea7c697a1836ac6b"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/benchmarks/queries.json",
-      "bytes": 8217,
-      "sha256": "d5343617828bf72d6ce991f523b252618c314d3225a14c54e9ba7dc77284d975"
+      "bytes": 8188,
+      "sha256": "685fe337f5553d2e978c443e27fa4e58283e2b077b4514b9c155f4690ebce698"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/benchmarks/results/baseline.json",
-      "bytes": 13106,
-      "sha256": "dc453d8d33ddb13cc26e50cd8fcaff535505a9af6c1eb14c71da1bcbaadc5dae"
+      "bytes": 12592,
+      "sha256": "86ac29454994bb973afd26db8a72ba2f1d4ddc5d12149861c20c7776aaa4d598"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/benchmarks/results/case-quality-audit.json",
-      "bytes": 9607,
-      "sha256": "25d14399e9bf0a98ff4e6a211feaaac8194f76115d95367c5e69b18e22f77cd2"
+      "bytes": 48,
+      "sha256": "da37929893492d650f8c93fa5613bcf4a43926eca3c82d3f3a417ae197291cd6"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/benchmarks/results/hybrid.json",
-      "bytes": 24484,
-      "sha256": "3edc356d0ff57f463e11785735c42218d316aae2a301106481a32fc6f45107ec"
+      "bytes": 23640,
+      "sha256": "e34ffa690b6e4c230dc26eb34437865ceb24a23bf3be9010c8cf82c605a1138b"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/benchmarks/results/quality-audit.json",
-      "bytes": 7835,
-      "sha256": "3b06c8fc7ee5d7f4137870fb8fea8bc070081e97a608ebadaabcf007dc05ea59"
+      "bytes": 7725,
+      "sha256": "19dea3bf28d05df67c8deff0deadb749b4232fbfd6839b28cd02a898a2c52a2a"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/benchmarks/results/semantic.json",
-      "bytes": 24445,
-      "sha256": "634cd04b0f0433effb147de84afec3059be0ce179a0ead3c0b04f279f463c559"
+      "bytes": 23601,
+      "sha256": "84606704f9b941f2791cbd07873e566cdc6033ea76a2ebb4f56bdfb428c109e0"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/benchmarks/run_benchmark.py",
-      "bytes": 4687,
-      "sha256": "4f28f7b2ee3365145e9224602cc03307eb4705a17f6a6c4d21d1969228e8e48a"
+      "bytes": 6141,
+      "sha256": "ddccedca6f1314e5e57a69300fdf826892fa111f6f306fc6df19e83c51d551ff"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/603-tennessee-apartments.md",
-      "bytes": 3038,
-      "sha256": "d50d0a23c86cd1ce3754807466aef72bbb9551b72dc6987023f564bb121467a4"
+      "bytes": 6712,
+      "sha256": "dd3b5d14b45028e1a106e5ca496636d887e1218205ddc7612e7397dc26f67559"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/alila-yangshuo.md",
-      "bytes": 4260,
-      "sha256": "177e5fb9be889bb628bd5c043a603e98ed83fd68caac1738524c305319e1db5c"
+      "bytes": 7516,
+      "sha256": "f7a2185ff8d04e123728a42d5708f37c2577ed771a8089e32dc9d280b8935013"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/changsha-meixihu-culture-art-centre.md",
-      "bytes": 3243,
-      "sha256": "b6548f70ced81f159774d8ecb5a1c9b7d14b2e990436ac15d3752b7cac54e164"
+      "bytes": 8454,
+      "sha256": "05babdcd2351fc7e43689af17d26972e60f26b4cc129a45d936f51fc29417723"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/china-design-museum.md",
-      "bytes": 4515,
-      "sha256": "ded3fd06820b2165c919292b1cb5b252c83cb5f5e6ec4f407260475479c145bf"
+      "bytes": 7065,
+      "sha256": "c860d1e68b942568100e3170bff4e64baf16f260e8bed07baa170dc0fff043a5"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/civic-chengdu-floating-park-bridge.md",
-      "bytes": 4181,
-      "sha256": "264294cec403011102fe25d22297f3d307eb86493f3b0706db26a2b673739fd9"
+      "bytes": 9207,
+      "sha256": "051f44db2fbfe59cc58d95920af517fae1352719361f8a60b647d71db00b9a53"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/cloudscape-haikou.md",
-      "bytes": 3878,
-      "sha256": "c2e15f20d9022ab17b6c408e58e9dae7348b0f53229a2b192e55d92b531e4cd2"
+      "bytes": 6130,
+      "sha256": "24721d8c14a2d50053f5e059618cf89b19a28a951e6f003708bb54dae8a55193"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/community-haikou-citizen-tourist-center.md",
-      "bytes": 2173,
-      "sha256": "88807dacc0d47881bfc3b63c59a6de1123cd165efc215f2311011f5e70d9b85f"
+      "bytes": 8819,
+      "sha256": "d78a4fbf3f1340504cc1a352958eb9d7d74f2d92d1e9cc777ccabe0bf4c9753b"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/community-lianhe-village.md",
-      "bytes": 3209,
-      "sha256": "5ff047ca40f45d98a42753b19bc1d39b780304f5717e57c537888a9d549b57df"
+      "bytes": 6930,
+      "sha256": "93c4849847b3823040e3a89db8acd7fb5d04555ffcda4daa9a3b5cef54f9115a"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/community-luohu-library-youth-center.md",
-      "bytes": 2276,
-      "sha256": "7f6fa50899965f414d40b8a646d18c5118677c09bdda93ff8ee49d8205fb1fcd"
+      "bytes": 6818,
+      "sha256": "215c2e366f42bbc9dc8a1b762ee5e52bdb1bf6c7aae51739b99fb58839fbdae7"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/community-nanjing-youjiawa.md",
-      "bytes": 3758,
-      "sha256": "91412bc5d310a68d58d644ac6711c047ff4f10a68cf902d42a953a93444305a2"
+      "bytes": 10588,
+      "sha256": "ca4a8b68db269a0b1cd6b3f0f95a7b3c66f507f6903e989f43dd6fd2615960a6"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/community-qingpu-pinghe-sports-center.md",
-      "bytes": 2060,
-      "sha256": "a8f1b294b5d5fc63a79e575166895de91504ba5207bcc29459ab9433b6a05e7e"
+      "bytes": 5862,
+      "sha256": "b19cff607dae777b3fa1b8aa6431d3e5522ed7d2119427dcb21a36acf1058958"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/community-quzhou-sports-campus.md",
-      "bytes": 3867,
-      "sha256": "2d7a0f0bca0960b2f2f1d6568b5785425f7a31a68e59f7a7fb093661a1dc2dfc"
+      "bytes": 6129,
+      "sha256": "a33f716037d4a658c107a8ef9cb9e689d3cee8563449dfd9d0af6bbb924f068e"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/courtyard-school-mandal.md",
-      "bytes": 3603,
-      "sha256": "7895f7906454d3e0aff603673ee2b60dca32f5fded8cd55d9114001a8830916c"
+      "bytes": 5200,
+      "sha256": "2be02025bae3f8df9bbc1d4c202fdd71aad5e76831eea91eb22be4dd2112a8ee"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/cp-house-san-luis-potosi.md",
-      "bytes": 4188,
-      "sha256": "91388928d762af9bb0c5fbcaf3b6d7391b65b1142389b075efe0977bc2671099"
+      "bytes": 8887,
+      "sha256": "c5947d1982aaa64a090838ee66aca1ed7afc32c58ce94cd12bd2f4ad6a8db8cb"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/cultural-antuoshan.md",
-      "bytes": 3264,
-      "sha256": "f09cb5029fcb1b7f144f60bab855e5901e9d653ee4d4e4fb92050843cc2de397"
+      "bytes": 6570,
+      "sha256": "b5307700bd635459c6d73cd3d2ebf713f255a9156ee60f91e2df823479d8b207"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/cultural-carmen-wurth-forum.md",
-      "bytes": 2944,
-      "sha256": "9c953f75f425da7ab99ae5ef095ad231309475adac43458632faf12cac8c58b7"
+      "bytes": 6481,
+      "sha256": "e944aa3b9bef73f383d9ed1e1dfb2cfa6c02b8951f1f7012e90208862d5762dd"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/cultural-grace-farms.md",
-      "bytes": 3100,
-      "sha256": "d64b3d3b3e56872b148420beace0243b96f0367c2afd901c59e7789497215477"
+      "bytes": 5610,
+      "sha256": "01ab283300c91bf83593106d916a0d66932118fd8558e5301308c4b5d5691700"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/cultural-huangguoshu-scenic-visitor-center.md",
-      "bytes": 2120,
-      "sha256": "1be6ae2319d02b0a6a949f4cddfc980d2f4006aadb56622721334533701782e3"
+      "bytes": 8424,
+      "sha256": "eb2b047deccc8f2081baab8c7df56299bbdbbd04e6732009663b8fbf7df08a20"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/cultural-jiaxing-hrnt.md",
-      "bytes": 4567,
-      "sha256": "32d4e2e184e6d33bcc6d16453eb5645a9f9affabfe76b419d6d860ac4795aa51"
+      "bytes": 6852,
+      "sha256": "03146da5c36c3bde4a3225ff9fdadc91304ceb0a1d1b5db16fb350c63e74cde9"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/cultural-ponto-c.md",
-      "bytes": 3065,
-      "sha256": "eeee8a563962cf2908ce681ce92d821a09e6aeb668e907d9fc46acd56af234a7"
+      "bytes": 5732,
+      "sha256": "580b8df318ff3fd23753e30511112421427b90fa5f8b50b8a1d785a41e9f14c4"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/cultural-wadden-sea-center.md",
-      "bytes": 2970,
-      "sha256": "991d1f2df56ddcd8c7575548529e8e35238f58084ffa3362657a1bdc164dcf1f"
+      "bytes": 5481,
+      "sha256": "002e5a1e2578323e14a47b1e632641bb1809d8c5d71b0db8f32c224fc964cdd4"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/exhibition-kaizhou-music-valley.md",
-      "bytes": 3378,
-      "sha256": "0773006cfe4056398178d6b10095599b1b6dbe6a7b7fd45ea644dbdaa71c9362"
+      "bytes": 9501,
+      "sha256": "8030dafb51cd8511e9fbc9dedb8bb6acc336210f421079b43ef3be16f031fcb5"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/fuzhou-strait-culture-art-centre.md",
-      "bytes": 4287,
-      "sha256": "413aebf469c787cb6f29d23b0a16d5572378d1c8c731647b7a444ff8b3d3d78b"
+      "bytes": 7816,
+      "sha256": "6ce96b9c78baaabe76c6abb2d45ae1fdd293298f5e420b7cb29b30c05df90cd9"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/gallery-abby-kortrijk.md",
-      "bytes": 2954,
-      "sha256": "333812a45afa75cf35668dae44058936d85481a41061e823de5bd8ed78122a87"
+      "bytes": 6676,
+      "sha256": "31c4ad86a5aa0388f9fcd4016307e082af88994cd9c28d0fe264166e5bf4a32e"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/gallery-hefei-art.md",
-      "bytes": 3655,
-      "sha256": "685d2192d618d470afabd9fb8d37c2d966f6429f24526e99b0524080e21b7813"
+      "bytes": 8716,
+      "sha256": "7d041b1fc244aa28f8c002404c49928dc3c8c936002ba1810cd7b717730ced72"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/gallery-hepworth-wakefield.md",
-      "bytes": 2516,
-      "sha256": "97f4f6117e15f9ff11094429261e4fd5cd2378770ccb9d98530f39c5a65bf3c6"
+      "bytes": 5794,
+      "sha256": "b74e76047db8e92c8cf662300c0969b6829905a321fd450629edecad2d93455b"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/gallery-taichung-green-museumbrary.md",
-      "bytes": 2990,
-      "sha256": "ec28f9810a935ba6aee089d21823f4d907811cb83a5f92fa083088c1301de7f2"
+      "bytes": 3431,
+      "sha256": "d88c0222094eae3e0d936526a0f8ffcf16f940b9839aa75690e1758a7799528b"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/gonzague-saint-bris-cultural-center.md",
-      "bytes": 2898,
-      "sha256": "1b2af1c1ead6fcdf0b2348fb12e787f329ffd8555ebd5477586da62daa848bc6"
+      "bytes": 7986,
+      "sha256": "dc12cd9936d9f46230fd5955bdc7d709b5468de564961a294cbe34c92824ec7f"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/healthcare-friendship-hospital-satkhira.md",
-      "bytes": 4067,
-      "sha256": "33142b29a0670a151ca5b6ff4980c827fb8f4fb2caa8a1b40e50f3b6959e2f33"
+      "bytes": 5779,
+      "sha256": "357f4a3883d434f40a2e2387aa3c67fb2f2c9a182037832b8adb90b9c37ce075"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/healthcare-maggies-leeds.md",
-      "bytes": 3291,
-      "sha256": "003202251bbb098b4acfef27d3f03272ea1b0315ac97ba1277fb78f146472494"
+      "bytes": 7613,
+      "sha256": "1d243e3f0198e0231c935a142e0eff836bed24e4ec8e84b21fddce302d8f80bd"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/heritage-zeitz-mocaa.md",
-      "bytes": 4110,
-      "sha256": "ce26443cc2912a8eeec1a468fe01fb8b0cacc51f80c262354dda2335f7c611b3"
+      "bytes": 5722,
+      "sha256": "aef36fa24ff75c13edd6abdbc64958b9b812d079de0b65dab0d32cf1529e67f2"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/highrise-torre-reforma.md",
-      "bytes": 4311,
-      "sha256": "3c424a2d164298f01eeed5029bf22a8fa999971ab32b338458cc9e9d7a92fd52"
+      "bytes": 7250,
+      "sha256": "4fc4b0bc12046afc759a153f39c8d618e537759ec63cb294a490a8142911cb03"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/hotel-oasia-downtown.md",
-      "bytes": 3970,
-      "sha256": "78918ed60110f96a3ee06cef0f8861c8900762796a178e82e2f1a3d30174dbc6"
+      "bytes": 6506,
+      "sha256": "49f12ab66fc92132fa73097a370e00616de3788d355b6b5a0486965263c89839"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/hotel-stone-inside.md",
-      "bytes": 3544,
-      "sha256": "cba2abc77eb47e1c0c51a12b693063ac3f2ded3857441e7e619023d03ce4bd38"
+      "bytes": 9135,
+      "sha256": "3ac0337f191aa628476de844452ed054967409d474cbb92451e333f5d0c22ecb"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/hotel-zhoushan-summer.md",
-      "bytes": 3522,
-      "sha256": "8f12aaddbb3c21408485d4f160a0e9894d42b0b334dbf2d2ee28ff736ca13ff7"
+      "bytes": 6836,
+      "sha256": "664a2566b8577e724243766c46b4fff57d415617a43dc7b7bc4c46cab96fd7f3"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/housing-baiziwan-social-housing.md",
-      "bytes": 1973,
-      "sha256": "782c39165f0ecb9e830df56deafde8e3bee5e76bb7eaec8466f8a30395d3aa79"
+      "bytes": 5598,
+      "sha256": "cdf4a1837b320ba96e169958970cf08e10dab4799b3b7b8eb84caf5d4763c267"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/industrial-amager-resource-center.md",
-      "bytes": 2869,
-      "sha256": "8b4b9a78fb64c08bf3c8beca99bb9ac8656a540e7dbe3c9c4aa20b1b002b0b22"
+      "bytes": 7239,
+      "sha256": "1092275ba1bf8164a237d5640e9dba00629ca4a515b07a9acb6588e73942fea5"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/industrial-brick-kiln-lane.md",
-      "bytes": 2921,
-      "sha256": "4a55d798b1112f0eedbaa76b65ecaec7ecfdf0cf2486a126c55f77af34a13e70"
+      "bytes": 5665,
+      "sha256": "47a177c6c61146664e3b968bae4e3b068b68a470f2ba508fdd3335ad6e8139ab"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/industrial-hangzhou-loft49.md",
-      "bytes": 4103,
-      "sha256": "f2386227c905f0e15f7d987b6a36b5bf20af9b8c2d797324cdc1c7a8a5bd539e"
+      "bytes": 7845,
+      "sha256": "be836ffc1a138524ae889389058962e6a9cf35c9e5598ed565bb9e0c5c98be68"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/industrial-sallares-deu.md",
-      "bytes": 3464,
-      "sha256": "1dea39dad4cce92c657fd1666a54ec00393b0f0c5bf683e89856d4177d32da0d"
+      "bytes": 6568,
+      "sha256": "b9be281cc819b17311feb12f2fd49d42f338448fb3e9f9883655f8bc1e9676e2"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/jingdezhen-imperial-kiln-museum.md",
-      "bytes": 4119,
-      "sha256": "e256f4620a3586f7909039e4463f55814db449e83698c97360b38e024547728b"
+      "bytes": 10005,
+      "sha256": "1d5379405bf670fed96d80cb4b8ae2c7c3515618421bb51098d0545373d51b8f"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/jishou-art-museum.md",
-      "bytes": 4343,
-      "sha256": "f3120a533bb618e5cc5e2f0049c9651a7aa77b9e88b5315d6130b66295b04d4d"
+      "bytes": 6729,
+      "sha256": "e611b83e648c4b201fab46e032e6788bfc1957b9b174205b113d77252b8f7718"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/kindergarten-gaoliying.md",
-      "bytes": 3221,
-      "sha256": "a094f4d585f7e6d62a5b286b24c25f582b13d0246dd38953d4bf1d341191a63c"
+      "bytes": 7087,
+      "sha256": "1fe27fbc07f096730248ab6150244a6a57cabaf53c7b24af275c93105a50b07f"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/kindergarten-golden-bay.md",
-      "bytes": 3139,
-      "sha256": "ba7bde5576c74052b1143a9ace2ebc38ddef1193e49af01fe9428ebe064fa83c"
+      "bytes": 6303,
+      "sha256": "29442c0d227aab79f29b8c94d37237d88f5b0481be7d689c42f932cda8f7d767"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/kingston-university-town-house.md",
-      "bytes": 3911,
-      "sha256": "6046288fda3276e49ba88f36cd72fad8cbe5de7a92dfe8043b126886279a8c30"
+      "bytes": 7946,
+      "sha256": "d1a92c195ef4ab633f61eb2b28feb6b7d0a8edb81f49c0ed490d5526e99f0f80"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/la-borda.md",
-      "bytes": 3926,
-      "sha256": "8bbc9aa9ac65234a09fd4f4bdd7c90b4b328227187754add82234b36e400339d"
+      "bytes": 6062,
+      "sha256": "584483bff47c0151c43650ebebaca851a637db5619a6095d76bbd25394dc6e5f"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/lcg-40-apartments-marseille.md",
-      "bytes": 3078,
-      "sha256": "21717d3b4ef91adda5b62a016c926544c78f48a2054f3fcfb6e6810df7eb65ad"
+      "bytes": 6846,
+      "sha256": "6037a47933499cacae7379763c2d5314b951caff70cea1ad78dfc459d3467989"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/learning-rolex-learning-center.md",
-      "bytes": 4546,
-      "sha256": "720f277e068884f82e983d6a3d79aac82381edafee15fa28bb788824a614974d"
+      "bytes": 6725,
+      "sha256": "b07663b2016eb5b72e9ba36698098c7655765f0a31fff1cd0718a8b4b59ac358"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/library-changan-academy.md",
-      "bytes": 3461,
-      "sha256": "5893f732518dfe15fe23aae6867c9dd2304a9e3dd4aa19e9fc9ca949c3a36bc2"
+      "bytes": 5582,
+      "sha256": "099d317d4c3d4501c33b10f3a619e752a1e953d226761aa6b7c3e7f8cc0ff35a"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/library-liyuan.md",
-      "bytes": 4398,
-      "sha256": "e83d79be3e020803139299e9a19b6cd8775c8df2b522ec91b8f33738dc22c88b"
+      "bytes": 6758,
+      "sha256": "eefa5cc00c958f9a8bfe673d3fb351de8c9702f58fd50edac06cd9cf0420e833"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/library-nsfz-xiaozhuang.md",
-      "bytes": 4280,
-      "sha256": "708df432bfd896f7c184e2b23f2b9456175e01a9e88f71c3dc6e071eaf994e51"
+      "bytes": 7550,
+      "sha256": "a0379c6b3901a507dbe67d085581ea8a63a78d7223d87ba1338f39fa8c99f51c"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/library-scut-e3.md",
-      "bytes": 3452,
-      "sha256": "15f57945be507a94bb335be4f085d6686579bc08d0660c4144ccd0ab758f5ac2"
+      "bytes": 4442,
+      "sha256": "384a9f9e2b1b085d77df79bf6665814c68b9d8c3438b5a3eb90f2ac42879a645"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/library-seattle-central.md",
-      "bytes": 4603,
-      "sha256": "cea22d2b150d662e2817ca0b5c61b380e99304bd7d46ff982fb3f498f5edc7e6"
+      "bytes": 7507,
+      "sha256": "4abb79d39f5571c779d2792c5c5d2f1868c892508b50c11cbbd1daa26c70878b"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/library-xingzhi-college.md",
-      "bytes": 3283,
-      "sha256": "c14c97b4f3f69ec2157b9a054101bec403d03d5440920aa120b3b7e11d6d4f35"
+      "bytes": 7738,
+      "sha256": "e9f7a2bca6f283b3ea61e561be81c6fc9c3c79ff84f0eab9cce1ad0582a3d0e9"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/long-museum-west-bund.md",
-      "bytes": 4423,
-      "sha256": "4742b6eae205697c435d26bfd71e7c44685f7e7561438cf958ee81243c622751"
+      "bytes": 6502,
+      "sha256": "cb8e5a1c67b07ae66bb7e8a0e492240dbf3e99dead10658f56ad019e0fbe3547"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/m-plus-museum.md",
-      "bytes": 4218,
-      "sha256": "7e677de91fdf015c122d8664516157200f331490b4fdd24a506c0ac00f788392"
+      "bytes": 7866,
+      "sha256": "970e1e8e06017bbcc10cb6ef19d81da2a5304899d25d5631cdde0380de9d9459"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/meca-cultural-center.md",
-      "bytes": 3180,
-      "sha256": "8069d3c1d11c8532e9377a1e0c897fa854766002207475a4cb64fc22660f2f91"
+      "bytes": 5667,
+      "sha256": "b1e1ec1e4f0df07428680eeaf780afd8731905a3548559ace672113142acf894"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/medical-baix-ebre-clinic.md",
-      "bytes": 3740,
-      "sha256": "68dcd490bb5b0136ed6a36e787223cf0def4d43eede8c44273f56674e9be8ebe"
+      "bytes": 6349,
+      "sha256": "708b64deeabcbad8e191eaf01460cfc8b8dace13111a6a8da264fc843ff7979f"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/memorial-fushouyuan-changzhou.md",
-      "bytes": 3369,
-      "sha256": "839bfd0dcaaa10e9ced71cdccefba486a1253d15f0151f0a2979dba4af6af1e2"
+      "bytes": 6791,
+      "sha256": "acbed586f3b1e52d3ae603bdd183e7f4df5be503bd18680b8745d41415cd57a3"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/mercado-groningen.md",
-      "bytes": 3482,
-      "sha256": "fcac3c7e0c0f678cb7d619a2ef5ec2ef254c6973d50579eb72133e9040d9edd1"
+      "bytes": 10152,
+      "sha256": "4b21fc808165691f0d4093586c36b8adc3108035c7c67c8824b05dc7bf25dc12"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/mirador-residence.md",
-      "bytes": 3061,
-      "sha256": "8428d4dd4a1374550b1f3d0ecb2b7ba7716c1227e9a0199840ec2c97ec2ed1c2"
+      "bytes": 6351,
+      "sha256": "7b986430e34b2569d6df60132cee493c776006fdd62a1aa4b55715e2f35be8f1"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/mixed-use-8-house.md",
-      "bytes": 4276,
-      "sha256": "331c48a655d75df95875eb4fb4fc0976e3cb640e34916e80cdcb53a31a0cb7d7"
+      "bytes": 6963,
+      "sha256": "b23ac5a51c0561cf297d63b531bee2a0fce325d6d247d28c5505477fab106950"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/mixed-use-glass-farm.md",
-      "bytes": 3663,
-      "sha256": "220bf5da4b4eee89aa1c1690ad6369fe8c9986270fc52e9a37154e0945e87dae"
+      "bytes": 6381,
+      "sha256": "e7c86d9394f56bbeff00c5111bbecee08284ac241013ed65e7b642e308138b25"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/moca-yinchuan.md",
-      "bytes": 3803,
-      "sha256": "1939c4726aba1b11191167dc1a05636bcab88f2dc42cd3e917146773baa10f33"
+      "bytes": 4863,
+      "sha256": "c17771b885957bbcad902d779178582af5b1c340303918a0f165852915623256"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/museum-centre-pompidou-metz.md",
-      "bytes": 4573,
-      "sha256": "2801c29e6cfaa7a86a92a5a205f3cbad4d9090c3ae5a84caf2193a7f41bef1a4"
+      "bytes": 6876,
+      "sha256": "1c62896f9af4021e764203d70088232b10cdf2936fcb234eca1441f308d66c7d"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/museum-dahecun-site.md",
-      "bytes": 24017,
-      "sha256": "3256531cf76a7eb6519bb07d341aa63775fc9b8a87d0330f685171914931eddd"
+      "bytes": 9478,
+      "sha256": "97b0673e13cdcb5673beef01a6d8f492e56d0f75a0400ac837e673695654e6af"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/museum-danish-maritime.md",
-      "bytes": 3365,
-      "sha256": "05215cdff690f2c184a4a67d2d0972dd3d5c2e979d64ac05e87f673445d29247"
+      "bytes": 6641,
+      "sha256": "95eba05927d2ffcee2118186990f1d96a51e9a7aafd1e7f1d07db5ae2d349000"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/museum-daxinzhuang-site.md",
-      "bytes": 3803,
-      "sha256": "16d97528c36a415cd885e294371dea1986937769bb59ef82ac55bd57c16ac9ee"
+      "bytes": 6948,
+      "sha256": "7be0fe257867b3c2f2432f6dd19558955b8c0a0acd72bbe3938781ca55b79866"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/museum-gc-prostho.md",
-      "bytes": 4040,
-      "sha256": "148a0befbfef573feb82d7fce87410a4405b68dd0fad03f26ace6553706abaff"
+      "bytes": 7678,
+      "sha256": "d45867a81848b0cac5178229a70371544fc40211e6172bfd0f6e3275df920926"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/museum-m9-district.md",
-      "bytes": 2907,
-      "sha256": "25ebb681e576ab90edec4c77d94556eff7c50efcbdb2f802c4c1879020cba798"
+      "bytes": 2834,
+      "sha256": "e1bfcb9e26a7b46e42fe16da41ed43720eb522d0de3a0ed0146b616673f4e4aa"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/museum-menil-collection.md",
-      "bytes": 4406,
-      "sha256": "7dda81af60063a8725c4b0e5b273288289d5129514cf45398b24488570b6fcbb"
+      "bytes": 7916,
+      "sha256": "147cbd9f0ed83283ec26cd4d69fd71462d04772cfab580356a12ecf7c62fca77"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/museum-porcelain-source.md",
-      "bytes": 3819,
-      "sha256": "31844e851f5249964e63be19274a99f267e5664868ebce2e3b2556454ef8eecd"
+      "bytes": 6756,
+      "sha256": "35178acd35ef4bf7af4a8d2a567e42dc1bb3ec0c73d96bb31baac10ebe92b30b"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/museum-prada-foundation.md",
-      "bytes": 3023,
-      "sha256": "5ca469a77949e294ee1a0984f5d15e69b7fd11fd87f531af2a753ee3156f5ae5"
+      "bytes": 7108,
+      "sha256": "793d33dfaf5302d8e3b324d4a6ad68c82997faf77d093f5ce0e91745a6bdb366"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/museum-qinling.md",
-      "bytes": 24131,
-      "sha256": "1058cb988b18e121cd7367ac8f37c1a50e8e253424b5c4543c939ff0a16c514d"
+      "bytes": 9110,
+      "sha256": "4e1f213c39bc2ba4d6e3662fadb37e1534685c12d1789a044d069b5a26e37dc7"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/museum-qintai-art-museum.md",
-      "bytes": 2030,
-      "sha256": "f45a478301708d6c7e98676dc1eb15a5a22b75d566d024f3cdff2d6e255969ac"
+      "bytes": 6537,
+      "sha256": "928ae029067e6dc3b938d8735c45af645df67ddc8da828eeec5a71d804265488"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/museum-shede-culture.md",
-      "bytes": 4078,
-      "sha256": "c2ca163867d363c73c0d4d69b9a1df70a333c591cc9c9122bc391b1b01d6a926"
+      "bytes": 6921,
+      "sha256": "5befca4fd00eddae5adc17a13d822f6b06f13f28a3885b72958c45f997444a8b"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/museum-shunchang-museum.md",
-      "bytes": 2147,
-      "sha256": "b3efd96b70cb440b729128cde695b9c488cd4b0755b925d733bab1124a35b1d5"
+      "bytes": 6367,
+      "sha256": "a7471b11af5eebbd1e28a9d64e53bc580bf89bc2d7cf973ef05e9bdd558c5bf4"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/museum-vitra-schaudepot.md",
-      "bytes": 2576,
-      "sha256": "4727ef698360066c4e2bb25c7c705cfc48a9cb5ed14149b56270458692e9510f"
+      "bytes": 5237,
+      "sha256": "3d0933af941a201c024938fe27e1d91efc2646a2068ac8e551b1885fececcf2f"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/museum-zayed-national.md",
-      "bytes": 2828,
-      "sha256": "b8687333bf7e3113fd251dd628ae18c242d1efc42545e047478591384f16c9b8"
+      "bytes": 8631,
+      "sha256": "4618d13ec7c0f66f95969824acf99858360ce76065578c6297fd6a9080f09602"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/national-kaohsiung-center-arts.md",
-      "bytes": 4047,
-      "sha256": "a7353062eaa3bf69c5c5f8b6189403ab156c3dc92ca501b48e5d6cc5113cb8f5"
+      "bytes": 7954,
+      "sha256": "af28809a46b618e71da37051b1585f7575aa6e172be090c52e55b4ca150f204b"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/new-munch-museum.md",
-      "bytes": 3877,
-      "sha256": "6ec86c71c0a257fcf8a36dfd96adf870b5447f7b37059d0660627725803fedae"
+      "bytes": 8958,
+      "sha256": "91311e5089fe7ab80adb50437aa8937ff977d2608bf8f0ab67cd1be0428d8a95"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/office-luxelakes-floating-headquarters.md",
-      "bytes": 1967,
-      "sha256": "cfd101264bbe63f0c3a01720b1866445e246e5e3b8c7c5da63080943a3a7ae58"
+      "bytes": 6064,
+      "sha256": "277147c7d3fdede0a9bba2a29e52e5e3f19339e66c2df3a840adcbc85e7b8b17"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/ofiice-sakurazaka.md",
-      "bytes": 2684,
-      "sha256": "a43f59dd54578df199e04cda6bbad5f8b7b1b7043b331f3a1b1f76d683d886b0"
+      "bytes": 5622,
+      "sha256": "5de44c9f5746515b2d6133aa8c8d26824a7d91b75aea4ceae272601d4919f735"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/olivier-debre-contemporary-art-center.md",
-      "bytes": 3961,
-      "sha256": "d976e97afde1626fceaa5a6c6e8349f5ab0789277241f0259b95d0226685a46c"
+      "bytes": 8154,
+      "sha256": "c1b56610513edfca22d1cf7baf57b1545ef9845b8e15d128c30b94f4474cce10"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/origine-office-building.md",
-      "bytes": 3295,
-      "sha256": "6c5d67bd5a22dd5624896c24bf493aa3c03f1fb9ffd6c39d733b00a27bf0d322"
+      "bytes": 7400,
+      "sha256": "f0327a614b9221434fa23d0dbcb3e226b347dcfe338f1b48cdb380ee63c0e295"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/pavilion-serpentine-2013.md",
-      "bytes": 4036,
-      "sha256": "92e8d855c4404ed9949426308276ef09efe9f2dbac20cdd198dd9d05ad984e64"
+      "bytes": 7376,
+      "sha256": "b3f9910dbc623b3546abb08dac9556e1020ae71c1eb9b8476965b72d1cb12eef"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/pavilion-serpentine-2017.md",
-      "bytes": 3444,
-      "sha256": "7cac8f44440166381cfd453cf24faba1ebb762d2671812ed74bb86ab1fab6fc2"
+      "bytes": 7481,
+      "sha256": "7aedccb87d81950063c89474e9a47a66dbd3e288e7f6230b00c1245b2be7886b"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/performing-arts-albignasego.md",
-      "bytes": 2979,
-      "sha256": "6c8b88d479d60c6c6aaea9fc7deaec7f53632ef4bd31095a34fe3814f1c26d53"
+      "bytes": 6812,
+      "sha256": "1e82f5a341b59cef420059de36d32f3eeface958b7acda29f541a7feedc1c94e"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/performing-arts-chongqing-electric.md",
-      "bytes": 3130,
-      "sha256": "986bff552ba3b49e56b89ec89cdfa4e8aa63b4e0e22d2401cfab12b53b0a6fd2"
+      "bytes": 7347,
+      "sha256": "e98516d7d1003dd923c00c7ee22360e05b539359e0a0e7fb9bc0b66f4ccb43c6"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/performing-arts-elbphilharmonie.md",
-      "bytes": 4136,
-      "sha256": "77070984b71e579aa4320ec9014bd2129eca5410c485f44937d0daba1f477efb"
+      "bytes": 8744,
+      "sha256": "df21eac108735336d12a5b647fad2ef0d50bf5bbbcd9e95ee8e40e8e0d10a2b8"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/performing-arts-north-shore-auditorium.md",
-      "bytes": 3996,
-      "sha256": "1928cc5f9567efbaa6cfb0822341221c49d9ae6b3f798302d46dc15833045c95"
+      "bytes": 6022,
+      "sha256": "a84b605117e24147174ed2ded0ce870a0bbf78102600dad3381c62eeffb9abaa"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/pingshan-performing-arts-center.md",
-      "bytes": 4436,
-      "sha256": "25cc0a5b1d1fc6b4b3e96c2df2887a52d7686b119b99db670d12880c1e51696b"
+      "bytes": 5966,
+      "sha256": "80b6efa27f7e7a848091fd93284e3f6b96a9ffd49adb48d86360f505086aa810"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/power-station-of-art.md",
-      "bytes": 4505,
-      "sha256": "46492822573428dfc24ae78efd5cccfdbd63ae4eb84d5a988583633bbac85951"
+      "bytes": 8245,
+      "sha256": "1547870aa139ba891d4a95c5197a06727e1335ff007df74bbd70f5c2e2c6c3e7"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/religious-chapel-st-ignatius.md",
-      "bytes": 4499,
-      "sha256": "c1833f068b17fe45c1a0a51aefded4f1c3767a1850998397a35d8e2603d93d84"
+      "bytes": 7675,
+      "sha256": "eee88f9249ba41021fdea2fda3916c89d48ff133fbfbb2593bb4af082765e704"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/religious-sancaklar-mosque.md",
-      "bytes": 2613,
-      "sha256": "fe590d06e95e62175b21156c17e96cb0c06c9d597735f62232d00d0613b3cc17"
+      "bytes": 6867,
+      "sha256": "2c0bc44aa15d7a8474cc35183c7765e8857a99b65a9d02511a6089e1e7e456e4"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/restaurant-house-and-restaurant.md",
-      "bytes": 4193,
-      "sha256": "d7f50f2c3b7097516b3dac5898d2e5423fcc1ed5f18a532336bcb69092aec076"
+      "bytes": 7398,
+      "sha256": "586d68608b76b470f1385e0628ac1b04e48bc1c03225ef5f61ba949ec79d24c8"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/retail-gxg-wuhan.md",
-      "bytes": 2512,
-      "sha256": "45a593139125cf18048503dbe4a2d64f98272155dc2168830c4feaf9946206dc"
+      "bytes": 4765,
+      "sha256": "57d71a31ce07c101e7b42d0ea37c6e9f64afb8c65772d8ece81d0fc574de6482"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/retail-huawei-wangfujing.md",
-      "bytes": 3948,
-      "sha256": "d5ed5b671357a89e38087c6c734afb657af868261f3ff4e83e67c3ed0143d131"
+      "bytes": 5601,
+      "sha256": "2b226fa5368bf302dbf9906d72f8de06f57f181354d9b4fd1517f50ab3589462"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/school-anna-pao-sohmen.md",
-      "bytes": 3376,
-      "sha256": "bde7f40e3274e21c2d6c4577687f240e6238f0b887963fff109b7c18f1a2e53d"
+      "bytes": 8225,
+      "sha256": "37aa7733e873ec48a5f86f791b7734495712adb1fc4aeb1df51b5eeb9e86e0d7"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/school-basis-shenzhen-flagship-campus.md",
-      "bytes": 2311,
-      "sha256": "2449ff5d1087c5bf12919a5aa36cb9ffd4ce55cfbdd4f28ab4fe749c386d9608"
+      "bytes": 6740,
+      "sha256": "d5945e310c57ba6c284a3df737a7a6b772b1b9cabf5939b7bd30429d841369a8"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/school-beijing-eleven-creative.md",
-      "bytes": 23232,
-      "sha256": "0463f9ef3712f3cef0379e276ebd248335dfcf3b7936a57a58cefa441e56c40d"
+      "bytes": 14568,
+      "sha256": "7d512d4c588d3a8b2885fc54395ee30b319773bdd9e0757f8585b84533a8cce0"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/school-caa-liangzhu-campus.md",
-      "bytes": 4937,
-      "sha256": "f43badc6c84d1a76007563b52f472136a320d10bd1dc129d4ebd1ae8650da6f9"
+      "bytes": 8308,
+      "sha256": "fc81ba5e975c56a0d39e63b25b0d86ea68940d91aba7de6eff4444a847b784b0"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/school-dongguan-dongcheng.md",
-      "bytes": 3001,
-      "sha256": "061dbdfe8ace2ed0a246f56ac3a1db7a7662efc350d57c56ff35ce263da7e85a"
+      "bytes": 5653,
+      "sha256": "69560cdc2ef9623330e15ccd69d025b04659f2a8696e5a1aa73a9df4d7eea5ad"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/school-ningbo-tongdizhou.md",
-      "bytes": 3667,
-      "sha256": "8c7037d2141b9d7d1d46e0f2e5d47811a455c6bb7789b35dd4a9d727ec3f8d6d"
+      "bytes": 7396,
+      "sha256": "73265c9d7387f86c6382887fb88af034fbf609a1bf28f621dea1ceb3edf23462"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/school-sammontalo.md",
-      "bytes": 3568,
-      "sha256": "25de9418e8560efe309cb4ed9bef36be705854cc6a68fb22d8f18838754d5d2f"
+      "bytes": 6043,
+      "sha256": "012efaa6d335e18ed91e3832182e2902a9c7431d204f1738739c0cc69fca4d9c"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/school-union-vida.md",
-      "bytes": 3219,
-      "sha256": "bf75ee5ed4bdcefa35682562b733a6f824d955c739f502724522bdd445a9c332"
+      "bytes": 6643,
+      "sha256": "45d260d98a3b76f49fd11ebf6861249d014d9af8104d6353a0bf5ca2565be217"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/school-zhonggongmiao-baofeng.md",
-      "bytes": 4019,
-      "sha256": "c7fde745e6d29ee2e68aa82d95336fbbab6dceb72726ee934fb6b65fc25ca5fe"
+      "bytes": 7292,
+      "sha256": "f20fc89d5d2a66113acedda066edead0cabec44c56c4149b398741b453168023"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/sesc-24-de-maio.md",
-      "bytes": 4150,
-      "sha256": "5b401cf7c4f7336a6b370db90aaa77b515f0bbb3148a8d47ce676129394da25f"
+      "bytes": 5340,
+      "sha256": "f609b9504edc2785da7e83aa16b398ba2a9c1b650c43ef98e90b17fde29795cd"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/shanghai-astronomy-museum.md",
-      "bytes": 4051,
-      "sha256": "86968f474ebdfd507b27af3cb496dde813ed686c27a5c5c74076ff36905c11cf"
+      "bytes": 6092,
+      "sha256": "8c8b36ecf5ef66c3d49761fa18d3194fe1fe466ba46d0303e45afcf3ef927b32"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/social-housing-8-house.md",
-      "bytes": 4023,
-      "sha256": "f0044bb7bed65f325f621895697e805c1f7b605d28f87a0364549afbf91b14dd"
+      "bytes": 7239,
+      "sha256": "5421ef86e2b5f8e4df42f1dcc61a88fd59587e69d03fc7a9b51280daaf62675a"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/sports-culture-centre-copenhagen.md",
-      "bytes": 3345,
-      "sha256": "a549408f91c0cddf8bbab435a1c4a0866aa10fdad840bdc287f7460aaec23ea4"
+      "bytes": 7343,
+      "sha256": "c827a43b5a88417975a07d8bf2f038c58ccc2ef0ff88b0c4a963fbebc300aae9"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/sports-dongan-lake.md",
-      "bytes": 3340,
-      "sha256": "39ec4851e6be72f4d9e41782ce6f4b746d85baa224e71e62781aa057ec619bef"
+      "bytes": 9321,
+      "sha256": "37eaa1bb44361180f4b4ad4ef87f4b43865c5fb2d676724b5c214c0051eb1ccb"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/sports-dongxihu-center.md",
-      "bytes": 3848,
-      "sha256": "b7a005dff83eed8142583e30d7f9175cd72af9862ba7bb1d1ecf14835f60c986"
+      "bytes": 4953,
+      "sha256": "039102d9e6e34480ccc8e2295cfc7b7c2046d712d8882ae78d1f9f9037b702f2"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/taipei-performing-arts-center.md",
-      "bytes": 4014,
-      "sha256": "0e7a78b376146f94b8b8c0e76c4f7718caa7da4820604a9c19a6cd9f65a7502c"
+      "bytes": 7740,
+      "sha256": "ecc087dc374a85759ab26bc33ff9d1a7be4261f7a80998f2329fe97c2e6f1d44"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/tank-shanghai.md",
-      "bytes": 4727,
-      "sha256": "b697580675e104f6162b07178f494f7e92ca2a5730f6ef442cba63a90a731ab0"
+      "bytes": 8001,
+      "sha256": "e63bde6f2cea4e9416b7bc77a3a55a109fb2b234d0fd2d89da07069b5aff52fd"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/the-canyon-mission-rock.md",
-      "bytes": 3298,
-      "sha256": "bd1c5345a1235e95e284f84b609146e1421c748fa8acfaaf5412ba004b60b2b5"
+      "bytes": 5855,
+      "sha256": "8cefa4119d12bbece92bd394507dbf85d06d5caf5e65f1e38c9b03ff1e545c97"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/the-twist-museum.md",
-      "bytes": 3576,
-      "sha256": "a8d622e301fbab5ae5b7d1cc75815ac59c3c903907564c656c347721ea21d9c4"
+      "bytes": 7741,
+      "sha256": "8d8d9a10e6f58af587a73767724603ed58507597dfe9969dc179002d64eacd68"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/tianjin-binhai-library.md",
-      "bytes": 4436,
-      "sha256": "284afdb27e13a1b9871c89c7ecbf7d669fa718d7e9b2b4a8e6884acd803c3f54"
+      "bytes": 7845,
+      "sha256": "f0c7005a5ebf263a2003a9b37bbc34c252995b02742fc6b7afa2fdaa31755692"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/transport-arnhem-central-transfer-terminal.md",
-      "bytes": 3403,
-      "sha256": "dbced83acdc9d7fed2ef5ce1a0fbb90c2be6578e4b7d6fd3e29520312382ef8d"
+      "bytes": 7153,
+      "sha256": "bfa1236c08d059e2fe8d0202c78bbad9decf59e1ad161bcaabcf331b959670d1"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/transport-south-sanlin-station.md",
-      "bytes": 3607,
-      "sha256": "3c7d5f77c5ccd3b553b911f82bb1a420c97a5fbf32d6806538dda9e4e9257da3"
+      "bytes": 6315,
+      "sha256": "40b61e1343f35272511c329c9fb52fb65b5b8a062b57add2a4eae643bc835881"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/ucca-dune-art-museum.md",
-      "bytes": 4599,
-      "sha256": "cd49be90614d3c17862aeb6da1bb1eedafecfb5e7e2b43da379dbd07f09ce050"
+      "bytes": 5860,
+      "sha256": "e50de12d9659424fe2ab703fd7c5368b9b64d6489c7e6aa0f9cddcd0e63eb6a4"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/university-kroon-hall.md",
-      "bytes": 3320,
-      "sha256": "8aae686c6d5efcaad2e594bc4546ea6021cd6a776ac586de96e303ef1ac3e83f"
+      "bytes": 7221,
+      "sha256": "9d320e1ebf3926530dea2940c33e2aee3bd5bd28abff7994a6cc987d94c6dcc9"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/university-nus-sde4.md",
-      "bytes": 3694,
-      "sha256": "2289ba71f67030a7135f403c32e99cda26e64d41b3e6297cd4d7fed0a4e657c0"
+      "bytes": 9252,
+      "sha256": "31e6631a7e4c852367c8388d4834a654c4c27a2f374153b55c63dad0bb9cc446"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/v-and-a-dundee.md",
-      "bytes": 3940,
-      "sha256": "40e294aa2cd94bd2829999c9ce804d6526987bcc49989f1b77976019de9e72a7"
+      "bytes": 9153,
+      "sha256": "30d70a17b10603e7c8606aee435d7ca6980eafb661733257b76709463876d738"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/visitor-icefjord-centre.md",
-      "bytes": 2904,
-      "sha256": "beb13cfd9366ea52111ed181e28b96c5ca666733851c47acd7cf38b3f346a918"
+      "bytes": 6131,
+      "sha256": "3d7184a6b0a94d9f508ba7e0743f874664fc628daafb953992fb89805b8355ee"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/wellness-therme-vals.md",
-      "bytes": 4351,
-      "sha256": "6bb782133ad618513e8e58cd4f44dab87f5e81367f1a4fd2af883f81e62f54b1"
+      "bytes": 5798,
+      "sha256": "82e9a85b1ab8d28dfb2a7744c006d0ac9cad5f125f360efe7bddcae64961821d"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/west-village-basis-yard.md",
-      "bytes": 4911,
-      "sha256": "e3b6006e25f245ec2d852270f88d61478f475dc2bb8b3c14df860bc353dcb336"
+      "bytes": 8911,
+      "sha256": "6d484c31ae2f377b8d0ab545e7e7c1f3b446e9eb381bb5d32b0ec100b957498c"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/cases/xiadi-paddy-field-bookstore.md",
-      "bytes": 4540,
-      "sha256": "d7c49dfdbe08eea723ca7179152f290fdd302c875b48e8c9b2e4569da9a8ca84"
+      "bytes": 9177,
+      "sha256": "a3ea905f58ced8c92208b900c337e40ddf046e0def8e2a12b5b4769758e0d53d"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/index/cases.json",
-      "bytes": 190172,
-      "sha256": "debe39333fe943738936afc29b6e05d2cfbf879adab21097d55bb7c4cea061ed"
+      "bytes": 357301,
+      "sha256": "f4f145bb8840f424d399fdbf1bd5dafc21ffd73c7c6c2477f80c14e218dc3ebb"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/index/semantic-sections.json",
-      "bytes": 25011692,
-      "sha256": "46995b98639b5f55cf7312eeae477dc47d4f8bc74f4429b7504760c73af1e250"
-    },
-    {
-      "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/ingestion/README.md",
-      "bytes": 995,
-      "sha256": "acd99dd889989e021f9e3c13da6625da4abfe1c4e3559253cc0c99686255f71f"
+      "bytes": 44883740,
+      "sha256": "5e92b24c9fdfb52e759d35caba8f0afce4158e4a5afbb0a44c14040c4a3873a6"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/ingestion/ingest_case.py",
-      "bytes": 1559,
-      "sha256": "272904d370d48312e56d2c7c9deb57327aaa4ac4bfe27ba03c8c2d0269df47b3"
+      "bytes": 7146,
+      "sha256": "693b6e13c41fd96e09cf05944dbe495f7fe67176d5a036e33921974f9ccbf584"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/ingestion/normalize_case.py",
-      "bytes": 701,
-      "sha256": "1210ef0b5ddabf7075782f8da4461bffe4e08c2782a1c16f66775ec287df9cb2"
+      "bytes": 677,
+      "sha256": "539ac885de875101dff138585488070de46aef81a95c83fb95154fd544747dac"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/ingestion/queue.jsonl",
-      "bytes": 146,
-      "sha256": "9fcd77f5419322122b4065b42f7633c385eaa2c426b360b5244fbd621ee7eb59"
+      "bytes": 145,
+      "sha256": "94935824c52ac6c8ed51b75f8c469521179e926df65eeb1b1430540e582b7602"
+    },
+    {
+      "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/ingestion/README.md",
+      "bytes": 1367,
+      "sha256": "8fb8484b685f72d4d5b42984e10bdaf04956023ba92529ce6bcecef34f7bf44f"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/ontology/aliases.json",
-      "bytes": 1124,
-      "sha256": "71255b13df10ce97cc3f2111b2e454fed1be26d58c698836eb456285b213037a"
+      "bytes": 699,
+      "sha256": "f1f1ab12978812650f6310846ed4d352c37073c5edea6e7a44766a4a7df9ab91"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/ontology/tags.json",
-      "bytes": 3133,
-      "sha256": "0ae2518b1d09269e0004a2a6813111fe4330332dbfd7ce49047b7ed93e7871d7"
+      "bytes": 3126,
+      "sha256": "44835141bd6a6eee5363162fae1ba74e96195da2d5be6457d1838686ed3077dd"
+    },
+    {
+      "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/README.md",
+      "bytes": 2416,
+      "sha256": "30a21d5b0a45e1701243b36fab75233d14dc2aeb5ce8757dfd84b3cf59377042"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/scripts/audit_case_quality.py",
-      "bytes": 2576,
-      "sha256": "8f7ab8110b44ea785e595bb6b0b0136547b1da2eafb9110f3997d88886320773"
+      "bytes": 2908,
+      "sha256": "9433736a282edef73754d107d1dca6cba3da26b202b315835d9e79dc945eba90"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/scripts/build_index.py",
-      "bytes": 10536,
-      "sha256": "f970a3f026a7c1d001be20d73686a67163c13de08e43a122989c6e3399ea7e50"
+      "bytes": 10250,
+      "sha256": "85749829de7a94cfc101f94c0ab16cce141a176d83216bb72588e097f1fb4fdd"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/scripts/build_semantic_index.py",
-      "bytes": 1890,
-      "sha256": "c7d0d8acc8bb672c107e962755be229eca0ea7468d739364ffa0287504b59c7b"
+      "bytes": 1846,
+      "sha256": "3b09ad6425bb9818d043a50b8a97e79ba0937b3cb1d116b690fd132bba0112a4"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/scripts/enhance_tags.py",
-      "bytes": 2571,
-      "sha256": "3bc835688662948f81a98cf1b70112374380c47710f0d657eb27c989b2ae4dae"
+      "bytes": 2509,
+      "sha256": "8c3a2b3354b1179f6feee9f3d05d7fecf75d1946b412a6507fdc5e19dfe03f97"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/scripts/rerank_cases.py",
-      "bytes": 7888,
-      "sha256": "14249470a281926625548e369b812517b107af7465452c501e5b2c8db75f920a"
+      "bytes": 7989,
+      "sha256": "405aac86ede4ca9ccc7d908d0b25fe38f5f80fe3b1c3e972ae6c319217d10a7f"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/scripts/search_cases.py",
-      "bytes": 26607,
-      "sha256": "97887a4dc3d12e177bf42732e2042ec3fb8a319fedeadd6177e7f25754c7368c"
+      "bytes": 32143,
+      "sha256": "0cccac074b65f3800efaed1b4d620f4ee60945fdfb811f3524671cf10303c161"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/scripts/semantic_index.py",
-      "bytes": 11506,
-      "sha256": "42ff09a875e3681e7d597c4583701ac53911521d7f3010d13f4fd846b947d547"
+      "bytes": 13944,
+      "sha256": "cc741acccdd8b376a1e77e014dd7e5c50bc45eaf6f248da9d24197c56ab3a2e6"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/scripts/test_rag_tools.py",
-      "bytes": 23088,
-      "sha256": "3e2eacaa006ee16ffcf8e788a9729e137581d27cd2cc9869e65eb8e2884d5868"
+      "bytes": 28496,
+      "sha256": "7422ed75d6c491124e3d79310878aceee1f92b14bf8bba0e714503de17eb6270"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/scripts/validate_case.py",
-      "bytes": 3236,
-      "sha256": "088320dff7ae0b2dcb458b66b0647c814d7d00e424090b1e8021c710f8bfb21a"
+      "bytes": 3255,
+      "sha256": "c3a7daa8a8c559812e6249f395fe9192ca6560b322139ee15891fcfa97b9276c"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/sources/W1-gooood-sources.md",
-      "bytes": 8813,
-      "sha256": "6dabe7ed9a8805c381dd0180ada4590b38f982f0d8758506ca0f213826fa8b87"
+      "bytes": 8777,
+      "sha256": "967b24ae174fec374df1a9eccbf7b253d0d8769c655b6296f1be358bf722dc14"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/sources/W2-international-sources.md",
-      "bytes": 8650,
-      "sha256": "66a0da70b6521473e9b84cdc4d9f5cd9fd4d4c2714a165e0435ac8090dcffe2e"
+      "bytes": 8613,
+      "sha256": "8ef0787b59aa5c1a78e80b5996e04a9ee42ca4d9972512dce2fd0357461c20cf"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/sources/W3-divisare-sources.md",
-      "bytes": 2596,
-      "sha256": "6c4bd15be0480498814d9ea0e885d2d5c5ba4f4d188e357daf502d284310fb28"
+      "bytes": 2574,
+      "sha256": "f9f6bfe71f720bb88d241814cd3564f87d8db44129633c1c353b92c6edda242b"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/sources/W4-cn-classic-sources.md",
-      "bytes": 4611,
-      "sha256": "386b23f0952830a971440e7d77aa4ab36cee8888057bdeca7d0a128bcd73598b"
+      "bytes": 4565,
+      "sha256": "9739e94c23dc6ffe0a8af14f83268bdbd3c2d392c767c9cb633f9e1c10278afd"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/sources/W5-masters-sources.md",
-      "bytes": 3795,
-      "sha256": "152118ffa2a6975367bc7e19b7ee0802ef9850d39f5d78e13b2572d60b4ed60f"
+      "bytes": 3773,
+      "sha256": "b6d78e3e9ef4f437afe2a98997967769bd351dc3928237f844e52b8512f61e5d"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/templates/case-template.md",
-      "bytes": 4169,
-      "sha256": "75d66d9ad6a27fc812389dce89c3af4e17e66c365e3ed6811792c373b33e48cd"
+      "bytes": 4136,
+      "sha256": "cac8524b13cdf251f9aef7c9c814010190fa403295709346866211e797d8a77a"
     },
     {
       "path": "skills/architecture-design-workflow/assets/office-study.json",
-      "bytes": 7038,
-      "sha256": "1a62cae7271e8bc0946d8453c7d1b99c8f9ceaf47324e22032760080088e6f83"
+      "bytes": 6656,
+      "sha256": "0361134ac899047b910748776b582d07f4b9097ce1eca24fa47664a5804bbbd9"
+    },
+    {
+      "path": "skills/architecture-design-workflow/assets/PROJECT.template.md",
+      "bytes": 517,
+      "sha256": "7a7deeb2a5f4100e49d799c40c8ff36448fd7d1e0ce5d901fd6c9f92bd10b939"
     },
     {
       "path": "skills/architecture-design-workflow/assets/render-study.json",
-      "bytes": 792,
-      "sha256": "adbb96f24a4d89c21c003b936d5606aa5d2455396065687bc200582ef96a4364"
+      "bytes": 775,
+      "sha256": "446aad00f2d155fbd37a8c6ea080b133a111b4180b8ea93d0ff5388b175eb9e7"
     },
     {
       "path": "skills/architecture-design-workflow/assets/site-study.json",
-      "bytes": 1050,
-      "sha256": "875cc0a21e1414d35f6fca84badbae92e8c3969facd4f437427bdc9b2e589785"
+      "bytes": 994,
+      "sha256": "3fe0aeab1d2d8d9195df23836f5cda430a0a63fd6d0f3c661b4ba1dbe566715a"
     },
     {
       "path": "skills/architecture-design-workflow/assets/templates/PROJECT_LOG_TEMPLATE.md",
-      "bytes": 3300,
-      "sha256": "a26994339bb21ac648d7b2855504fe2b0f8ad277e0ebdeffdee6d707b8b136a5"
+      "bytes": 426,
+      "sha256": "142a65363d17714f217fd844c99344e4cba9773bd84856627a3a27a861fcce82"
     },
     {
       "path": "skills/architecture-design-workflow/assets/templates/PROJECT_TEMPLATE.md",
-      "bytes": 115,
-      "sha256": "7249ea6e47c7d35ec7aa19c1e296d748a0f3a09ab0f85d8212ec6d89d898006e"
+      "bytes": 112,
+      "sha256": "5987b7f31abc4d966e58c0a4a2f108105b4e1c3c1217172a67552aa070a2dd86"
     },
     {
-      "path": "skills/architecture-design-workflow/references/RAG.md",
-      "bytes": 6847,
-      "sha256": "fbe2c1928fcacc8af084f3736d70173dbdcd3ef5f2cad37d3adc8d0b6a2bd4fb"
+      "path": "skills/architecture-design-workflow/CHANGELOG.md",
+      "bytes": 1485,
+      "sha256": "d82244e996aff3666954bcc954cc19c50059abe1d3d8decd07e34fc15c0542a4"
     },
     {
-      "path": "skills/architecture-design-workflow/references/TOOLS.md",
-      "bytes": 3047,
-      "sha256": "e11a5f5a2ceafa7f9e803f2040c100e5f3f1c657e93bee5128cfad2d38d6eac3"
+      "path": "skills/architecture-design-workflow/README.md",
+      "bytes": 2974,
+      "sha256": "83f3b5315a4ec9ae51902dc8bbaa37f5220880388d46b8d46c1a02252e988339"
     },
     {
       "path": "skills/architecture-design-workflow/references/editable-delivery.md",
-      "bytes": 3175,
-      "sha256": "74daaa85ce3d50363534c1a81b7e571bd93bbc6f3eb623872ccffad5c13e2c4b"
+      "bytes": 3139,
+      "sha256": "2243f58081678c82aff080ea221b86c49d860b8f94b9e320213d951ff709134f"
     },
     {
       "path": "skills/architecture-design-workflow/references/geometry-area.md",
-      "bytes": 4644,
-      "sha256": "3f58824f81704d716e38bbe978f56944e195825b00ac58a98558f90149029d59"
-    },
-    {
-      "path": "skills/architecture-design-workflow/references/knowledge/README.md",
-      "bytes": 2301,
-      "sha256": "a18a6e4b381f6c1f9e85a2994ed65bf57665c23da75cfa8635d9487c3837a9ca"
+      "bytes": 4615,
+      "sha256": "a49cd06075ed57249335deb7df788d0e656c277e94e669155a6f44a4a13ccf11"
     },
     {
       "path": "skills/architecture-design-workflow/references/knowledge/design-knowledge.md",
-      "bytes": 4074,
-      "sha256": "0211ff516fbb8f023e6a3c62d6b1094658585f7d1f3fa8d12820afb7f04aa803"
+      "bytes": 4168,
+      "sha256": "45c54be7b52c9cb61096f5f7a765bfb958fd4327592b111c5763593f73470893"
+    },
+    {
+      "path": "skills/architecture-design-workflow/references/knowledge/README.md",
+      "bytes": 1242,
+      "sha256": "ae839f256cf13d61f111bebd30d84612058862363ffc973b648d4c569269c985"
     },
     {
       "path": "skills/architecture-design-workflow/references/library.md",
-      "bytes": 4903,
-      "sha256": "9e687c7fa1f17ad790577528b861a705c74b7660af37f708fefc2ab785773f80"
+      "bytes": 4838,
+      "sha256": "c6978fa07bb9a37b78babb14521c8ecf38e36d50e97e93de192b0a8879afdab5"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/building-code-check/guide.md",
-      "bytes": 15354,
-      "sha256": "2c7f56314da9ddad492fd807671ce2b603e8014b9eb9f18399b8bc5807dd8770"
+      "bytes": 5764,
+      "sha256": "8c4bbb2cadcca2159daa1bd3f1882ab6c2673d908d25e5b69a2319c182e0d64b"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/concept-design/building-type-study.md",
-      "bytes": 14461,
-      "sha256": "7abd7df9f8fbf5608092ed4123253e75fcac4e5d001a5785608526eb1af90764"
+      "bytes": 5087,
+      "sha256": "3f2221c5d9776db0ba312a9b4c169dee3834ce5d556d8c427eb04514cefe2879"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/concept-design/design-studio.md",
-      "bytes": 11124,
-      "sha256": "97d7913d73e699e8835b7607d842d2856a7b9a95329b529d8d5ff804f4b14a3f"
+      "bytes": 11004,
+      "sha256": "2af7cdac79135cbf081cc8101e3e026ae19eb31f841594f4f0ea9194a8714005"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/concept-design/facade-and-ensemble.md",
-      "bytes": 12982,
-      "sha256": "e7e3918986ec8360ee1a04014f0e4b1ce6b211a8e177942c1ce110da31d77519"
+      "bytes": 6548,
+      "sha256": "74f6d9fba7b12bc6ea155c30dba73040ed730387d405016e2f6328e37d415518"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/concept-design/garden-space.md",
-      "bytes": 13851,
-      "sha256": "3202ad0ab662b4ebefd49a5b53430122c1d933989f4373b48f06ce58bd401ed0"
+      "bytes": 4098,
+      "sha256": "60794cd8981172fff6790d66bed593eb11f71eea89956e0c457fcf476e6ba173"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/concept-design/guide.md",
-      "bytes": 24695,
-      "sha256": "7dd40000668ef893e3c0bc9d07bbf5ea4bbaae0e90560a1f8a5ea5b2b5b016ac"
+      "bytes": 4616,
+      "sha256": "6d1893c1b45f760da88d85fe4574c9c4ff57ce5627cc52a96b9430958baa77ff"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/concept-design/precedent-transfer.md",
-      "bytes": 12523,
-      "sha256": "e05c5019a7470a396185d74b2e61801c24b267d41894460982670a1aafe80181"
+      "bytes": 12548,
+      "sha256": "040f5850a971e3a2b9a9111478ce01c3a99147fc2d29dda6d98d06ff0007d1e0"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/concept-design/sketch-and-representation.md",
-      "bytes": 13086,
-      "sha256": "e837f0b796d56778614ccdb73ee888d4544fde5f031a7c9f973383848b160ce0"
+      "bytes": 7559,
+      "sha256": "28d06cea1f91f3e769a0964ce5eeebbc0d876edcc79d16551db5ecad8679a82a"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/concept-design/spatial-composition-theory.md",
-      "bytes": 17474,
-      "sha256": "6d9243faef8cff957b3d3241115feb7304fa5460f3b45612f5f3e71b85d1c83f"
+      "bytes": 9982,
+      "sha256": "e73f90426221bc4817959865396757ac4186f6fdc20147d9d1cc660e2ce1b62c"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/concept-design/spatial-operations.md",
-      "bytes": 16835,
-      "sha256": "bce3f444f23cc06325171e74313789dbbe794b78610b25b2b78c09f1d7376c85"
+      "bytes": 13409,
+      "sha256": "8e5d0942abc697ee9cc2e4b603ee920c200f17e6a86bb404482a968c816f32f1"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/concept-design/spatial-patterns.md",
-      "bytes": 12659,
-      "sha256": "4fe3a70833f78a826e4dd6fa4ab1fc364b97adaf75ac4b89fd97284972fe0383"
+      "bytes": 8202,
+      "sha256": "66f9c12c2fd759768e9012d54376d4e8d5a753a8ff9e9e11b234b52b7c2e2d83"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/drawing-standard/guide.md",
-      "bytes": 11169,
-      "sha256": "b02ad5966a3665a7c45b931b07155ebedee078e95225041ceb1f66cc02fcf6b6"
+      "bytes": 4940,
+      "sha256": "b4b32b9c5ac4934eaf0bc536ac5eae00c99b94393ee2f5e6b08aea17c3077cbe"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/kindergarten-design/guide.md",
-      "bytes": 28803,
-      "sha256": "e9b4fbcff5954cb29515f75419dada0a247f7d437e4769a9bba5bbcd84e6327a"
+      "bytes": 4866,
+      "sha256": "669d3fc94e8890c2a9b9828de2eabe5ef52eb5570f707c90184811cc2d783e5b"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/museum-design/guide.md",
-      "bytes": 25136,
-      "sha256": "9578fec86e5fb478ee4c55bce3f0ca8f30c47f0e43344b02b8fe6ff4b584269c"
+      "bytes": 4550,
+      "sha256": "7d1f114df75a8e4f34b8dcdbcb5caa99e4d39046e07d9d3da9cc09f1b828c61d"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/production-notes-concept-design.md",
-      "bytes": 3488,
-      "sha256": "fc8261efe735a224d0f323f50dc9df8247a2b9b819920d16826f3b503d7165ed"
+      "bytes": 2014,
+      "sha256": "891f58c7a6308eb9584ebc5621e482be3088224e998802a40baa946f079a5370"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/production-notes-drawing-production.md",
-      "bytes": 2529,
-      "sha256": "36d950daafa79336d9a97452c52da84b76bea997aa323689bd5656f4ab55a5c9"
+      "bytes": 1754,
+      "sha256": "458d52e086478d13781bd8c2a067e4b6eb514114e1752882958d46acb34564e7"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/production-notes-presentation.md",
-      "bytes": 2701,
-      "sha256": "a1f5578bdfd076f27c2ec55041ee41e6e183e33f3fa8252d97c0a51a7ef14a95"
+      "bytes": 2453,
+      "sha256": "a82425ba48420570c22cfb6331f0df4e04281c0feb891eae2928fed9601941c0"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/production-notes-visualization.md",
-      "bytes": 3703,
-      "sha256": "8f5e374510082482603493cf4450b299e02d1a1e278a8650edfcfa8d9b865d93"
+      "bytes": 1710,
+      "sha256": "f7e2dc8094ae3990aa7c107d1bd719e177c0373fa879b0ff5b0f13f4c37db779"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/render-fidelity/guide.md",
-      "bytes": 2159,
-      "sha256": "57d36af7316d4dabf333e22868d2fddf84bfbd8dd368fdd65b9434407b5faea3"
+      "bytes": 2462,
+      "sha256": "17e34bb7a45d1ea2ffe1f15721687ff92e1e19abaf77e4da1b3e5957dadd0106"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/revit-expert/guide.md",
-      "bytes": 51200,
-      "sha256": "083acffc92853d504c07d7c72448e2703ba341122c1b97084548306d39123b62"
+      "bytes": 6102,
+      "sha256": "21e6e74cce9ec8d1ddee788666483103977deb136c4a41051572c007d05ed448"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/revit-expert/references/advanced-workflows.md",
-      "bytes": 28569,
-      "sha256": "00c65f054575ed2a77aa52f2c2ffe19692abf2e8218ef1fccf23c9d9066bcfad"
+      "bytes": 31315,
+      "sha256": "9f48c3890efb99a4d259edd4281d5eec521d719ea38718bd2c30ae88735d17ba"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/revit-expert/references/bim-competition-fastwork.md",
-      "bytes": 23903,
-      "sha256": "b084f9b61a3ab2d6f8a05252d9eefba01533fb2adaee8b85c7a77cb4f2d227fe"
+      "bytes": 6927,
+      "sha256": "53af9d53fa7d745e35213100330e826248c504f29b74e3461a4a97359e88e80a"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/revit-expert/references/fbx-export-render.md",
-      "bytes": 23894,
-      "sha256": "5c19c4024e18e5379731e0acc7c418cee6418f559d5b7cef8dec2fa7f4e5cf6e"
+      "bytes": 3835,
+      "sha256": "6a16641f3984f55c3a1e5cd69cd3a3dd00cdc7254de99ee6e8ff166c39135d4d"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/revit-expert/references/revit-mcp-patterns.md",
-      "bytes": 24490,
-      "sha256": "bc33706a5eb9fdaf8f95435bf45be3949a91fd9e16af06874e42cc7f1f2454a6"
+      "bytes": 26926,
+      "sha256": "636995845f7bd9777a683b94d47fc86d84ecd6dd2db74dd119030310c611ee1c"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/revit-expert/references/revit-mcp-revit2021-validated.md",
-      "bytes": 5051,
-      "sha256": "2aeb8b6b174a161d657a4d522d4e4c9a15b64008a28efa53bdc93c0423b634ee"
+      "bytes": 2835,
+      "sha256": "2d04f16d30d5e4c89b771d3a123bc5ed3820aa9a713efd0ca019a44c03bc3536"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/revit-final-check/guide.md",
-      "bytes": 12721,
-      "sha256": "48c7d8d7a92d9527fa151c0b9abf99ae7bf6aa1066bbb500d3fb4faad7f0cc72"
+      "bytes": 3328,
+      "sha256": "2c0c3ec256235d512d0e1bf52eb4ccb7301443d7958a941abda8b39817a2b1c8"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/revit-model-hardening/checklists/revit-hardening-checklist.csv",
-      "bytes": 4442,
-      "sha256": "120f4d10c006c12b5ab97a48db4662f0d6d649d35354ec62591b8188216a2058"
+      "bytes": 1996,
+      "sha256": "0e60a8cbd4aa7b4fcf96fc324fdaca85f89ca10b81db12012341be8fd63e8aa3"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/revit-model-hardening/guide.md",
-      "bytes": 10247,
-      "sha256": "d9c9324ad6fd010080138fb8e279d7129efd6a045caa10ff0a29f82207e050ef"
+      "bytes": 3556,
+      "sha256": "015297cd077cbcc32c7bb7dcaf54c35b2f43cac9d704e7318aeebb9a15f9743e"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/revit-model-hardening/references/graphic-hierarchy-revit.md",
-      "bytes": 8101,
-      "sha256": "f4695216090638ee397f2df577e975282b198d52a9630eb67c01cae3c57c7c73"
+      "bytes": 3014,
+      "sha256": "5390e3f5aa41ca99f8ac9f9c5c729920933ba0c0574c0f5f975e798946c35a3e"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/revit-model-hardening/references/revit-api-field-notes.md",
-      "bytes": 12307,
-      "sha256": "2513bfbd047ca5f7e5fd6ee2d2bccdfc0848eb025d4c976f91e83ef3e8605d82"
+      "bytes": 4911,
+      "sha256": "647ea58c435bb163f2238ac8d68c0cba4a3a2edd9313ee625a73e2dfeb08444a"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/scheme-development/guide.md",
-      "bytes": 42096,
-      "sha256": "f965eb8c85f5f90ad518083f0a21e99845b86ef755a6d8b2bbd974180c4d05ae"
+      "bytes": 5696,
+      "sha256": "3bc6cf5b0ab3b4e5eab45ea7148edbfb0d481f208e1053d0ee381b36fabd8bbf"
     },
     {
       "path": "skills/architecture-design-workflow/references/practice-audit.md",
-      "bytes": 6629,
-      "sha256": "d2f2251f963ae63c9e5ef2252fff394ea338bb1c9d351ec340bf53e10f630492"
+      "bytes": 7120,
+      "sha256": "19cd911b0a6951af3ddad217274af9654f386d9dab0dbbde2aaa5243f427f882"
     },
     {
       "path": "skills/architecture-design-workflow/references/presentation.md",
-      "bytes": 7273,
-      "sha256": "c3744290c3d927a07d8bf335253560d336dfb2e8cecd2f9d8ff3f92bbe2dc4a0"
+      "bytes": 7203,
+      "sha256": "515b96ec4ba605646ca0a1acc38de5dafbbb27d81eadd10e1761778253f93b4f"
     },
     {
       "path": "skills/architecture-design-workflow/references/process/CONCEPT_WORKFLOW.md",
-      "bytes": 1555,
-      "sha256": "ebbc2af175a014d2d90ca6e1a5f569239459404884d10fc827134bf5c39df99c"
+      "bytes": 1455,
+      "sha256": "300c05602090799cfd5a756409c91d39c5a7014cc66bab62fec7f3a21bfebda9"
     },
     {
       "path": "skills/architecture-design-workflow/references/process/FEEDBACK_WORKFLOW.md",
-      "bytes": 2813,
-      "sha256": "871b67d608bf3663bbb7feda28e3404fa1017e8645c501a131a0116dc124405b"
-    },
-    {
-      "path": "skills/architecture-design-workflow/references/process/GATE_B_PACKAGE.md",
-      "bytes": 7827,
-      "sha256": "eca587384be1bde21c25acd37e37d22722a41f5f6890ebf885182f165cd15408"
+      "bytes": 1416,
+      "sha256": "f8478083fe22532b49064db936976a8b0e244c91d5ae39acaf5495b994687a33"
     },
     {
       "path": "skills/architecture-design-workflow/references/process/PIPELINE_WORKFLOW.md",
-      "bytes": 3041,
-      "sha256": "e32fedfb6a23629c174bc9459e6bbba9182ff73900593fc388dcecc0c03cc6e6"
+      "bytes": 2485,
+      "sha256": "cf25a223cdfc15b826e6e02393ec8ce4e21f6bdd343a19d943f24cea72e9ddb6"
     },
     {
       "path": "skills/architecture-design-workflow/references/process/SCHEME_DRAWING_REVIEW.md",
-      "bytes": 13829,
-      "sha256": "bdb4afdf60ef8447ea15d7ba7c9317bf08ba6ae1f1eb1bdec02c98f85d643283"
+      "bytes": 3646,
+      "sha256": "f8220596e6866840a67e8c898428fd2881e34aaa08e0889ade5c6c955311b031"
+    },
+    {
+      "path": "skills/architecture-design-workflow/references/process/SCHEME_TO_DRAWINGS.md",
+      "bytes": 2328,
+      "sha256": "df654fe125fd57c81feb2b00cdf371d334ada3c738a93227d3a127c1856e525f"
     },
     {
       "path": "skills/architecture-design-workflow/references/production.md",
-      "bytes": 6739,
-      "sha256": "f8414131fcc4d6a6384996fd7b6ddad353b165aa06950f05649e9989bbc57f17"
+      "bytes": 6316,
+      "sha256": "d1d7b993ce6c8a3a15eb7f5c1e1a4deedb949e2aadc0f5f423a2a2e836c7dd8e"
     },
     {
       "path": "skills/architecture-design-workflow/references/project-state.md",
-      "bytes": 8365,
-      "sha256": "3576c515c3ea105cd1fef7cc5eed853af3f77b236ab230faacbee7a60ee72f9a"
+      "bytes": 3517,
+      "sha256": "61c143785698c6e7fc05508e3807dee6eef2987cd08f5b9282008127a5d3733e"
+    },
+    {
+      "path": "skills/architecture-design-workflow/references/RAG.md",
+      "bytes": 2882,
+      "sha256": "8201f0cd3f5bdcf62d2ca7d1248bbe53d5323f9e59c19116ed90481ad5c77bb3"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/blender-upscale/blender-mcp-survey.md",
-      "bytes": 9915,
-      "sha256": "28ec09896a88b4c721ab2b3d3eba5566646c0e14ee6e51c270d48fecb0aa3d47"
+      "bytes": 6521,
+      "sha256": "8704736115612cfcba686c087091a0505e03b15c5d923010864923ec7ccccf70"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/blender-upscale/upscaler-survey.md",
-      "bytes": 12104,
-      "sha256": "0aca87cadcb9af87876ab78f07902a4a733d18c5aeae6207cc7ddd69584765e2"
+      "bytes": 9539,
+      "sha256": "9a6469d7c64a731709fbc3f70b96856c5f16112773f1a3e02c39662e9f3b1959"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/building-codes/01-gb55037-fire.md",
-      "bytes": 16105,
-      "sha256": "f987c075d9bd86be74e01a05ebf13c5db0f6924b9624146c75f547964e2d781d"
+      "bytes": 3118,
+      "sha256": "ef02b5c8d099677170f736997b16b7d268ec1c5ac20f81d631993752b7b2c1b9"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/building-codes/02-gb50352-general.md",
-      "bytes": 14102,
-      "sha256": "b17daef39ae316ac69f0026467a63a126d79d4c50d9faca44a4facb514e119c3"
+      "bytes": 4901,
+      "sha256": "f4246c6b0b3b7c0cc19d3d6ef7fbf4a9f02dc4c7a1953aad37d588cbad7a42a5"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/building-codes/03-gb50763-accessibility.md",
-      "bytes": 14823,
-      "sha256": "cce98c2b2e225a965deff44db53af071240d8aac9f91555f1ee6c33a83052411"
+      "bytes": 6121,
+      "sha256": "892e9933134e76ff591a8f1847cf217328f72757707eb62917f7a97e74a9e445"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/building-codes/04-sunlight.md",
-      "bytes": 1960,
-      "sha256": "3c77dbe6eb9545e7a0595dd7b6be2469f7bd60b4f891fed902dc70d76e8a33c9"
+      "bytes": 3221,
+      "sha256": "2d20b27a27aa669d303ea60877e3680c6db8ac86922905a8bac037284150b35b"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/building-codes/05-museum.md",
-      "bytes": 6412,
-      "sha256": "623c53278871d6afe13aa58735f19c012e0be295ad3353ec74b90a27a4434825"
+      "bytes": 5315,
+      "sha256": "d174668937053dd42977381069fed2350654b59f69c70ae2b5a30cce76487a6e"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/building-codes/06-kindergarten.md",
-      "bytes": 13864,
-      "sha256": "b9e6a434f2f138d26ccbfc4e9a07f9af52098804481a6e647459024061553603"
+      "bytes": 3940,
+      "sha256": "975fe4b92576c24bd61d72cabcb705810f1d7e6667745c43c4657e36120f732f"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/building-codes/07-school.md",
-      "bytes": 14179,
-      "sha256": "0f160ac96be339b49d812f8f443ea6edf28404411c07d46e72fbc39600de8b36"
+      "bytes": 6158,
+      "sha256": "27181c5845eb6dd3004c6f094ca1746858811e2ecd8f296e2d745895a7952051"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/building-codes/08-library.md",
-      "bytes": 12619,
-      "sha256": "db9228b30c962d413b2f1dc59275df5ca49382930aa379d25cc35b8b727e5ae1"
+      "bytes": 5723,
+      "sha256": "b30fe99394ce554f1898a65bc20996ea3529382fb81e9e53c72567326edceffe"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/revit-materials/01-native-components.md",
-      "bytes": 11316,
-      "sha256": "f6b6dfcd1a9498b445308970d5d3ad6aaf80b319f73f04759662bc43902c6267"
+      "bytes": 12995,
+      "sha256": "8b61f8124aaaaa1f33c27baa23e1b967e2d6de7669335b43fc41f94e20a81845"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/revit-materials/02-families.md",
-      "bytes": 10466,
-      "sha256": "79dbe0d320d5a9a38ed51bea838982437d1525b4ca9db1e5967bf3b8528ef1ce"
+      "bytes": 12002,
+      "sha256": "c2031f149ed0d791825f8d661b02c858b21270310bc770375142fb073fc91b7f"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/revit-materials/03-groups-arrays.md",
-      "bytes": 10739,
-      "sha256": "721ea2c65aa7abff294b3bc8cba6c80135aa860bef8279e8c1c987a1cab5b907"
+      "bytes": 11217,
+      "sha256": "f789fc0bcab34b7306ba085c3f29a78acfa3a21a6e1198a69cda3c9eba54f1f6"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/revit-materials/04-view-templates.md",
-      "bytes": 8693,
-      "sha256": "0d91116e9d596e472e387edffc0e90b72278a4bb900f089c680ca88eccb8a84a"
+      "bytes": 11824,
+      "sha256": "c98b77afe8f15e987ce3c5ee0fcb76770e875b7e6a2746df15f08ba7671ae540"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/revit-materials/05-schedules.md",
-      "bytes": 8446,
-      "sha256": "f87f56948c9da07d94a116abaad79959187f80637629224d7135c98bd41e0381"
+      "bytes": 9023,
+      "sha256": "f6c0f9e73a38892ad9f7441b45d393a0ab1f048a487d417c83b0308fcc30544c"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/revit-materials/06-sheets.md",
-      "bytes": 8545,
-      "sha256": "0b18884f0680ed5e82c619a4f1f657a7e65240a252fea270785e238f84e72b7c"
+      "bytes": 8872,
+      "sha256": "530d5179cd3fb08f8f32334aecd5a9dd1911c3f79ad870e6c9f2de06e1888501"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/revit-materials/07-bim-competition.md",
-      "bytes": 8004,
-      "sha256": "19751138cdd18208ed500c35c4ddc2044345c0543a404e84e507a0b661360d10"
+      "bytes": 2626,
+      "sha256": "b495d6a7ea956b44165c8ea578f0094e50ef85741886a696b7dceb24b6a241ec"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/revit-materials/08-dynamo.md",
-      "bytes": 6758,
-      "sha256": "3d8d53d223c42564bb594d24754b1cb9f918108c166867c6ae3e5e55f66ff862"
+      "bytes": 3967,
+      "sha256": "098ca2049bf1782e031da95413277d1a3801b1459afe02dec0e04cc6d6b0be86"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/revit-materials/09-coursework.md",
-      "bytes": 7210,
-      "sha256": "858c4a2c512963dc6c75b6ae2a8d991797859724e02698d1763dffe40147d75e"
+      "bytes": 6177,
+      "sha256": "a3fbc2a5bfef198d8e1ab8c4c1b0cd65db9105c75480cb3b7409a2766295b0e0"
     },
     {
       "path": "skills/architecture-design-workflow/references/research/revit-materials/10-pitfalls.md",
-      "bytes": 8561,
-      "sha256": "ff5566e3fdeee9b676c819067f0b23d4946e1d2defcb564a40d3349a4c524db7"
+      "bytes": 5637,
+      "sha256": "0cb4fba7e0105cd65e71f1ddc1013e93fcae261608716ef3bcc22f0a5f3cc053"
     },
     {
       "path": "skills/architecture-design-workflow/references/resources.md",
-      "bytes": 5590,
-      "sha256": "87dd9f2c21e3d83f6997923973c3c23dc5c26c5ecf495e700f3db4e766d03605"
+      "bytes": 4181,
+      "sha256": "06cdc0a8051c0b68f46d803158a83c4c2714cdc218cf94db50e6b870a7bd6732"
     },
     {
       "path": "skills/architecture-design-workflow/references/site-terrain.md",
-      "bytes": 2278,
-      "sha256": "2edc53b8eb59a1204fa0d534282e45c34a30a883ab5433636b4fe356a10e2288"
+      "bytes": 3663,
+      "sha256": "10cb8cbc6ec25109d858abaebf84a831984383d4f6b4c6445ba95d3d9951a4a0"
     },
     {
       "path": "skills/architecture-design-workflow/references/spatial-review.md",
-      "bytes": 1973,
-      "sha256": "c320fc85c506569ffdce7cedd5af015e43384d0d5193a65f88696af13c94d823"
+      "bytes": 1957,
+      "sha256": "6307c3db2594b64c71ab582be5600a3bf803c5843de2adaeab00308711dad1ac"
     },
     {
       "path": "skills/architecture-design-workflow/references/stages.md",
-      "bytes": 2828,
-      "sha256": "fb88d81952a234c217355fd100c26a6321df8019afcf6a70401b2438ff5a12ad"
+      "bytes": 2643,
+      "sha256": "070d67dec67674ff02e033ce2ca23a1ccbaa5570cb9d71c285b53e2903d79096"
+    },
+    {
+      "path": "skills/architecture-design-workflow/references/TOOLS.md",
+      "bytes": 3108,
+      "sha256": "d29da8f5a81077dbeb16fa0f4cf85ec5b5200125f9de582400af38001c8988bc"
     },
     {
       "path": "skills/architecture-design-workflow/references/verification.md",
-      "bytes": 8116,
-      "sha256": "dc8b52796e68dfb8ff5697b13e4de633775f895b2d8032366905085aaf09d2d0"
+      "bytes": 3684,
+      "sha256": "28d3c7973ca35770b368289fa8d70b989cd71dec04948d391e4daf4e0a740a01"
     },
     {
       "path": "skills/architecture-design-workflow/references/visual-studies.md",
-      "bytes": 3235,
-      "sha256": "89851a9e03f99213d3fe009252944569f6927f585f999b889928d14d2ed7c137"
+      "bytes": 3868,
+      "sha256": "89d1d225965d9ffb3471ca97802b353877abd68f6594b72e1848e2b8996256de"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/blender_shell.py",
-      "bytes": 1846,
-      "sha256": "1d13db0e6d8b76c8323f43442c0e882e923160cef2baaed97e6ef312445e2d13"
+      "bytes": 1801,
+      "sha256": "6c56f5d8deb1e99c9f4b5eeeee927e083711b7d386d5d2f3d0c377c1e829ff47"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/cases.py",
-      "bytes": 7214,
-      "sha256": "5b0baed01a9fd6bb1b579fa8b5c511915eab8c04ab2189e0724ed394e9aa0a17"
+      "bytes": 7722,
+      "sha256": "04a9da908dbdd91a3e7acf88e51779f780596358730501cb37c40e0103e4855c"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/check_layout.py",
-      "bytes": 7952,
-      "sha256": "38c8e5a9fd7e8bc7d5166083a874712a2b45518570fc0277a34876592ad95b7c"
+      "bytes": 7801,
+      "sha256": "624cf32640caabcf179ae04007596cf31d64cd29d403f691c24761faa9c7ba8a"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/design_check.py",
-      "bytes": 2234,
-      "sha256": "2b146a2f2791171dd00e65449ec939be02a24001f936502cf873006daf2934b4"
+      "bytes": 2185,
+      "sha256": "764e0b3bd03a216b16f26acbcf04354528f8ab3f42cf658904b11a3b359bb5c5"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/design_geometry.py",
-      "bytes": 23727,
-      "sha256": "4570ee1f767fcccc7621dd2bff5bb29620f56e01212d64b4853058a0705f1683"
+      "bytes": 23297,
+      "sha256": "dc6a4744a177d6461aeebd4295902f0f313683159672f5ecba2ba443e7359f58"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/design_input.py",
-      "bytes": 1061,
-      "sha256": "e1e240d2022265363a6b6ea58e26b5805d6aea28e48e08c623cfb9e5eb5cb4ce"
+      "bytes": 1032,
+      "sha256": "b4215b9855f572718edcd10640b9cb5300561801900209ca2f5717a888dc79f3"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/design_site.py",
-      "bytes": 6879,
-      "sha256": "a2c94b77ced7da166fbe60ec891a5188a0a283be1957c03cec9483429108b38a"
+      "bytes": 6737,
+      "sha256": "5f7c22e1075a381784a265c9a126d86d61aecadbbf5b4aeb24866c8af9f3f9ea"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/feedback.py",
-      "bytes": 23823,
-      "sha256": "43a5fbaa83de2fb86ba2e43208034e9670ab8fae03967cc50b296f1c4cdc40a5"
+      "bytes": 23406,
+      "sha256": "fa560255893e9ca6cba96f99cad4a918bf7250f1dacd140f3d6832b83a609f0c"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/project.py",
-      "bytes": 28206,
-      "sha256": "64684c6f1a82fba063bf4a0aff93fb34b98a18ff22a40dc0dddd536803b79c0c"
+      "bytes": 27850,
+      "sha256": "5b345c36580f2892a3cd747bcd6cac0c09e49fee2f8c1a6251973e62ebb2728f"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/project_state.py",
-      "bytes": 8466,
-      "sha256": "c64fa5421cbccc4a61fe96bce03cf194f6b6510e84a2bab86f7c59c85c79748f"
+      "bytes": 8480,
+      "sha256": "34fabb4c7d8b40b30dcd3e96e1864df0fdc536c140d685726cf24ea034b17960"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/render_study.py",
-      "bytes": 11736,
-      "sha256": "aed71ca25221e46de6d41a5c9af24be3da3c5f03c51ded5bee92aae9fb61d3b8"
+      "bytes": 11499,
+      "sha256": "64d464d176968241375586693070d5c9baf46bdecff1749e38653f3c5fbfac50"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/resources.py",
-      "bytes": 7732,
-      "sha256": "f1346749c29c52ccdb1e3f7bf344b01bd75ba0ba9f9b218c0d5737760a37e29d"
+      "bytes": 7364,
+      "sha256": "ea63919b16430ce5dce2d2cc2ca87aa4122cbb60bd77b8149e05d05529a3ffe4"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/revit-mcp/scripts/smoke_revit_mcp.py",
-      "bytes": 3977,
-      "sha256": "ad9ae3253893af0bb53c2b40da89957fcc14a57b728520291b628a5d34722573"
+      "bytes": 6935,
+      "sha256": "3bc584ad06807753ee5a61cea1579434c1f809919433be0313d71e9a8425eac4"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/revit-mcp/scripts/test_smoke_revit_mcp.py",
-      "bytes": 1120,
-      "sha256": "926cef1842c57f317af40bb6d9f1f85986c645904735e4566aba1bd9dbddfe61"
+      "bytes": 5029,
+      "sha256": "12cb87d12f5f4a055a0e966470f18000072a42f7a95935b1fca37e1a5622b6ac"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/smoke_blender.py",
-      "bytes": 2706,
-      "sha256": "ec0c0d7a3702f2a2f0559e5970c7c89056a558e1e2bfdaacc2971a43524e9ed9"
+      "bytes": 2646,
+      "sha256": "e6d33a6c07d829b3e3d879b095f06067974495bc39ec826753b737e8d3c978f6"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/test_design.py",
-      "bytes": 13328,
-      "sha256": "de906d0c217ec6413672657bbbcb7ab13833dc676a922d26609c5e6d8998fb61"
+      "bytes": 14293,
+      "sha256": "dc32b5a63ec5715187484eba2b4135b3cdf27d325690dc36748124e586e7117b"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/test_tools.py",
-      "bytes": 8270,
-      "sha256": "af3909629776e2e09e2022758a37a079514ca2ea6b6d551794f09f364e450efb"
+      "bytes": 8264,
+      "sha256": "dda5224a1e08262ed7bed23916fd0513dddc6b0516a1957e80df09e9b23f6e89"
+    },
+    {
+      "path": "skills/architecture-design-workflow/SKILL.md",
+      "bytes": 3993,
+      "sha256": "0e7561e959f56836e236d7bf7b176e3958f3cb362817b766bd5f0c1efdfde82c"
+    },
+    {
+      "path": "SUPPORT.md",
+      "bytes": 3299,
+      "sha256": "1af0eccb0fc26e0f4b71b01ff0bf0719b3ad4f22371f0b1f2bcb54f6806be1bb"
     },
     {
       "path": "tests/test_delivery_gates.py",
-      "bytes": 22506,
-      "sha256": "8705ca0cc946b10c74870206543d9cad6a38f8797a3a06ce824b9f7eb0c77e27"
+      "bytes": 22112,
+      "sha256": "345054c026b84087ef4d9ec97136e63a7b0053a674585aebe28dd2b336e683ef"
     },
     {
       "path": "tests/test_feedback_loop.py",
-      "bytes": 19034,
-      "sha256": "6fd809ad780e0fb922817e97e0bc2b5938a39c5e2eeb831d2f2863e7cc0a0903"
+      "bytes": 19988,
+      "sha256": "26bdbd1534be83141b78dc69822fb33c9519fbf44bd24cf6abefc8b0ec81eb51"
     },
     {
       "path": "tests/test_integration.py",
-      "bytes": 8427,
-      "sha256": "0bc30bffe1c188728cab6987145ff075ec1e1748dbd86fa39db6411c2c7f64b8"
+      "bytes": 9182,
+      "sha256": "0fa5a589e59d866ee490e31c2d161610ef995f90ebc0717b3027c483b94a9dc3"
     },
     {
       "path": "tests/test_package.py",
-      "bytes": 1372,
-      "sha256": "d3112fea3d8092b2a3dcea9ee9d536306c02d26d916df50d95332f323a7e72f0"
+      "bytes": 1346,
+      "sha256": "1f1794b077d3b4203ff2724d0d9647a2706eaf82e92e632f8150598b007ac3ae"
     },
     {
       "path": "tests/test_release.py",
-      "bytes": 7673,
-      "sha256": "df289f323842fa448e6554068b7bd62edb51c5359bae92b64c6d7ada1f4c044d"
+      "bytes": 7522,
+      "sha256": "51cd072e36a30b71206017c1ba3520353cc0cf3fdc6e6a54c2afaa15888913b2"
     }
   ],
   "excluded": [
@@ -1439,5 +1439,5 @@
     "scripts/check_external_links.py",
     "skills/architecture-design-workflow/assets/history/"
   ],
-  "total_bytes": 27068315
+  "total_bytes": 47129300
 }

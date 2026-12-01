@@ -44,6 +44,24 @@ def identity(c):
     return c.get('case_id', c.get('id'))
 
 
+def orientation_matches(requested, actual):
+    aliases = {
+        'portrait': ('竖向', 'portrait', 'vertical'),
+        'landscape': ('横向', 'landscape', 'horizontal'),
+    }
+    requested_text = str(requested).casefold()
+    actual_text = str(actual).casefold()
+    requested_group = next(
+        (group for group, terms in aliases.items() if requested_text in terms), None)
+    actual_groups = {
+        group for group, terms in aliases.items()
+        if any(term in actual_text for term in terms)
+    }
+    if requested_group and actual_groups:
+        return requested_group in actual_groups
+    return requested_text in actual_text
+
+
 def image_paths(c, base):
     values = c.get('display_images') or [i.get('source_path') for i in c.get('images', [])]
     paths = []
@@ -67,7 +85,7 @@ def select(cases, query='', ids=None, orientation=None, complete=False, limit=6)
     for c in cases:
         if c.get('status') in ('排除', 'excluded'):
             continue
-        if orientation and orientation not in str(c.get('orientation', '')):
+        if orientation and not orientation_matches(orientation, c.get('orientation', '')):
             continue
         if complete and c.get('complete_set') is not True:
             continue

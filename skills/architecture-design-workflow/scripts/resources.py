@@ -49,10 +49,8 @@ def command(config, kind, query, limit=3, mode='auto', software='all', revit=Non
             raise ValueError('Design index unavailable; do not rebuild automatically')
         if mode not in ('auto', 'lexical', 'semantic', 'hybrid'):
             raise ValueError('Unknown design search mode')
-        actual = 'baseline' if mode == 'lexical' else 'semantic' if mode == 'auto' else mode
+        actual = 'semantic' if mode == 'auto' else mode
         args = ['--query',query,'--mode',actual,'--max',str(limit),'--format','json']
-        if actual == 'baseline':
-            args = ['--mode','baseline','--max',str(limit),'--format','json','--keyword',*query.split()]
     elif kind == 'engineering':
         repo = existing(config, 'workflow_repo', directory=True)
         catalog = existing(config, 'engineering_catalog')
@@ -116,7 +114,7 @@ def run_search(config, kind, query, limit=3, mode='auto', software='all', revit=
             if result.returncode:
                 raise ValueError(result.stderr.strip() or f'Backend exited {result.returncode}')
             payload = json.loads(result.stdout)
-            return {'requested_mode':mode, 'actual_mode':'baseline' if attempt == 'lexical' else attempt,
+            return {'requested_mode':mode, 'actual_mode':attempt,
                     'fallback_reasons':failures, 'results':payload}
         except (subprocess.TimeoutExpired, ValueError) as exc:
             failures.append(str(exc))

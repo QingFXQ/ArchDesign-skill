@@ -13,63 +13,78 @@ type: [healthcare, hospital]
 site: [rural, flood-prone]
 strategy: [courtyard, water-management, climate-response]
 problem: [flood-resilience, daylight-ventilation, healthcare-access]
-quality: ★★★★
+quality: ★★★
 sources:
   - name: archdaily
     url: https://www.archdaily.com/926305/friendship-hospital-satkhira-kashef-chowdhury-urbana
     accessed: 2026-08-12
 images:
+  - { kind: photo, url: "https://images.adsttc.com/media/images/5d9f/337a/284d/d134/0800/012c/large_jpg/feature_-_30._A_miniature_landscape_of_the_Bengal_delta_copy.jpg?1570714476", credit: "Asif Salman" }
   - { kind: floor-plan, url: "https://images.adsttc.com/media/images/5d9f/2f42/284d/d134/0800/010c/medium_jpg/00._Drawing_Ground_Floor.jpg?1570713369" }
   - { kind: floor-plan, url: "https://images.adsttc.com/media/images/5d9f/2ee8/284d/d134/0800/010a/medium_jpg/00._Drawing_First_floor.jpg?1570713282" }
-  - { kind: section, url: "https://images.adsttc.com/media/images/5d9f/2f5e/284d/d1ca/5000/0055/medium_jpg/00._Drawing_sectional_3d.jpg?1570713416" }
-summary: 在飓风影响的低洼乡村，以一条集雨水渠分开住院与门诊并串联庭院，将医疗流线、排水和被动降温合并为同一空间骨架。
+  - { kind: section-perspective, url: "https://images.adsttc.com/media/images/5d9f/2f5e/284d/d1ca/5000/0055/medium_jpg/00._Drawing_sectional_3d.jpg?1570713416" }
+  - { kind: analysis, url: "https://images.adsttc.com/media/images/5d9f/2f06/284d/d1ca/5000/0054/medium_jpg/00._Drawing_3d_functions.jpg?1570713324", caption: "功能分析 © URBANA" }
+summary: 建筑师以庭院和贯穿场地的集雨水道组织这座乡村医院。公开平面展示门诊、住院、手术及服务功能的布局；水道与庭院如何影响实际排水、通风和各类流线，仍需结合运营资料与技术图纸判断。
 ---
 
 # Friendship Hospital Satkhira
 
 ## 1. 初始条件
-项目为 NGO Friendship 建设的 80 床医院，位于曾受大型气旋重创的低层、乡村景观中；ArchDaily 列示建筑面积 3,387 m²，2018 年完成（ArchDaily 项目页）。
+
+建筑师介绍，NGO Friendship 在曾受气旋影响的孟加拉国乡村建设一座 80 床医院。项目表列建筑面积 3,387 m²，年份为 2018。[建筑师项目说明](https://www.archdaily.com/926305/friendship-hospital-satkhira-kashef-chowdhury-urbana)
 
 ## 2. 核心设计问题
-在易涝、炎热且资源有限的场地中，同时提供可达的医疗服务、自然通风和雨水处理。
+
+如何结合低层医疗布局、雨水组织与热湿环境，协调门诊、住院、手术和服务空间？
 
 ## 3. 核心设计意图
-建筑师将水置于方案中心：以运河式水道分隔住院与门诊，并以庭院为病房引入采光和自然通风（ArchDaily 项目页）。
+
+设计方用水渠和庭院组织低层组团，水渠参与区分门诊与住院，并用于收集雨水。[建筑师项目说明](https://www.archdaily.com/926305/friendship-hospital-satkhira-kashef-chowdhury-urbana)
 
 ## 4. 概念 → 体量
-功能被拆为低矮砖砌翼体，围绕连续水道与庭院布置；这一拆分避免以单一封闭大体量应对潮湿气候。
+
+以分散翼体围合院落，廊道将多个组团联系起来。在平面区分院落、房间带及跨水位置，再用剖透视对照遮蔽空间。
 
 ## 5. 体量 → 总图
-水道穿过场地并形成两侧建筑的组织线。总图的精确边界、道路和入口位置，资料未提供。
+
+地面层总览图可读入口、既有池塘与水渠。先按图标明建筑组团与既有地形水体，再画雨水进入与储存的设计关系。[地面层](https://images.adsttc.com/media/images/5d9f/2f42/284d/d134/0800/010c/medium_jpg/00._Drawing_Ground_Floor.jpg?1570713369)
 
 ## 6. 总图 → 功能
-来源明确指出水道将住院区与门诊区分开；其余功能面积与房间表未提供。
+
+#35 分析图按公共、住院、受限手术及服务分区。可和地面层房间编号交叉核对功能依赖。[功能分析](https://images.adsttc.com/media/images/5d9f/2f06/284d/d1ca/5000/0054/medium_jpg/00._Drawing_3d_functions.jpg?1570713324)
 
 ## 7. 功能 → 平面
-公开首层与一层图可见由狭长廊道、庭院和分散房间组成的低层平面。各诊室、病房和后勤房间的逐间名称应以原图核读，文字资料未提供完整表格。
+
+地面层标入口、登记、等候、急诊、门诊、病房与手术室，24 号为既有池塘，25 号为蓄雨水渠。上层图标行政、会议、培训、员工宿舍和家属住宿，可用渠线、院落及楼梯叠对。Ground Floor 和 First Floor 分别对应地面层与其上一层。[地面层](https://images.adsttc.com/media/images/5d9f/2f42/284d/d134/0800/010c/medium_jpg/00._Drawing_Ground_Floor.jpg?1570713369) · [上层](https://images.adsttc.com/media/images/5d9f/2ee8/284d/d134/0800/010a/medium_jpg/00._Drawing_First_floor.jpg?1570713282)
 
 ## 8. 平面 → 剖面
-公开的剖面轴测图显示低层建筑、深檐/廊下空间和庭院式开口共同形成遮阴与通风路径；明确层高资料未提供。
+
+#33 是剖透视，可见低层房间、深廊和院落开口的相邻关系。正式剖面和尺寸用于核对净高、临水高差及风路。[剖透视](https://images.adsttc.com/media/images/5d9f/2f5e/284d/d1ca/5000/0055/medium_jpg/00._Drawing_sectional_3d.jpg?1570713416)
 
 ## 9. 平剖 → 立面与形体
-项目以当地砖材、深阴影和开口回应热湿环境；立面不是独立表皮，而是庭院—廊道通风组织的外缘（ArchDaily 项目页）。
+
+摄影和剖透视可对读砖墙、开口与有顶廊道，并将遮蔽位置对应到各院落。材料构造和实际热工性能需另查。
 
 ## 10. 人流与服务流线
-门诊与住院以水道分区，可减少两类使用者直接交叉；急诊、污物和后勤流线的细节资料未提供。
+
+以 #35 和地面层平面对位患者到达、门诊与住院边界、受限手术与服务区。急诊、洁污、补给及运行交叉点由医疗流程与专项资料核查。[地面层](https://images.adsttc.com/media/images/5d9f/2f42/284d/d134/0800/010c/medium_jpg/00._Drawing_Ground_Floor.jpg?1570713369) · [功能分析](https://images.adsttc.com/media/images/5d9f/2f06/284d/d1ca/5000/0054/medium_jpg/00._Drawing_3d_functions.jpg?1570713324)
 
 ## 11. 尺度与模数
-已公开尺度为建筑面积 3,387 m²、80 床。房间尺度、开间、层高与跨度资料未提供。
+
+3,387 m² 与 80 床分别为项目表和建筑师所列数值。各科室面积、净高及床位分配需详细图件。
 
 ## 12. 室内外关系
-庭院提供采光、通风和景观联系；水道同时收集雨水并调节小气候（ArchDaily 项目页）。
+
+水渠、院落和遮蔽廊道共同划分室内外空间。水渠集雨及庭院通风属于设计安排，排水能力、微气候和空调节省需计算或实测。
 
 ## 13. 最值得学习的设计手法
-- 将雨洪水道作为功能分区线，而非附属排水沟。
-- 用多庭院和深阴影降低对机械空调的依赖。
-- 以低技砖砌材料回应预算与在地建造条件。
+
+在两层图用同一图例叠配医疗分区、渠线与院落，再以剖透视表达廊道、遮蔽和体量位置。将排水及医疗通行分线检查。
 
 ## 14. 可以迁移到其他项目的方法
-适用于热湿、易涝的乡村医疗、校园或社区设施；迁移时应按当地降雨、卫生规范和感染控制要求重新校核分区与排水。
+
+类似项目可在概念阶段比较不同场地排水与医疗邻接方案，逐一核对跨水接口、雨天到达、急救、洁污和后勤。
 
 ## 15. 不应该机械照搬的内容
-水道分隔依赖该项目的用地、雨洪条件和运营模式；在高感染风险或严寒地区，不能直接以开放廊道替代受控医疗流线。
+
+水渠、开放廊道和庭院密度取决于当地气候、医疗功能和运行条件。按项目的水文与卫生资料复核。

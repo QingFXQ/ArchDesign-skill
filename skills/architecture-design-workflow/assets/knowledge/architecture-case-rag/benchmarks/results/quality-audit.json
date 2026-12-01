@@ -1,4 +1,9 @@
 {
+  "metadata": {
+    "status": "historical_snapshot",
+    "superseded_by": "case-quality-audit.json",
+    "description": "This 30-issue audit is retained as historical data; use the superseding case-quality-audit.json for the current audit."
+  },
   "four_star_or_higher": 55,
   "issues": [
     {

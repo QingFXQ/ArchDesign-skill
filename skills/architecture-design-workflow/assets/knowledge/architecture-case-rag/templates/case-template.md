@@ -3,31 +3,19 @@ id: type-slug                 # 唯一 ID，如 museum-kinetic-archive
 title: 项目官方/通用中文名
 architect: 设计事务所
 design_team: 其他设计团队（结构/景观/室内等，可空）
-year: 2020
+year:                         # 已验证的建成或启用年
 location: 城市, 国家/地区
-area_m2: 总建筑面积（数字，未知留空）
-site_area_m2: 用地面积（数字，未知留空）
-floors: 地上/地下层数描述
-building_height: 建筑高度（可空）
-type: [museum]                # 建筑类型标签，见 README 词表
-site: [urban-infill]          # 场地条件标签
-strategy: [courtyard]         # 空间组织策略标签
-problem: [indoor-outdoor]     # 设计问题标签
-quality: ★★★★                 # 资料完整度 1-5 星，见 README 分级规则
-sources:
-  - name: gooood
-    url: https://www.gooood.cn/xxx.htm
-    accessed: 2026-08-11
-  - name: archdaily
-    url: https://www.archdaily.com/xxx
-    accessed: 2026-08-11
-images:                        # 图面清单：类型 + 来源 URL（图片不落地则保留 URL）
-  - { kind: site-plan, url: "..." }
-  - { kind: floor-plan, url: "..." }
-  - { kind: section, url: "..." }
-  - { kind: elevation, url: "..." }
-  - { kind: analysis, url: "..." }
-  - { kind: photo, url: "..." }
+area_m2:                      # 总建筑面积，单位 m²，按来源注明口径
+site_area_m2:                 # 用地面积，单位 m²
+floors:                       # 地上与地下层数
+building_height:              # 建筑高度，未知留空
+type: []                      # 从 ontology/tags.json 现有词表选择
+site: []
+strategy: []
+problem: []
+quality: ""                   # 资料完整度，见正文注释
+sources: []                   # 每条需含 name、url、accessed；保留项目页 URL
+images: []                    # 只登记已打开核实的单张图面，每张一条
 summary: 一句话概括：这个建筑解决的核心问题 + 最值得学的操作。
 ---
 
@@ -70,7 +58,7 @@ summary: 一句话概括：这个建筑解决的核心问题 + 最值得学的�
 室内与室外空间的联系：庭院、平台、架空、玻璃、视线对景、气候缓冲等。
 
 ## 13. 最值得学习的设计手法
-3-5 条：具体、可操作、能直接借鉴的手法。
+选出能在平剖、模型或图面中试做的具体手法。
 
 ## 14. 可以迁移到其他项目的方法
 这些手法适用于什么条件（场地类型、建筑类型、气候），迁移时需要调整什么。
@@ -81,8 +69,8 @@ summary: 一句话概括：这个建筑解决的核心问题 + 最值得学的�
 ---
 
 <!-- 写作规则（写入后删除本注释）：
-1. 只写有来源支撑的内容；资料不足的章节写"资料未提供/基于照片推断"，禁止编造平面、剖面、尺寸。
-2. quality 分级：★★★★★ 总图+平面+剖面+摄影+完整分析；★★★★ 主要平面剖面齐全；★★★ 部分关键图纸；★★ 主要摄影与文字；★ 仅灵感参考。
-3. 没有图纸支撑时，禁止假装完整理解项目（如凭照片推断平面布局时必须标注"推断"）。
-4. type/site/strategy/problem 标签从 README.md 词表选择，可自由补充新词。
+1. 只写有来源支撑的事实；资料缺失或无法核实时标注“证据缺口：资料未提供/无法核实”。照片推断须标为“推断”并说明依据。
+2. sources 保留项目来源页 URL（页面无法读取也保留）；每条补齐 name、url、accessed。images 只列实际打开并核实的单张图纸或图片，每个不同图面单独一条，注明 kind 和该图面的 URL，可附图名、署名及 PDF 页码。照片、剖透视和正投影剖面按实际内容标注，项目页 URL 不代替图面 URL。没有可核实图面时留空列表，不造记录。
+3. quality 分级：★★★★★ 总图+平面+剖面+摄影+完整分析；★★★★ 主要平面、剖面与实景摄影齐全；★★★ 部分关键图纸；★★ 主要摄影与文字；★ 仅灵感参考。
+4. type/site/strategy/problem 只用 ontology/tags.json 中对应类别的现有标签；不自创标签。
 -->

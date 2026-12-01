@@ -116,6 +116,14 @@ class FeedbackRecordTests(FeedbackCase):
             outside.unlink()
         self.assertFalse((self.base / 'feedback.json').exists())
 
+    def test_list_with_missing_root_returns_empty_without_creating_root(self):
+        missing_root = self.base / 'missing-project'
+        result = cli(FEEDBACK, '--root', missing_root, 'list', cwd=self.base)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        payload = json.loads(result.stdout or result.stderr)
+        self.assertEqual(payload['feedback'], [])
+        self.assertFalse(missing_root.exists())
+
 
 class RootCauseHonestyTests(FeedbackCase):
     def test_confirmed_root_cause_cannot_skip_reproduction(self):
@@ -214,6 +222,20 @@ class SimilarIssueTests(FeedbackCase):
         linked = self.run_cli('link', '--id', second['id'], '--duplicate-of', first['id'])['feedback']
         self.assertEqual(linked['duplicate_of'], first['id'])
         self.assertIn('linked to ' + first['id'], [row['note'] for row in linked['history']])
+        history_after_first_link = linked['history']
+        persisted = self.run_cli('show', '--id', second['id'])['feedback']
+        self.assertEqual(persisted['duplicate_of'], first['id'])
+        self.assertEqual(persisted['history'], history_after_first_link)
+
+        repeated = self.run_cli('link', '--id', second['id'], '--duplicate-of', first['id'])['feedback']
+        self.assertEqual(repeated['duplicate_of'], first['id'])
+        self.assertEqual(repeated['history'], history_after_first_link)
+
+        shown = self.run_cli('show', '--id', second['id'])['feedback']
+        self.assertEqual(shown['duplicate_of'], first['id'])
+        self.assertEqual(shown['history'], history_after_first_link)
+        self.assertEqual(sum(row['note'] == 'linked to ' + first['id']
+                             for row in shown['history']), 1)
         self.run_cli('link', '--id', first['id'], '--duplicate-of', first['id'], ok=False)
 
 

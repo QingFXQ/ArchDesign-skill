@@ -27,7 +27,7 @@
 - [presentation.md](presentation.md)
 - [process/CONCEPT_WORKFLOW.md](process/CONCEPT_WORKFLOW.md)
 - [process/FEEDBACK_WORKFLOW.md](process/FEEDBACK_WORKFLOW.md)
-- [process/GATE_B_PACKAGE.md](process/GATE_B_PACKAGE.md)
+- [从方案到制图](process/SCHEME_TO_DRAWINGS.md)
 - [process/PIPELINE_WORKFLOW.md](process/PIPELINE_WORKFLOW.md)
 - [process/SCHEME_DRAWING_REVIEW.md](process/SCHEME_DRAWING_REVIEW.md)
 - [production.md](production.md)

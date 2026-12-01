@@ -51,10 +51,10 @@ body:
     id: sources
     attributes:
       label: 资料来源
-      description: 书籍、规范编号与版本、网站链接与访问日期、项目名称。一条一行。
+      description: 每条一行。规范注明编号、版本、条款与实施时间。网页注明项目名称、公开链接和访问日期。
       placeholder: |
-        GB 50016-2014（2018 年版）第 5.5.17 条
-        https://www.archdaily.com/... 访问于 2026-11-01
+        《[标准名称]》[标准编号]，[版本或发布日期]，第[条款号]条，[实施日期]，[公开链接或出版信息]
+        [项目发布页链接]，访问日期 [年-月-日]
     validations:
       required: true
 

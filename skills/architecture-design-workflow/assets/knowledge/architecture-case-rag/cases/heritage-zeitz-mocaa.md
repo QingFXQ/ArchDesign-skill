@@ -5,9 +5,9 @@ architect: Heatherwick Studio
 design_team: 资料未提供
 year: 2017
 location: 开普敦, 南非
-area_m2:
+area_m2: 9500
 site_area_m2:
-floors: 资料未提供
+floors: 项目发布列博物馆九层，外围筒仓改造形成五层展厅
 building_height:
 type: [museum, heritage-adaptive-reuse, gallery]
 site: [waterfront, industrial-heritage]
@@ -15,61 +15,77 @@ strategy: [adaptive-reuse, carved-atrium, public-interior]
 problem: [heritage-conservation, museum-program, daylighting]
 quality: ★★★
 sources:
-  - name: archdaily
+  - name: Heatherwick Studio
+    url: https://heatherwick.com/project/zeitz-mocaa/
+    accessed: 2026-12-01
+  - name: ArchDaily
     url: https://www.archdaily.com/879763/zeitz-museum-of-contemporary-art-africa-heatherwick-studio
-    accessed: 2026-08-12
+    accessed: 2026-12-01
 images:
   - { kind: floor-plan, url: "https://images.adsttc.com/media/images/59bc/1887/b22e/38ff/0100/0384/medium_jpg/776_COMMS_Plan_Ground_Floor.jpg?1505499265" }
   - { kind: floor-plan, url: "https://images.adsttc.com/media/images/59bc/187c/b22e/3813/9f00/0156/medium_jpg/776_COMMS_Plan_Basement.jpg?1505499255" }
   - { kind: elevation, url: "https://images.adsttc.com/media/images/59bc/1901/b22e/3813/9f00/015b/medium_jpg/776_COMMS_West_Elevation.jpg?1505499388" }
-summary: 将开普敦 V&A 滨水区废弃谷仓筒仓改为非洲及其侨民当代艺术博物馆，以从既有混凝土筒仓中雕刻出的中庭重新组织展览与公共空间。
+summary: 在原分级塔与混凝土筒仓群中切出中庭，保留部分筒壁并插入展厅及竖向交通。
 ---
 
 # Zeitz Museum of Contemporary Art Africa
 
 ## 1. 初始条件
-项目位于开普敦 V&A Waterfront，于 2017 年在公开开放前揭幕。任务是重新想象既有 Grain Silo Complex，建设面向非洲及其侨民当代艺术的博物馆（ArchDaily 项目页）。
+
+项目位于开普敦 V&A 滨水区，2017 年开放，展出非洲及其侨民的当代艺术。Heatherwick Studio 记载既有谷仓由分级塔与 42 个筒仓组成。[Heatherwick 项目说明](https://heatherwick.com/project/zeitz-mocaa/) · [项目发布](https://www.archdaily.com/879763/zeitz-museum-of-contemporary-art-africa-heatherwick-studio)
 
 ## 2. 核心设计问题
-如何在不抹除工业遗产身份的前提下，把原本由封闭混凝土筒仓构成的结构转化为高质量展览和公共空间。
+
+如何从重复的混凝土筒阵中得到适于大型艺术展示、公众集散与竖向交通的空间，同时保留港口工业遗存的识别？
 
 ## 3. 核心设计意图
-任务书要求提出“unique for Africa”的解决方案；ArchDaily 说明原筒仓由 42 根、高约 33 m、直径约 5.5 m 的混凝土管组成（ArchDaily 项目页/项目标签页）。
+
+Heatherwick Studio 在筒仓内部切出通高中庭，另移除部分外围筒仓以设置多层展厅。可分别分析切入原筒体和外围留出展厅的做法。[Heatherwick 项目说明](https://heatherwick.com/project/zeitz-mocaa/)
 
 ## 4. 概念 → 体量
-不增建一个覆盖旧筒仓的新盒子，而是在既有筒仓群内部切割、雕刻出中庭和展览空间，保留筒仓体量作为建筑记忆。
+
+中庭保留不同高度的弧形筒壁，局部切开后与原筒阵相接。可按切口、保留筒壁和新增占用体块三个位置读形体。
 
 ## 5. 体量 → 总图
-项目嵌入 V&A Waterfront 的工作港湾与谷仓遗产群。精确总图、城市入口和滨水步行关系资料未提供。
+
+馆址保留港口谷仓的城市位置。可从场地位置画与滨水建筑群的关系，入口、服务进出及城市通行的范围需更多图纸和现场资料。
 
 ## 6. 总图 → 功能
-项目为博物馆，服务非洲及其侨民的当代艺术；展厅、教育、餐饮、库房和管理的确切面积分配资料未提供。
+
+新馆设置展览及公共交通，设计方将外围筒仓处理与五层展厅关联。馆方各展厅的面积分配与当期用途以运营信息为准。[Heatherwick 项目说明](https://heatherwick.com/project/zeitz-mocaa/) · [项目发布](https://www.archdaily.com/879763/zeitz-museum-of-contemporary-art-africa-heatherwick-studio)
 
 ## 7. 功能 → 平面
-公开地下、首层和一层平面能够核读主要空间从既有筒仓网格中重新分配；完整房间表和垂直交通标注应以原图核读。
+
+首层图可读圆筒阵列、切入的中庭边界与旋梯。地下层显示线形保留结构、原筒阵及竖向交通位置。以柱墙和楼梯对位，再标改造范围。[首层](https://images.adsttc.com/media/images/59bc/1887/b22e/38ff/0100/0384/medium_jpg/776_COMMS_Plan_Ground_Floor.jpg?1505499265) · [地下层](https://images.adsttc.com/media/images/59bc/187c/b22e/3813/9f00/0156/medium_jpg/776_COMMS_Plan_Basement.jpg?1505499255)
 
 ## 8. 平面 → 剖面
-项目页未能可靠提取剖面图，因此不量化雕刻中庭的高度或楼板切除范围。
+
+公开资料已核首层、西立面和地下层，内部竖向切割可用设计说明绘成示意。具体切削范围、加固和临时支撑需结构剖面及施工文件。[Heatherwick 项目说明](https://heatherwick.com/project/zeitz-mocaa/)
 
 ## 9. 平剖 → 立面与形体
-公开东西南北立面说明外部工业筒仓及其开口是改造的基本框架；改造的主要新空间性集中在内部雕刻而非外部换皮。
+
+西立面可读既有谷仓上部体量与开口。设计方另描述塔楼上部的凸出玻璃界面。立面分析可注明窗、塔体与筒阵位置，内部中庭的切削另配剖面。[西立面](https://images.adsttc.com/media/images/59bc/1901/b22e/3813/9f00/015b/medium_jpg/776_COMMS_West_Elevation.jpg?1505499388) · [Heatherwick 项目说明](https://heatherwick.com/project/zeitz-mocaa/)
 
 ## 10. 人流与服务流线
-公共参观流线围绕新中庭进入展览空间；藏品、装卸、安全和办公流线资料未提供。
+
+可在首层和地下图标中庭、楼梯与图示展厅的邻接。观众路径、展品运输与安全边界需入口和运营资料。
 
 ## 11. 尺度与模数
-可确认的既有结构尺度为 42 个筒仓、每根约 33 m 高、直径约 5.5 m。博物馆总面积、层高与展厅尺寸资料未提供。
+
+Heatherwick 列博物馆面积 9,500 m²。项目发布列展览面积 6,000 m²、80 个展厅空间、博物馆共九层，五层展厅对应外围筒仓改造部分。原筒仓净高、直径与切口尺寸需技术图。[Heatherwick 项目说明](https://heatherwick.com/project/zeitz-mocaa/) · [项目发布](https://www.archdaily.com/879763/zeitz-museum-of-contemporary-art-africa-heatherwick-studio)
 
 ## 12. 室内外关系
-外部维持港口谷仓识别性，内部通过中庭形成新的公共空间；采光构造和滨水开放界面资料未提供。
+
+中庭上方用层压玻璃引入日光，玻璃图案也用于其上的可步行雕塑花园表面。可在剖面标光线、顶部玻璃和花园承重位置，具体照度与玻璃参数需专项资料。[Heatherwick 项目说明](https://heatherwick.com/project/zeitz-mocaa/)
 
 ## 13. 最值得学习的设计手法
-- 以“减法雕刻”而非覆盖式扩建激活工业遗产。
-- 将原结构重复模数转化为展览组织的约束与特色。
-- 在保留外部城市记忆的同时，把最强烈的改造放在内部公共核心。
+
+以原筒阵为底图叠画保留、切入、待核加固与新增交通。配一张从地下到采光屋面的分析剖面，定位中庭和展厅，再以施工资料核对切割与临时支撑。
 
 ## 14. 可以迁移到其他项目的方法
-适用于筒仓、仓库、厂房等大尺度工业遗产；必须先完成结构、消防、污染和展品环境控制评估。
+
+重复单元构成的工业遗产可先研究哪些单元保持完整、哪些可能合并与换层，再对比施工顺序、展品环境与人员到达。
 
 ## 15. 不应该机械照搬的内容
-内部大规模切削依赖既有筒仓的特定几何和承载体系，不能把其视觉效果套用于一般砖石或轻型工业建筑。
+
+中庭切口和新增展厅依赖本案钢筋混凝土筒阵及展陈任务。其他项目按遗存价值、结构安全、施工及展品需要选择拆留方式。

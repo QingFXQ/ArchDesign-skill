@@ -13,7 +13,7 @@
 1. 能由墙、楼板、屋顶、天花、楼梯、栏杆、幕墙等系统族表达时，优先用系统族。
 2. 需要在多个项目反复放置、独立编号、独立统计的离散对象，优先做或加载 Loadable Family。
 3. 需要在同一项目内一次性完成、且无法由系统族或可载入族合理表达时，才用 In-Place。
-4. 体量推敲、自由曲面或日照/面积早期研究可用 Mass；定型后应转为可施工的系统构件。
+4. 体量推敲、自由曲面或日照/面积早期研究可用 Mass；若交付需要系统构件、构造或工程信息，再按交付范围转为相应构件。
 5. 选择依据是“后续变化如何发生”，不是“现在画哪个最快”。
 6. 将一件可随墙移动的门做成原位实体，会丢失门的宿主、洞口和门表语义。
 7. 将一段重复使用的特殊栏杆做成原位实体，会把未来修改锁死在单个项目。
@@ -33,21 +33,21 @@
 - 墙类型承担层次、材料、厚度、功能层与切割表达；这些是后续出图和统计的基础。
 - 用墙的 Edit Profile 解决局部斜顶收口、洞口轮廓或不规则顶部，仍保留墙身份。
 - 异形墙在满足“沿路径连续、主体仍是墙”的条件下，可先用墙加轮廓或附着关系。
-- 门窗应以受墙宿主的 Door/Window Loadable Family 放入墙，而非在墙上画实体框。[S1][S2]
+- 常规墙洞口门窗使用与墙宿主行为相符的门窗族；幕墙门应使用幕墙门板族。若需要将构件放在任意面上，应按所需类别、切洞与明细行为选择和验证面宿主族，不能把所有门窗都视为墙宿主。[S1][S2][S9][S13]
 - 大面积玻璃立面若存在格栅、竖梃、嵌板和门，应开始于 Curtain Wall，而不是若干玻璃墙。
 - 墙面装饰线脚优先用 Wall Sweep/Reveal 或受墙族；重复的立面构件可用可载入族。
-- 只有墙体既不遵循连续路径、又无法用分段墙/幕墙/叠层墙表达时，才评估 In-Place。
-- In-Place 墙状实体仍不等于 Wall：不能替代墙的房间边界、插入件和系统级编辑。
+- 对无法由常规墙工具合理表达的独特墙形，可评估原位墙；确认类别和项目所需行为后再选用。[S10]
+- 原位墙属于 Wall 类别，并可参与某些墙功能，如可见性/图形、明细表和房间边界；但其独特几何仍不同于常规墙工具，插入件及其他编辑需求应按任务验证。[S10]
 
 ## 楼板：边界与标高优先于三维雕塑
 
 - 常规板、阳台板、屋面板、台阶平台和洞口，先用 Floor 的边界草图与类型层次。
 - 板洞应是楼板洞口或草图内环，而不是用白色实体遮住。
 - 板面高差先判断能否通过不同楼板、坡度箭头、形状编辑或局部构件表达。
-- 楼板的标高约束、厚度与材料应由类型承担；局部抬高通常由实例偏移承担。
+- 楼板的 Level 与 Height Offset from Level 是实例属性；复合构造、层材质和默认/名义厚度通常由类型属性控制。形状编辑和可变层等情况下，实例厚度可能另有行为，应按具体楼板检查。[S11][S12]
 - 需要反复出现的预制台阶、看台单元或设备基础可做 Loadable Family。
 - 不规则但只在本项目出现的景观平台，在完成方案稳定前可用 In-Place；要标注厚度、材质和边界。
-- 若它承担楼层面积、结构板或房间上边界，不能用 Generic Model 取代 Floor。
+- 若它需要计入楼板类别相关的面积、结构或房间边界工作流，应使用并验证相应的 Floor 构件与属性；不要仅凭几何外观判断通用模型可代替楼板。
 
 ## 屋顶：让屋顶承担坡度和附着
 
@@ -108,7 +108,7 @@
 
 - Mass 适合体量、面积、日照、自由曲面和方案比选。
 - 用 Mass 的参数控制总体宽高和退台，适合快速比较方案。
-- 一旦进入图纸表达，应把关键外皮转换/替换为墙、楼板、屋顶或幕墙。
+- 若图纸或协同要求墙、楼板、屋顶或幕墙的系统行为，应据此转换/替换相应外皮；概念或表现模型可按交付目标决定是否保留 Mass。
 - Mass 面生成的系统构件仍需检查接缝、层次、附着与平剖表现。
 - 不能因为 Mass 出透视图快，就跳过可出图构件的重建。
 
@@ -117,13 +117,13 @@
 - 系统构件让平立剖、房间、明细表和修改保持一致。
 - 可载入族将可复用的几何、类型和数据打包，降低后续复制误差。
 - 参数化可把“改十处”变为“改一个类型”，前提是参数骨架经过测试。
-- In-Place 让真正例外的形体不必被不自然地塞进模板。
+- In-Place 可用于确有独特几何或项目关系需求的对象；复用需求和交付要求应纳入选择。
 - Mass 让早期方案探索不被施工构件的细节绑住。
 
 ## 风险与坑
 
 - 过早 In-Place 会产生难以检索、难以迁移、难以替换的项目专属负债。
-- 用 Generic Model 模拟建筑系统会导致统计、过滤、可见性和连接关系失真。
+- 用通用模型表示本应参与特定类别、系统或统计工作流的对象时，需检查其类别、参数、可见性和连接行为是否满足项目要求。
 - 复杂族中过深的嵌套、过多阵列和未约束几何容易造成加载慢或错误。
 - 不同版本/模板的默认族内容不保证齐全；先确认版本、单位与库路径。[S8]
 - 从 Mass 直接生成后的构件常需清理连接、材质和表达，不能视为交付完成。
@@ -136,20 +136,25 @@
 
 ## 课程作业建议
 
-- 第一天先建立标高、轴网、墙、楼板和屋顶，保证模型能切出正确平剖。
-- 门窗家具先用轻量库族；只改真正会重复的三五个关键类型。
+- 按作业的图纸与分析要求优先建立必要的基准和建筑构件，使关键平、立、剖能及时检查。
+- 门窗和家具可先使用经核对的轻量族；优先修改影响方案、出图或复用的类型。
 - 幕墙先完成一面典型立面，再复制类型和网格规则到其他立面。
 - 楼梯与栏杆尽早放入，因为它们牵连标高、开洞、平面和剖面。
-- 只允许 1—3 个明确命名的 In-Place 特殊对象，并在交付前逐个核查。
+- 对原位对象按项目需要控制数量、命名并复核；不设跨项目通用的固定数量上限。
 - 最后用一张三维剖切和门窗表检查：每个重要对象是否仍属于正确类别。
 
 ## 来源
 
-- [S1 Autodesk Help：Family Editor Tools](https://help.autodesk.com/view/RVT/2026/ENU?guid=GUID-253B2300-35C2-4024-AB70-43E576CEA49C)
-- [S2 Autodesk Help：Creating Loadable Families](https://help.autodesk.com/view/RVT/2026/ENU?guid=GUID-81A12807-A549-4722-BD14-FEE16DAA747E)
-- [S3 Autodesk Help：Workflow: Loadable Families](https://help.autodesk.com/view/RVT/2026/ENU?guid=GUID-73E197AA-AA57-49B9-8CE5-1056C7BF8B7E)
-- [S4 Autodesk Help：Plan a Loadable Family](https://help.autodesk.com/view/RVT/2026/ENU?guid=GUID-AB5F6B3C-663F-4E0C-941E-E661A2914CDA)
-- [S5 Autodesk Help：About Family Categories](https://help.autodesk.com/view/RVT/2026/ENU?guid=GUID-4CDCDFB3-3EF6-4688-BB5A-F51185E15F63)
-- [S6 Autodesk Help：Create Family Parameters](https://help.autodesk.com/view/RVT/2026/ENU?guid=GUID-921F7A15-D191-4F75-8243-4989C482E253)
-- [S7 Autodesk Help：Create a Profile Family](https://help.autodesk.com/view/RVT/2024/ENU/?guid=GUID-0814CCA3-8FE4-48E2-9A21-33BB9DAAEAD2)
-- [S8 Autodesk Help：Load Families](https://help.autodesk.com/view/RVT/2025/ENU/?guid=GUID-2A6C26DE-63D7-48E8-A986-CAB6C362049A)
+- [S1 Autodesk Help：Family Editor Tools](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Customize/files/GUID-253B2300-35C2-4024-AB70-43E576CEA49C.htm)
+- [S2 Autodesk Help：Creating Loadable Families](https://help.autodesk.com/cloudhelp/2026/ENU/RevitLT-Customize/files/GUID-81A12807-A549-4722-BD14-FEE16DAA747E.htm)
+- [S3 Autodesk Help：Workflow: Loadable Families](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Customize/files/GUID-73E197AA-AA57-49B9-8CE5-1056C7BF8B7E.htm)
+- [S4 Autodesk Help：Plan a Loadable Family](https://help.autodesk.com/cloudhelp/2020/ENU/RevitLT-Customize/files/GUID-AB5F6B3C-663F-4E0C-941E-E661A2914CDA.htm)
+- [S5 Autodesk Help：About Family Categories](https://help.autodesk.com/cloudhelp/2024/ENU/Revit-Customize/files/GUID-4CDCDFB3-3EF6-4688-BB5A-F51185E15F63.htm)
+- [S6 Autodesk Help：Create Family Parameters](https://help.autodesk.com/cloudhelp/2025/ENU/Revit-Customize/files/GUID-921F7A15-D191-4F75-8243-4989C482E253.htm)
+- [S7 Autodesk Help：Create a Profile Family](https://help.autodesk.com/cloudhelp/2023/ENU/Revit-Customize/files/GUID-0814CCA3-8FE4-48E2-9A21-33BB9DAAEAD2.htm)
+- [S8 Autodesk Help：Load Families](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Model/files/GUID-2A6C26DE-63D7-48E8-A986-CAB6C362049A.htm)
+- [S9 Autodesk Help：About Family Templates](https://help.autodesk.com/cloudhelp/2026/ENU/RevitLT-Customize/files/GUID-E36987A9-A68F-4121-A391-907306BAA60A.htm)
+- [S10 Autodesk Help：In-Place Walls](https://help.autodesk.com/cloudhelp/2026/ENU/RevitLT-ArchDes/files/GUID-76C3DD1C-AF0F-4132-84F0-04B989B5A6F2.htm)
+- [S11 Autodesk Help：Floor Instance Properties](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-ArchDesign/files/GUID-5220FA75-4761-4277-9FE0-6E9370D5AC4B.htm)
+- [S12 Autodesk Help：Floor Type Properties](https://help.autodesk.com/cloudhelp/2024/ENU/Revit-ArchDesign/files/GUID-AE45EE40-0B20-4638-A122-26A3E023CC27.htm)
+- [S13 Autodesk Help：Add a Door to a Curtain Wall](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-ArchDesign/files/GUID-4B806EBE-2B46-4889-BC12-77FA23BFBA88.htm)

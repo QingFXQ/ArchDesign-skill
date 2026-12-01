@@ -1,8 +1,8 @@
 # Local execution traces and one-off task artifacts
 tasks/
 
-# Upstream Revit MCP source is a separately cloned repository. Its pinned
-# revision and integration instructions are recorded in tools/revit-mcp/.
+# Upstream Revit MCP source is cloned separately. Maintainers keep
+# its pinned version and integration notes under assets/history/tools/revit-mcp/.
 tools/revit-mcp/repo/
 
 # Editor and operating-system files

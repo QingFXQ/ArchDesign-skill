@@ -18,7 +18,13 @@ sources:
   - name: gooood
     url: https://www.gooood.cn/taichung-art-museum-by-sanaa.htm
     accessed: 2026-08-12
-images: []
+images:
+  - kind: photo
+    url: https://oss.gooood.cn/uploads/2025/12/038-a-call-of-all-beings-see-you-tomorrow-same-time-same-place-by-taichung-art-museum-960x1439.jpg
+    caption: "从庭院及通廊中观看建筑外观，Exterior view from the courtyard and passage © Iwan Baan"
+  - kind: photo
+    url: https://oss.gooood.cn/uploads/2025/12/019-a-call-of-all-beings-see-you-tomorrow-same-time-same-place-by-taichung-art-museum-960x640.jpg
+    caption: "Michael Lin的装置视图，Installation view of Michael Lin © Chen Wan Ning"
 summary: 以八个连通的透明体量，把都会美术馆和市立图书馆置入中央公园，形成可渗透的文化复合体。
 ---
 

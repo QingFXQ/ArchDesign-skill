@@ -5,6 +5,9 @@ from __future__ import annotations
 
 import importlib.util
 import json
+from contextlib import redirect_stdout
+from io import StringIO
+from unittest.mock import patch
 from pathlib import Path
 import sys
 import tempfile
@@ -277,6 +280,18 @@ class SearchCasesTests(unittest.TestCase):
         self.assertEqual(results[0]["id"], "tag-one")
         self.assertEqual(results[0]["evidence_sections"], ["circulation"])
 
+    def test_quality_mode_preserves_results_after_rank_twenty(self):
+        candidates = [{"id": str(i)} for i in range(25)]
+        sink = StringIO()
+        with patch.object(search_cases, "semantic_search", return_value=candidates) as search:
+            with patch.object(search_cases, "load_semantic_index", return_value={}):
+                with patch.object(search_cases, "rerank_with_fallback", return_value=(candidates[:20][::-1], None)) as rerank:
+                    with redirect_stdout(sink):
+                        self.assertEqual(search_cases.main(["--query", "场地高差", "--quality-mode", "--max", "25", "--format", "json"]), 0)
+        self.assertEqual(search.call_args.kwargs["maximum"], 25)
+        self.assertEqual(rerank.call_args.args[1], candidates[:20])
+        self.assertEqual(json.loads(sink.getvalue()), candidates[:20][::-1] + candidates[20:])
+
     def test_query_and_problem_are_rejected_as_ambiguous_modes(self):
         """语义 query 不得静默忽略用户给出的 baseline problem 过滤。"""
         self.assertEqual(
@@ -289,7 +304,7 @@ class SearchCasesTests(unittest.TestCase):
         self.assertEqual(search_cases.main(["--query", ""]), 1)
 
     def test_rag_transfer_card_includes_index_evidence_and_source(self):
-        """概念至方案 交接必须可复现检索版本并追溯到案例来源。"""
+        """概念至方案交接卡记录检索版本，并保留案例证据和来源。"""
         card = search_cases.rag_transfer_cards(
             [{
                 "id": "case-a", "title": "案例 A", "path": "cases/a.md", "quality": "★★★★",
@@ -395,6 +410,35 @@ class SemanticIndexTests(unittest.TestCase):
             path.write_text("## 2. 核心设计问题\n以庭院组织自然采光与相邻公共空间。\n", encoding="utf-8")
             self.assertNotEqual(first, semantic_index.corpus_fingerprint([record], root))
 
+    def test_title_change_stales_both_fingerprint_formats(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "a.md"
+            path.write_text("## 2. 核心设计问题\n用坡道联系高处入口与场地低处的公共空间。\n", encoding="utf-8")
+            record = {"id": "a", "path": "a.md", "title": "坡道案例"}
+            sections = semantic_index.build_semantic_records([record], root, embedder=lambda texts, model: [[1.0] for _ in texts])
+            index = root / "semantic.json"
+            semantic_index.write_semantic_index(sections, index)
+            payload = semantic_index.load_semantic_index(index)
+            renamed = {**record, "title": "庭院案例"}
+            self.assertEqual(semantic_index.corpus_fingerprint([renamed], root), payload["corpus_sha256"])
+            for legacy in (False, True):
+                with self.subTest(legacy=legacy):
+                    if legacy:
+                        payload.pop("embedding_inputs_sha256")
+                    self.assertTrue(semantic_index.semantic_index_matches(payload, [record], root))
+                    self.assertFalse(semantic_index.semantic_index_matches(payload, [renamed], root))
+
+    def test_embedding_api_rejects_invalid_vectors(self):
+        from io import BytesIO
+
+        for payload in ([], {"embeddings": []}, {"embeddings": [[1.0], [2.0, 3.0]]},
+                        {"embeddings": [[1e309], [2.0]]}, {"embeddings": [[True], [2.0]]}):
+            stream = BytesIO(json.dumps(payload).encode("utf-8"))
+            with self.subTest(payload=payload), patch.object(semantic_index, "_open_url", return_value=stream):
+                with self.assertRaises(semantic_index.SemanticIndexError):
+                    semantic_index.embed_texts(["a", "b"])
+
     def test_aggregate_sections_uses_best_evidence_per_case(self):
         """一个案例的关键章节应决定其案例级分数和证据章节。"""
         results = semantic_index.aggregate_case_sections(
@@ -427,11 +471,32 @@ class IngestionValidationTests(unittest.TestCase):
 
 
 class CaseQualityAuditTests(unittest.TestCase):
+    def test_validator_checks_title_and_number_sequence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "case.md"
+            source = case_markdown(case_id="a", title="案例", year=2025, quality="★★★",
+                                   problem="indoor-outdoor", problem_body="门厅联系室内外。")
+            source += "\n".join(f"\n## {number}. 标题\n正文。" for number in range(4, 16))
+            variants = (
+                source.replace("## 2. ", "## 1. ", 1),
+                source.replace("## 2. 核心设计问题", "## 2.", 1),
+                source.replace("## 2. 核心设计问题", "## 3. 核心设计问题", 1).replace("## 3. 核心设计意图", "## 2. 核心设计意图", 1),
+                source.replace("## 1. ", "## 1、", 1),
+            )
+            for index, text in enumerate(variants):
+                with self.subTest(index=index):
+                    path.write_text(text, encoding="utf-8")
+                    errors = validate_case.validate_case(path, validate_case.load_ontology())
+                    if index < 3:
+                        self.assertTrue(any("1—15" in error for error in errors), errors)
+                    else:
+                        self.assertFalse(errors)
+
     def test_four_star_case_without_section_is_flagged(self):
         """四星案例缺少所声称的关键图面时必须进入数据修复队列。"""
         report = audit_case_quality.audit([
-            {"id": "weak-four", "quality": "★★★★", "path": "cases/weak.md", "images": [{"kind": "floor-plan"}]},
-            {"id": "strong-four", "quality": "★★★★", "path": "cases/strong.md", "images": [{"kind": "floor-plan"}, {"kind": "section"}, {"kind": "photo"}]},
+            {"id": "weak-four", "quality": "★★★★", "path": "cases/weak.md", "images": [{"kind": "floor-plan", "url": "https://example.com/floor-plan"}]},
+            {"id": "strong-four", "quality": "★★★★", "path": "cases/strong.md", "images": [{"kind": "floor-plan", "url": "https://example.com/floor-plan"}, {"kind": "section", "url": "https://example.com/section"}, {"kind": "photo", "url": "https://example.com/photo"}]},
         ])
         self.assertEqual(report["four_star_or_higher"], 2)
         self.assertEqual(report["issues"][0]["missing"], ["section", "photo"])
@@ -440,7 +505,7 @@ class CaseQualityAuditTests(unittest.TestCase):
         """五星证据门槛必须高于四星，避免把宣传图案例当作完整图纸案例。"""
         report = audit_case_quality.audit([
             {"id": "weak-five", "quality": "★★★★★", "path": "cases/weak.md", "images": [
-                {"kind": "site-plan"}, {"kind": "floor-plan"}, {"kind": "section"},
+                {"kind": "site-plan", "url": "https://example.com/site-plan"}, {"kind": "floor-plan", "url": "https://example.com/floor-plan"}, {"kind": "section", "url": "https://example.com/section"},
             ]},
         ])
         self.assertEqual(report["issues"][0]["missing"], ["photo"])
@@ -451,13 +516,15 @@ class RerankTests(unittest.TestCase):
         """一条 query 的 quality rerank 不能退化成每个候选一次本地模型调用。"""
         original_urlopen = rerank_cases.urlopen
         calls = []
+        evidence = {'matched_problem': '相关问题', 'transferable_method': '可对读的平剖', 'limitations': '适用条件'}
 
         class Response:
             def __enter__(self): return self
             def __exit__(self, *_): return None
             def read(self):
-                return ('{"response":"[{\\\"case_id\\\":\\\"a\\\",\\\"relevance\\\":91},'
-                        '{\\\"case_id\\\":\\\"b\\\",\\\"relevance\\\":40}]"}').encode("utf-8")
+                response = [{"case_id": "a", "relevance": 91, **evidence},
+                            {"case_id": "b", "relevance": 40, **evidence}]
+                return json.dumps({"response": json.dumps(response)}).encode("utf-8")
 
         rerank_cases.urlopen = lambda request, **_kwargs: (calls.append(request) or Response())
         try:
@@ -481,7 +548,7 @@ class RerankTests(unittest.TestCase):
     def test_batch_reranker_accepts_model_cases_wrapper(self):
         """本地 qwen 有时把数组包装成 cases 对象，不能因此丢弃所有 quality 结果。"""
         parsed = rerank_cases._parse_judgements(
-            '{"cases":[{"case_id":"a","relevance":88}]}',
+            '{"cases": [{"case_id": "a", "relevance": 88, "matched_problem": "相关问题", "transferable_method": "可对读的平剖", "limitations": "适用条件"}]}',
             [{"case_id": "a"}],
         )
         self.assertEqual(parsed["a"]["relevance"], 88)
@@ -489,7 +556,7 @@ class RerankTests(unittest.TestCase):
     def test_batch_reranker_accepts_qwen_case_keyed_wrapper(self):
         """真实 qwen3.5 有时以 case_id 为 JSON key 包裹其单项判断。"""
         parsed = rerank_cases._parse_judgements(
-            '{"a":[{"relevance":88}]}',
+            '{"a": [{"relevance": 88, "matched_problem": "相关问题", "transferable_method": "可对读的平剖", "limitations": "适用条件"}]}',
             [{"case_id": "a"}],
         )
         self.assertEqual(parsed["a"]["relevance"], 88)
@@ -498,9 +565,24 @@ class RerankTests(unittest.TestCase):
         """一次性 rerank 若遗漏候选，必须整体回退 fast，不能混用半份排序。"""
         with self.assertRaises(ValueError):
             rerank_cases._parse_judgements(
-                '{"case_id":"a","relevance":76}',
+                '{"case_id": "a", "relevance": 76, "matched_problem": "相关问题", "transferable_method": "可对读的平剖", "limitations": "适用条件"}',
                 [{"case_id": "a"}, {"case_id": "b"}],
             )
+
+    def test_malformed_rerank_envelopes_fall_back(self):
+        from io import BytesIO
+
+        candidates = [{"case_id": "a", "score": 0.9}]
+        complete = {"case_id": "a", "relevance": 80, "matched_problem": "问题",
+                    "transferable_method": "手法", "limitations": "限制"}
+        payloads = ([], {"response": json.dumps([complete, complete])},
+                    {"response": json.dumps([{**complete, "limitations": None}])})
+        for payload in payloads:
+            stream = BytesIO(json.dumps(payload).encode("utf-8"))
+            with self.subTest(payload=payload), patch.object(rerank_cases, "urlopen", return_value=stream):
+                results, message = search_cases.rerank_with_fallback("剖面", candidates)
+                self.assertEqual(results, candidates)
+                self.assertIsNotNone(message)
 
     def test_quality_rerank_falls_back_to_fast_results(self):
         """本地 LLM 离线时 quality mode 仍必须返回确定性的快速检索结果。"""
@@ -533,7 +615,10 @@ class RerankTests(unittest.TestCase):
         class Response:
             def __enter__(self): return self
             def __exit__(self, *_): return None
-            def read(self): return b'{"response":"[{\\\"case_id\\\":\\\"a\\\",\\\"relevance\\\":80}]"}'
+            def read(self):
+                response = [{"case_id": "a", "relevance": 80, "matched_problem": "问题",
+                             "transferable_method": "手法", "limitations": "限制"}]
+                return json.dumps({"response": json.dumps(response)}).encode("utf-8")
 
         rerank_cases.urlopen = lambda *_args, **_kwargs: Response()
         try:

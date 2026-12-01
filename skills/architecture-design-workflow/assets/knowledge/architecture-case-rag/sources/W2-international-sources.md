@@ -67,7 +67,7 @@
 | university-nus-sde4 | NUS School of Design & Environment / Serie Architects + Multiply Architects + Surbana Jurong | 大学校园 | ★★★ | https://www.archdaily.com/912021/nus-school-of-design-and-environment-serie-architects-plus-multiply-architects-plus-surbana-jurong |
 | university-kroon-hall | Kroon Hall Yale University / Hopkins Architects + Centerbrook Architects and Planners | 大学校园 | ★★★ | https://www.archdaily.com/97216/kroon-hall-yale-university-centerbrook-architects-and-planners-and-hopkins-architects |
 | highrise-torre-reforma | Torre Reforma / LBR&A | 高层办公 | ★★★★ | https://www.archdaily.com/792721/torre-reforma-lbr-plus-a |
-| social-housing-8-house | 8 House / BIG | 社会住宅/混合用途 | ★★★★ | https://www.archdaily.com/83307/8-house-big |
+| social-housing-8-house | 8 House / BIG | 混合用途住宅（沿用历史 ID） | ★★★★（历史批次评级） | https://www.archdaily.com/83307/8-house-big |
 | heritage-zeitz-mocaa | Zeitz Museum of Contemporary Art Africa / Heatherwick Studio | 工业遗产改造 | ★★★ | https://www.archdaily.com/879763/zeitz-museum-of-contemporary-art-africa-heatherwick-studio |
 | pavilion-serpentine-2017 | Serpentine Pavilion 2017 / Kéré Architecture | 临时展亭 | ★★ | https://www.archdaily.com/874091/diebedo-francis-kere-serpentine-pavilion-opens-london-will-come-alive-when-it-rains |
 | hotel-oasia-downtown | Oasia Hotel Downtown / WOHA | 酒店/高层 | ★★★★ | https://www.archdaily.com/800878/oasia-hotel-downtown-woha |

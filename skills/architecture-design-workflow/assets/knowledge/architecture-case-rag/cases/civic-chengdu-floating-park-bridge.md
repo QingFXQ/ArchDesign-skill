@@ -18,71 +18,72 @@ sources:
   - name: gooood
     url: https://www.gooood.cn/en/chengdu-floating-park-bridge-by-china-southwest-architectural-design-and-research-institute-corp-ltd.htm
     accessed: 2026-08-12
-images: []
-summary: 以九个可种树的“荷叶”桥盘和多孔桥面跨越120米锦江，将498米人行桥从交通构件转化为连接两岸绿带的浮动公园。
+images:
+  - { kind: analysis, url: "https://oss.gooood.cn/uploads/2024/12/%E6%96%B9%E6%A1%88%E7%94%9F%E6%88%90%EF%BC%88%E4%B8%AD%E5%9B%BD%E5%BB%BA%E7%AD%91%E8%A5%BF%E5%8D%97%E8%AE%BE%E8%AE%A1%E7%A0%94%E7%A9%B6%E9%99%A2%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%EF%BC%89-chengdu-floating-park-bridge-960x3069.jpg", caption: "方案生成 / 中国建筑西南设计研究院" }
+  - { kind: analysis, url: "https://oss.gooood.cn/uploads/2024/12/%E4%B9%9D%E4%B8%AA%E5%9C%BA%E6%99%AF%E5%8D%95%E5%85%83%EF%BC%88%E4%B8%AD%E5%9B%BD%E5%BB%BA%E7%AD%91%E8%A5%BF%E5%8D%97%E8%AE%BE%E8%AE%A1%E7%A0%94%E7%A9%B6%E9%99%A2%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%EF%BC%89-chengdu-floating-park-bridge-960x644.jpg", caption: "九个设计场景 / 中国建筑西南设计研究院" }
+  - { kind: photo, caption: "漂浮公园鸟瞰 / Aerial view of the floating park", url: "https://oss.gooood.cn/uploads/2024/12/1%E6%BC%82%E6%B5%AE%E5%85%AC%E5%9B%AD%EF%BC%88%E6%B2%B3%E7%8B%B8%E6%99%AF%E8%A7%82%E6%91%84%E5%BD%B1%EF%BC%89-chengdu-floating-park-bridge-960x1176.jpg", source_page: "https://www.gooood.cn/en/chengdu-floating-park-bridge-by-china-southwest-architectural-design-and-research-institute-corp-ltd.htm", credit: "河狸景观摄影" }
+  - { kind: photo, caption: "漂浮公园总览 / Overview of the park", url: "https://oss.gooood.cn/uploads/2024/12/2%E6%BC%82%E6%B5%AE%E5%85%AC%E5%9B%AD%EF%BC%88%E6%B2%B3%E7%8B%B8%E6%99%AF%E8%A7%82%E6%91%84%E5%BD%B1%EF%BC%89-chengdu-floating-park-bridge-960x640.jpg", source_page: "https://www.gooood.cn/en/chengdu-floating-park-bridge-by-china-southwest-architectural-design-and-research-institute-corp-ltd.htm", credit: "河狸景观摄影" }
+summary: 成都交子人行桥以九个桥盘、桥面开孔和三种步道标高连接锦江两岸绿带，可对读跨河通行、桥上停留与桥头接驳。
 ---
 
 # 成都交子人行桥（Chengdu Floating Park Bridge）
 
 ## 1. 初始条件
 
-项目位于成都交子公园金融商务区，跨越锦江并连接被河流切开的东西向绿带。用地面积 12,000㎡；设计时间为2021年5月至2022年6月，建设时间为2022年9月至2024年5月。
+项目位于成都交子公园金融商务区。中建西南院项目表列用地 12,000 m²，2021 年 5 月至 2022 年 6 月设计，2022 年 9 月至 2024 年 5 月建设。[中建西南院项目说明](https://www.gooood.cn/en/chengdu-floating-park-bridge-by-china-southwest-architectural-design-and-research-institute-corp-ltd.htm)
 
 ## 2. 核心设计问题
 
-约150米宽绿带被120米宽河道切断。桥面若过窄，无法维持连续绿轴；若过宽，又会遮蔽河道并形成大面积阴影。
+东西向城市绿带被锦江分隔。设计要同时处理跨河步行、两岸接驳与桥上的绿化和停留。
 
 ## 3. 核心设计意图
 
-设计反复追问桥应是“桥”还是“公园”，希望恢复桥作为交通、生活和地方风景载体的意义，而不止把基础设施当作工程与造型的结合（gooood 项目页）。
+中建西南院以“荷叶”组织大小不同的圆盘，把桥上公共空间接入两岸绿带。盘间留出空隙，引入朝向河面与桥下的光线和视线。[中建西南院项目说明](https://www.gooood.cn/en/chengdu-floating-park-bridge-by-china-southwest-architectural-design-and-research-institute-corp-ltd.htm)
 
 ## 4. 概念 → 体量
 
-桥由九个大小不同、同构而异质的圆盘组成，取意“荷叶”。圆盘悬挑提供足够桥面宽度，盘间孔洞允许阳光、风、雨和视线穿过。
+生成图先画整体跨河面，再示意开孔，最后以错列桥盘保留通行和种植空间。三步可在同一底图比较覆盖面、孔洞和种植位置。[方案生成图](https://oss.gooood.cn/uploads/2024/12/%E6%96%B9%E6%A1%88%E7%94%9F%E6%88%90%EF%BC%88%E4%B8%AD%E5%9B%BD%E5%BB%BA%E7%AD%91%E8%A5%BF%E5%8D%97%E8%AE%BE%E8%AE%A1%E7%A0%94%E7%A9%B6%E9%99%A2%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%EF%BC%89-chengdu-floating-park-bridge-960x3069.jpg)
 
 ## 5. 体量 → 总图
 
-总长498米的系统包含跨两岸市政道路的引桥、跨120米河道的主桥和既有南北滨河绿地。桥将两岸绿带与桥上乔木连续连接。
+上层跨越河道和两岸市政道路，中层衔接市政道路，下层接堤岸绿道。总图可分别画跨河主线、引桥和与之交叠的南北向绿道，并标出坡道、楼梯和电梯所在的接驳位置。[中建西南院项目说明](https://www.gooood.cn/en/chengdu-floating-park-bridge-by-china-southwest-architectural-design-and-research-institute-corp-ltd.htm)
 
 ## 6. 总图 → 功能
 
-桥兼具步行通行、滨河停留、观景和桥面公园功能；中段形成环形镂空观景处。桥上具体服务设施资料未提供。
+场景图标出上桥坡道、交子剧场、凌空看台、桥上书店等九项设计。可按通行、观看和停留标注其空间关系，开放时段与具体业态需运营资料。[九个场景单元](https://oss.gooood.cn/uploads/2024/12/%E4%B9%9D%E4%B8%AA%E5%9C%BA%E6%99%AF%E5%8D%95%E5%85%83%EF%BC%88%E4%B8%AD%E5%9B%BD%E5%BB%BA%E7%AD%91%E8%A5%BF%E5%8D%97%E8%AE%BE%E8%AE%A1%E7%A0%94%E7%A9%B6%E9%99%A2%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%EF%BC%89-chengdu-floating-park-bridge-960x644.jpg)
 
 ## 7. 功能 → 平面
 
-来源未提供完整可标注的平面图。九个桥盘面积从300㎡至1,600㎡，其具体路径宽度和功能分区需以施工图复核。
+平面分析先标过桥的连续线路，再叠画桥盘、悬挑边缘、种植带和孔洞。可检查停留空间与通行的邻接，净宽与护栏位置需有尺寸的图纸。[方案生成图](https://oss.gooood.cn/uploads/2024/12/%E6%96%B9%E6%A1%88%E7%94%9F%E6%88%90%EF%BC%88%E4%B8%AD%E5%9B%BD%E5%BB%BA%E7%AD%91%E8%A5%BF%E5%8D%97%E8%AE%BE%E8%AE%A1%E7%A0%94%E7%A9%B6%E9%99%A2%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%EF%BC%89-chengdu-floating-park-bridge-960x3069.jpg) · [九个场景单元](https://oss.gooood.cn/uploads/2024/12/%E4%B9%9D%E4%B8%AA%E5%9C%BA%E6%99%AF%E5%8D%95%E5%85%83%EF%BC%88%E4%B8%AD%E5%9B%BD%E5%BB%BA%E7%AD%91%E8%A5%BF%E5%8D%97%E8%AE%BE%E8%AE%A1%E7%A0%94%E7%A9%B6%E9%99%A2%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%EF%BC%89-chengdu-floating-park-bridge-960x644.jpg)
 
 ## 8. 平面 → 剖面
 
-多孔桥面以孔洞把阳光引向水面，中央桥段被掏空成环形；完整剖面及桥面标高资料未提供。
+配画两张分析剖面。桥面横剖穿过通行带、停留桥盘和一处开孔。桥头剖面穿过引桥、道路和堤岸绿道，标出三处接入标高及坡道、楼梯和电梯。结构跨径与桥下净空需相应图纸。
 
 ## 9. 平剖 → 立面与形体
 
-结构取意荷梗。桥面采用 ER 彩色陶粒以提升铺装整体性，并应对钢结构热胀冷缩导致的开裂问题；具体节点和结构截面资料未提供。
+滨河视角可观察悬挑边缘、盘间空隙与桥上绿化。把方案生成图的桥面轮廓投到纵向视图，可比较跨河段和引桥段。设计方说明桥面采用 ER 彩色煅烧陶粒铺装，以应对钢结构热胀冷缩。实际抗裂表现需节点与维护资料。[方案生成图](https://oss.gooood.cn/uploads/2024/12/%E6%96%B9%E6%A1%88%E7%94%9F%E6%88%90%EF%BC%88%E4%B8%AD%E5%9B%BD%E5%BB%BA%E7%AD%91%E8%A5%BF%E5%8D%97%E8%AE%BE%E8%AE%A1%E7%A0%94%E7%A9%B6%E9%99%A2%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%EF%BC%89-chengdu-floating-park-bridge-960x3069.jpg) · [中建西南院项目说明](https://www.gooood.cn/en/chengdu-floating-park-bridge-by-china-southwest-architectural-design-and-research-institute-corp-ltd.htm)
 
 ## 10. 人流与服务流线
 
-步行人流通过两岸引桥、滨河通道和桥面盘状空间连续移动；桥梁检修、绿化维护与应急疏散流线资料未提供。
+在三标高图上分别标跨河行走、沿岸行走和上桥接驳，再定位可能出现停留与穿行叠加的桥头或看台边缘。全程无障碍连续性和电梯开放时段需结合节点及运营资料。[中建西南院项目说明](https://www.gooood.cn/en/chengdu-floating-park-bridge-by-china-southwest-architectural-design-and-research-institute-corp-ltd.htm)
 
 ## 11. 尺度与模数
 
-全长498米，主跨河道宽120米；九个桥盘单体面积为300–1,600㎡，桥面种植46株乔木。其余桥宽和结构模数资料未提供。
+498 m 为桥园整体长度，120 m 为主桥所跨水面宽度。设计方列九个桥盘各约 300–1,600 m²，桥面共种植 46 株乔木。[中建西南院项目说明](https://www.gooood.cn/en/chengdu-floating-park-bridge-by-china-southwest-architectural-design-and-research-institute-corp-ltd.htm) · [方案生成图](https://oss.gooood.cn/uploads/2024/12/%E6%96%B9%E6%A1%88%E7%94%9F%E6%88%90%EF%BC%88%E4%B8%AD%E5%9B%BD%E5%BB%BA%E7%AD%91%E8%A5%BF%E5%8D%97%E8%AE%BE%E8%AE%A1%E7%A0%94%E7%A9%B6%E9%99%A2%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%EF%BC%89-chengdu-floating-park-bridge-960x3069.jpg)
 
 ## 12. 室内外关系
 
-项目为室外桥面公园。孔洞让光、风、雨及视线穿透桥面；桥上乔木与两岸绿带一起形成连续绿色体验。
+在横剖标出树冠遮蔽、桥盘边缘和开孔朝向，在桥头剖面对应同一条步行线路。设计方以开孔改善桥下受光，实际采光需按季节、水位和现场测量核实。[中建西南院项目说明](https://www.gooood.cn/en/chengdu-floating-park-bridge-by-china-southwest-architectural-design-and-research-institute-corp-ltd.htm) · [方案生成图](https://oss.gooood.cn/uploads/2024/12/%E6%96%B9%E6%A1%88%E7%94%9F%E6%88%90%EF%BC%88%E4%B8%AD%E5%9B%BD%E5%BB%BA%E7%AD%91%E8%A5%BF%E5%8D%97%E8%AE%BE%E8%AE%A1%E7%A0%94%E7%A9%B6%E9%99%A2%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%EF%BC%89-chengdu-floating-park-bridge-960x3069.jpg)
 
 ## 13. 最值得学习的设计手法
 
-- 以多孔桥面同时解决宽桥面需求和河道采光问题。
-- 将桥面分为可停留的不同尺度“荷叶”盘，而非单一通行带。
-- 将结构、铺装热胀冷缩和种植纳入同一基础设施设计。
-- 用滨河通道和引桥把桥接入更大的绿带网络。
+用同一组编号对齐总图、桥园横剖和桥头剖面，追踪连续通行带、桥盘活动、开孔与三种到达标高。
 
 ## 14. 可以迁移到其他项目的方法
 
-适用于被河流、道路或铁路切断的城市绿轴；应先核实通航/行洪、桥梁荷载、结构维护、植物根系和夜间安全。
+滨水步行设施可先画出跨水、沿河与城市接驳三类路线，再据水位、通航、坡度、转弯和停留需求调整桥面及节点。
 
 ## 15. 不应该机械照搬的内容
 
-九盘荷叶形态、桥上乔木数量和彩色铺装均依赖锦江水文、成都气候和桥梁结构条件，不能脱离工程计算复制。
+圆盘数量、乔木布置和桥面开孔来自本案河道、桥梁结构与使用要求。新项目的桥宽、种植荷载、净空和栏护按现场约束与专项设计确定。

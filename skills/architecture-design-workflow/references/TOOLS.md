@@ -12,7 +12,7 @@
 | Blender | 环境连接或本机Python；同版几何、坐标、稳定ID、机位 | 对象核查、保存重开、真实渲染及图纸一致 | 导入失败保留源；不让图像生成填补缺失几何 |
 | PDF/排版 | `scripts/check_layout.py layout.json --pdf boards.pdf` | 实际纸幅、边界、比例和碰撞报告，整板查看 | 自动报告不证明美感与字体完整 |
 | PSD | Photoshop/相应宿主；文字/置入/蒙版代表小样 | 保存重开后修改文字、替换图像、检查图层与PDF一致 | 未实测标记未验证，不能以扁平图冒充可编辑源 |
-| 项目状态与交付门禁 | `scripts/project.py --root … artifact/require/review/check/deliver/status` | `project.json` 的产物 id、替代关系、证据摘要与门禁报告 | 返回 `blocked` 时按 `errors` 补证据或补声明；缺宿主验证不会自动通过 |
+| 项目状态与交付复核 | `scripts/project.py --root … artifact/require/review/check/deliver/status` | `status` 读取记录，`check` 对声明的排版与 PDF 生成检查记录，`deliver` 核对登记的成果与证据并返回状态 | 按 `errors` 核对缺失声明或证据；按任务需要使用该检查。交付文件另行导出和整理 |
 | 反馈与经验 | `scripts/feedback.py --root … report/search/fix/verify/lesson` | 项目 `feedback.json` 的完整记录、状态流转、回归关联与审核结果 | 未验证经验不写回 Skill；工具只记录，不改写文档 |
 
 [Revit MCP只读探测](../scripts/revit-mcp/scripts/smoke_revit_mcp.py) 保留作为可选工具，运行前读其 `--help` 并指定当前机器配置；历史验证见配套文档。具体写入须使用当前环境的宿主接口，不依赖该探测脚本完成设计。

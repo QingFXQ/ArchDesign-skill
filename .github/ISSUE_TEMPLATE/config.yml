@@ -5,7 +5,7 @@ contact_links:
     about: 不确定是不是缺陷、想讨论做法、想展示工作流，请到这里。Discussions 未启用时请用 Bug Report 并注明「使用问题」。
   - name: 安全与隐私问题
     url: https://github.com/QingFXQ/ArchDesign-skill/security/advisories/new
-    about: 密钥泄漏、隐私泄漏、门禁绕过请走私密通道，不要开公开 Issue。
+    about: 涉及凭据泄漏、隐私暴露或影响安全的验证证据篡改时，请使用私密报告。
   - name: 文档索引
     url: https://github.com/QingFXQ/ArchDesign-skill/blob/main/SUPPORT.md
     about: 不知道该去哪问时先看这里。

@@ -1,4 +1,4 @@
-"""Record approved project stages and append-only revision identifiers in a local JSON file."""
+"""Record project stages and revision lineage in a local JSON index."""
 import argparse
 from contextlib import contextmanager
 import json
@@ -39,7 +39,7 @@ def approval_ok(approval):
     )
 
 
-def add_revision(state, stage, note, *, source=None, approval=None, artifacts=()):
+def add_revision(state, stage, note, *, source=None, approval=None, artifacts=(), require_approval=False):
     if state["status"] != "active":
         raise ValueError("Project paused; resume with the user's recorded basis first")
     if stage not in state["stages"]:
@@ -51,13 +51,12 @@ def add_revision(state, stage, note, *, source=None, approval=None, artifacts=()
     known = {r["id"] for r in previous}
     if source is not None and source not in known:
         raise ValueError(f"Unknown historical source: {source}")
-    if (parent is None and stage != state["stages"][0]) or (
-        parent is not None and parent["stage"] != stage
-    ):
-        if not approval_ok(approval):
+    if require_approval and not approval_ok(approval):
+        prior_stage = parent["stage"] if parent else state["stages"][0]
+        if stage != prior_stage:
             raise ValueError("Stage change requires a recorded approver and approval basis")
-    if source is not None and parent is not None and source != parent["id"] and not approval_ok(approval):
-        raise ValueError("Starting from a noncurrent revision requires a recorded decision")
+        if source is not None and parent is not None and source != parent["id"]:
+            raise ValueError("Starting from a noncurrent revision requires a recorded decision")
     version = 1 + sum(r["stage"] == stage for r in previous)
     artifacts = list(artifacts)
     if not all(present(path) for path in artifacts):
@@ -163,6 +162,10 @@ def main(argv=None):
     record.add_argument("stage")
     record.add_argument("--source")
     record.add_argument("--artifact", action="append", default=[])
+    record.add_argument(
+        "--require-approval", action="store_true",
+        help="Require approval details when changing stage or starting from an older revision",
+    )
     for command in (record, sub.add_parser("pause"), sub.add_parser("resume")):
         command.add_argument("--note", required=True)
         command.add_argument("--approved-by")
@@ -192,6 +195,7 @@ def main(argv=None):
                         result = add_revision(
                             state, args.stage, args.note, source=args.source,
                             approval=approval, artifacts=args.artifact,
+                            require_approval=args.require_approval,
                         )
                     else:
                         set_status(state, "paused" if args.command == "pause" else "active", args.note, approval)

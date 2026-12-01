@@ -1,78 +1,88 @@
 ---
 id: mixed-use-8-house
+same_project_as: social-housing-8-house
 title: 8 House（8 字住宅）
 architect: BIG / Bjarke Ingels Group
-design_team:
+design_team: BIG；负责合伙人 Bjarke Ingels、Thomas Christoffersen；项目负责人 Ole Elkjær-Larsen、Henrick Poulsen
 year: 2010
-location: 厄勒斯塔德, 哥本哈根, 丹麦
+location: 厄勒斯塔德南区, 哥本哈根, 丹麦
 area_m2: 61000
 site_area_m2:
-floors: 最高约 10 层；屋顶步道资料称至第 10 层
+floors:
+promenade_note: 设计资料描述步道可上至第 10 层；开放时段需核实。
 building_height:
 type: [housing, mixed-use, retail, office]
 site: [suburban, urban-development]
 strategy: [program-loop, pedestrian-routes, terrace, public-space]
 problem: [mixed-use, daylight-ventilation, pedestrian-priority]
-quality: ★★★
+quality: ★★★★
 sources:
-  - name: dezeen
-    url: https://www.dezeen.com/2010/10/22/8-house-by-big-2/
-    accessed: 2026-08-12
-  - name: archdaily
-    url: https://www.archdaily.com/63464/in-progress-8-house-big
-    accessed: 2026-08-12
+  - name: archdaily-built-project
+    url: https://www.archdaily.com/83307/8-house-big
+    accessed: 2026-11-30
+  - name: BIG-official-project
+    url: https://big.dk/projects/8-house-2021
+    accessed: 2026-11-30
 images:
-  - { kind: photo, url: "https://www.dezeen.com/2010/10/22/8-house-by-big-2/" }
-  - { kind: analysis, url: "https://www.designboom.com/architecture/big-architects-8-house-under-construction/" }
-summary: 以“8”字围合、连续坡道和水平混合功能，把郊区大体量住宅转成可步行抵达的三维街区。
+  - { kind: photo, url: "https://images.adsttc.com/media/images/6068/d1d7/f91c/813d/5b00/0004/large_jpg/IMG_8445.jpg?1617482169", caption: "从运河侧看到的绿坡和层叠住宅" }
+  - { kind: photo, url: "https://images.adsttc.com/media/images/6068/d1ce/f91c/8109/4e00/0004/large_jpg/IMG_8443.jpg?1617482153", caption: "一处内院的实景" }
+  - { kind: photo, url: "https://images.adsttc.com/media/images/6068/d173/f91c/813d/5b00/0002/large_jpg/IMG_8401-2.jpg?1617482066", caption: "庭院与外部连廊" }
+  - { kind: site-plan, url: "https://images.adsttc.com/media/images/55e5/8ae8/9f38/56be/7300/0996/large_jpg/siteplan-23.jpg?1441106641", caption: "场地总平，两个院落与周边地块" }
+  - { kind: floor-plan, url: "https://images.adsttc.com/media/images/55e5/8a6e/9f38/56be/7300/0991/large_jpg/plan_level0.jpg?1441106521", caption: "地面层平面，联排住宅以外的低层功能" }
+  - { kind: floor-plan, url: "https://images.adsttc.com/media/images/55e5/8a9f/9f38/56be/7300/0993/large_jpg/plan_rowhouses_level1.jpg?1441106569", caption: "联排住宅层平面，中央节点与两个院落" }
+  - { kind: section, url: "https://images.adsttc.com/media/images/55e5/8ab6/9f38/56be/7300/0994/large_jpg/section3-3.jpg?1441106594", caption: "长向剖面，体量高差与住宅叠置" }
+  - { kind: section, url: "https://images.adsttc.com/media/images/55e5/8acd/9f38/56be/7300/0995/large_jpg/section4-2.jpg?1441106617", caption: "剖面合图，庭院、步道和住宅外缘" }
+summary: 以 bowtie 形体围合两处庭院，将零售与办公置于较低层、住宅叠置其上；项目将连续步道描述为可达上层的公共路径，但实际开放与住户出入边界仍需现场核实。
 ---
-
 # 8 House
 
+[ArchDaily]: https://www.archdaily.com/83307/8-house-big
+[BIG]: https://big.dk/projects/8-house-2021
+
 ## 1. 初始条件
-项目位于厄勒斯塔德城市边缘，面积 61,000 m²，含三种住宅、约 10,000 m²零售及办公；西侧为公园，东侧为运河。[Dezeen]
+项目位于哥本哈根厄勒斯塔德南区，临近西侧 Kalvebod Fælled 开放地与东侧运河。ArchDaily 项目资料列建筑面积 61,000 m²、476 套住宅及约 10,000 m²零售和办公；BIG 当前项目页列 62,000 m²，面积口径未说明，因此保留两来源差异，不视为用地面积。[ArchDaily] · [BIG]
 
 ## 2. 核心设计问题
-如何让大型混合住区既获得日照、通风和远景，又不把居住、商业与公共生活分割成孤岛。
+如何在大型郊区开发中，将住宅、零售、办公与户外生活组织为连续街区，同时回应日照、空气和景观条件。[ArchDaily] · [BIG]
 
 ## 3. 核心设计意图
-BIG 将其定位为“三维城市街区”：不是传统街坊，而是把居住与商业的成分做成可连续行走的水平层。[Dezeen]
+BIG 将其描述为三维城市街区：把零售、办公、联排住宅与公寓沿连续水平层组合，并借路径连接不同标高。[ArchDaily] · [BIG]
 
 ## 4. 概念 → 体量
-体量弯折成“8”字，形成两个庭院；东北角抬高，西南角压低。由此把屋顶、台地、采光与远眺共同写入体量。
+围合体量扭转为 bowtie／“8”字形，形成两个内院；东北角抬高、西南角降低，建筑高度变化与南侧庭院采光和空气目标相联系。[ArchDaily]
 
 ## 5. 体量 → 总图
-中央交叉处设约 9 m 宽通道，穿接西侧公园和东侧运河；两个内院由中央十字及公共设施分隔。[Dezeen]
+两处内院由中央交汇节点分隔；节点设约 500 m²住户共享设施，建筑下方另有约 9 m 宽穿行通道，连接西侧公园与东侧运河。[ArchDaily] · [BIG]
 
 ## 6. 总图 → 功能
-商业与办公位于较接近地面的基座，住宅在上层取得日照、空气和景观；约 500 m²公共设施置于两院交汇处。[Dezeen]
+零售面向街道，办公朝向北侧光线，住宅位于较高层以获得阳光、空气与开放景观。项目资料称零售和办公约 10,000 m²，并包含三类住宅。[ArchDaily] · [BIG]
 
 ## 7. 功能 → 平面
-“8”字周边形成连续楼层与两院；具体户型、核心筒与面积表的正式图纸未在已核验来源中完整提供。其清楚的平面原则是住宅上置、商业下置，而非按两座独立楼分块。
+总平面、地面层及联排住宅层平面显示连续围合的建筑边缘、两个内院和中央结点；ArchDaily 图纸可核对空间组织，但现有资料没有完整可读的户型面积表与核心筒统计。[ArchDaily]
 
 ## 8. 平面 → 剖面
-可步行和骑行的路径从街道连续上升到顶层住宅；地形化剖面把垂直高度转译为日常街道体验。[Dezeen]
+ArchDaily 与 BIG 将连续步行／自行车路线描述为从街道延伸至第 10 层或顶层住宅；剖面表达的是多标高的街道式路径构想。此描述说明设计意图，不能单独证明路径在运营中向所有公众开放，亦不能替代住户门禁与实际出入路线核查。[ArchDaily] · [BIG]
 
 ## 9. 平剖 → 立面与形体
-不等高的外轮廓直接来自日照与视野：抬高东北、压低西南，使南侧庭院得到空气与日光。绿色斜屋面也把建筑接回南侧农地意象。[Dezeen]
+起伏的外轮廓来自功能分层与标高变化；BIG 说明东北角抬升、西南角降低，以改善南侧庭院的日照与通风。两片斜向绿屋面合计约 1,700 m²。[ArchDaily] · [BIG]
 
 ## 10. 人流与服务流线
-公共步行/骑行环由地面通至上部住宅，中央通道服务城市穿行。住户、商业顾客、垃圾、消防与货运是否分流，资料未提供。
+设计资料强调连续步行／骑行路线以及约 9 m 宽的东西向穿行通道。步道被项目介绍称作“公共路径”，但实际开放时段、访问控制、住户专用入口和商业服务流线未由这些图文资料证实，需现场或物业资料核实。[ArchDaily] · [BIG]
 
 ## 11. 尺度与模数
-已知总面积 61,000 m²、零售办公约 10,000 m²、中央公共设施约 500 m²、通道约 9 m 宽、绿屋顶约 1,700 m²。户数、开间与层高资料未提供。[Dezeen]
+ArchDaily 列建筑面积 61,000 m²；BIG 当前项目页列 62,000 m²，两处未解释面积差异。另有约 10,000 m²零售和办公、476 套住宅、约 500 m²共享设施、约 9 m宽穿行通道及约 1,700 m²绿屋面。层高、户型开间与建筑总高未在已核验资料中确认。[ArchDaily] · [BIG]
 
 ## 12. 室内外关系
-庭院、台地花园、连续外部步道和绿屋顶把每层住户带向户外；两院通过中央隧道与两侧城市开放空间连通。
+两个内院、联排住宅花园、外部步道和斜向绿屋面构成不同标高的户外空间。照片可核对庭院与路径的建成状态；图纸用于核对场地、平面和剖面关系。[ArchDaily] · [BIG]
 
 ## 13. 最值得学习的设计手法
-- 以一条连续的慢行环串起多标高，而非用“商业塔+住宅塔”分置功能。
-- 用体量高低差先解决日照、风与远景，再形成标识性轮廓。
-- 把中央交叉点做成穿城通道与共享设施的重合点。
-- BIG 的标志性方法是把可量化的城市条件（高度、日照、通行）叠加为可理解的空间叙事。
+- 以连续水平混合功能回应大体量街区尺度，并把不同功能放在更合适的边界和高度。
+- 通过体量高低变化形成院落、景观与步行联系，而非把项目拆成彼此孤立的功能塔楼。
+- 将中央共享设施与东西向穿行节点重合，形成清晰的空间焦点。
+- 将“可达上层的公共路径”作为设计主张记录，同时把开放权限与运营边界留作现场核验项。
 
 ## 14. 可以迁移到其他项目的方法
-适用于轨道新城和大地块混合住区：保持首层穿行、把较活跃功能压向公共边界、让坡道连接可公共使用的中间标高。坡道必须以无障碍坡度、消防分区和物业责任边界重新校核。
+可借鉴混合功能沿街分层、院落分组、步道串联标高和穿行通道连接两侧公共空间的组织方式。移植前须核实无障碍、消防、结构坡度、防水、门禁与物业管理条件。
 
 ## 15. 不应该机械照搬的内容
-一条可上至高层的公共环线会扩大维护、安防和防水面；“8”字也不是日照的万能答案，密度、朝向和当地风环境不同，体量应重新推导。
+不可把“8”字作为日照或通风的通用解，也不可仅凭项目宣传将通往高层的步道视为无条件公共通道。应根据当地日照、风环境、密度、产权与访问控制重新推导体量和路径。

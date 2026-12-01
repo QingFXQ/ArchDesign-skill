@@ -3,83 +3,86 @@ id: housing-baiziwan-social-housing
 title: 百子湾公租房
 architect: MAD建筑事务所
 design_team: 资料未提供
-year: 2021
+year: 2019
 location: 北京, 中国
-area_m2:
-site_area_m2:
+area_m2: 473346
+site_area_m2: 93900
 floors: 资料未提供
 building_height:
-type: [housing, community]
+type: [housing, community, social-housing]
 site: [urban-development]
 strategy: [public-space]
 problem: [community, human-scale]
 quality: ★★★
 sources:
-  - name: gooood
+  - name: gooood（MAD 项目介绍）
     url: https://www.gooood.cn/baiziwan-social-housing-by-mad.htm
     accessed: 2026-08-12
-images: []
-summary: MAD 的百子湾公租房项目；项目页于 2021 年发布，当前只据来源记录其公共住房属性，未用未核实图面补写组织细节。
+images:
+  - { kind: site-plan, url: "https://oss.gooood.cn/uploads/2021/10/002-baiziwan-social-housing-by-mad-960x654.jpg", caption: "总平面图，Masterplan ©MAD" }
+  - { kind: photo, url: "https://oss.gooood.cn/uploads/2021/10/012-baiziwan-social-housing-by-mad-960x720.jpg", caption: "红色跑步道将六个街区再重新环抱成一个整体 The red running track re-connects six blocks into one ©存在建筑" }
+  - { kind: photo, url: "https://oss.gooood.cn/uploads/2021/10/013-baiziwan-social-housing-by-mad-960x660.jpg", caption: "二层平台上的活动空间，Activity space on the elevated floor terrace ©CreatAR Images" }
+summary: 百子湾公租房以城市街道划分六个街区，再以跨街跑道与二层活动平台组织住户的共享空间。
 ---
 
 # 百子湾公租房（Baiziwan Social Housing）
 
 ## 1. 初始条件
 
-- gooood 于 2021 年 10 月发布 MAD建筑事务所的首个建成公租房项目，位于北京。
+MAD 公布项目位于北京东四环外广渠路，2019 年建成，2021 年发布项目图文。12 栋住宅为约 4,000 户提供公租住房。[MAD 项目说明](https://www.gooood.cn/baiziwan-social-housing-by-mad.htm)
 
 ## 2. 核心设计问题
 
-- 公共住房如何形成可使用的社区环境；详细约束资料未提供。
+规模较大的公租住宅如何衔接城市街道，同时给各组团留下相连的住户活动与绿化空间？
 
 ## 3. 核心设计意图
 
-- 资料未提供。
+MAD 将临街地面留作城市配套，把二层平台和跑道作为住户共享空间的设计。[MAD 项目说明](https://www.gooood.cn/baiziwan-social-housing-by-mad.htm)
 
 ## 4. 概念 → 体量
 
-- 资料未提供。
+12 栋住宅组成六个街区，图中可辨两排、各三个组团。以街区、住宅楼和平台三个层次组织体量和活动界面。[总平](https://oss.gooood.cn/uploads/2021/10/002-baiziwan-social-housing-by-mad-960x654.jpg)
 
 ## 5. 体量 → 总图
 
-- 资料未提供。
+总图可画中间横街及各组团，跨街照片可确认高位连接。用同一底图区分城市道路、二层平台与跨街跑道。[总平](https://oss.gooood.cn/uploads/2021/10/002-baiziwan-social-housing-by-mad-960x654.jpg) · [跨街跑步道](https://oss.gooood.cn/uploads/2021/10/012-baiziwan-social-housing-by-mad-960x720.jpg)
 
 ## 6. 总图 → 功能
 
-- 项目为公租住房；社区配套的清单与位置资料未提供。
+MAD 将首层临街布置为生活服务配套，二层设计为住户共享，包括儿童活动、体育、种植及社区服务等。具体经营及开放范围按运营资料核对。[MAD 项目说明](https://www.gooood.cn/baiziwan-social-housing-by-mad.htm) · [二层活动平台](https://oss.gooood.cn/uploads/2021/10/013-baiziwan-social-housing-by-mad-960x660.jpg)
 
 ## 7. 功能 → 平面
 
-- 资料未提供。
+以总平定位街道及住宅组团，单独画二层活动、绿化和跑道。设计说明列 40、50、60 m² 三种面积范围，户型实际开间及各楼分配需平面。[总平](https://oss.gooood.cn/uploads/2021/10/002-baiziwan-social-housing-by-mad-960x654.jpg) · [MAD 项目说明](https://www.gooood.cn/baiziwan-social-housing-by-mad.htm)
 
 ## 8. 平面 → 剖面
 
-- 资料未提供。
+可按跨街照片画分析剖面，连同道路、架空跑道、二层平台、住宅外墙及种植画在同一断面。精确楼板标高、跨度和无障碍需尺寸资料。[跨街跑步道](https://oss.gooood.cn/uploads/2021/10/012-baiziwan-social-housing-by-mad-960x720.jpg) · [二层活动平台](https://oss.gooood.cn/uploads/2021/10/013-baiziwan-social-housing-by-mad-960x660.jpg)
 
 ## 9. 平剖 → 立面与形体
 
-- 资料未提供。
+立面照片可用于辨认退台与住宅临平台的外边界。住户内部布置、朝向、遮阳与隔声需相应图件。[二层活动平台](https://oss.gooood.cn/uploads/2021/10/013-baiziwan-social-housing-by-mad-960x660.jpg)
 
 ## 10. 人流与服务流线
 
-- 资料未提供。
+地面循城市道路，二层跑道跨街串联组团。将住宅入户、访客、服务与消防分别标记为运营待核路线。[跨街跑步道](https://oss.gooood.cn/uploads/2021/10/012-baiziwan-social-housing-by-mad-960x720.jpg) · [MAD 项目说明](https://www.gooood.cn/baiziwan-social-housing-by-mad.htm)
 
 ## 11. 尺度与模数
 
-- 面积、户数、层数和户型模数资料未提供。
+项目表列总建筑面积 473,346 m²，地上 303,351 m²、地下 169,995 m²，公布用地约 93,900 m²。具体户型模数、平台和各栋高度按图核实。[MAD 项目说明](https://www.gooood.cn/baiziwan-social-housing-by-mad.htm)
 
 ## 12. 室内外关系
 
-- 资料未提供。
+以照片比较活动平台、种植区及跑道边界。住户使用、实际日照、开敞和季节性活动需相应证据。[跨街跑步道](https://oss.gooood.cn/uploads/2021/10/012-baiziwan-social-housing-by-mad-960x720.jpg) · [二层活动平台](https://oss.gooood.cn/uploads/2021/10/013-baiziwan-social-housing-by-mad-960x660.jpg)
 
 ## 13. 最值得学习的设计手法
 
-- 以“建成公租房”身份作为公共住房研究入口，具体手法须由后续图纸与官方资料核验。
+把地面街道和二层共享画为两张同底图平面，并从一处跨街步道剖切，比较日常穿行与组团活动的交会。
 
 ## 14. 可以迁移到其他项目的方法
 
-- 当前资料不足，不作迁移建议。
+分组住宅可用总图和剖面检查临街服务、住户共享及交通联系。根据权属、维护和无障碍需求调整分层。
 
 ## 15. 不应该机械照搬的内容
 
-- 不应将媒体标题中的评价替代户型、日照、消防和运营证据。
+六街区、跨街跑道和二层平台是本案公租房的组织方式。新住宅按街道交通、消防、日照和运营决定共享范围。

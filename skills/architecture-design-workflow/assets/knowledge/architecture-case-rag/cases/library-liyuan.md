@@ -5,73 +5,90 @@ architect: Li Xiaodong Atelier
 design_team: "资料未提供"
 year: 2011
 location: Huairou, Beijing, China
-area_m2:
+area_m2: 175
 site_area_m2:
-floors: 两层（项目页平面图）
+floors: 公开图示一、二层切平面及多级阅读台地
 building_height:
 type: [library]
 site: [rural, mountain, landscape]
 strategy: [landscape-integration, terrace]
-problem: [landscape-response, daylight-ventilation]
+problem: [landscape-response, daylighting]
 quality: ★★★★
 sources:
-  - name: divisare
+  - name: ArchDaily
+    url: https://www.archdaily.com/256525/liyuan-library-li-xiaodong-atelier
+    accessed: 2026-12-01
+  - name: Divisare
     url: https://divisare.com/projects/212216-li-xiaodong-atelier-liyuan-library
-    accessed: 2026-08-12
+    accessed: 2026-12-01
 images:
+  - { kind: photo, url: "https://images.divisare.com/image/upload/c_fit,f_jpg,q_80,w_1200/v1/project_images/3446991/Interior-2.jpg", credit: "World Architecture Festival" }
   - { kind: floor-plan, url: "https://images.divisare.com//images/c_limit,f_auto,h_2000,q_auto,w_3000/v1/project_images/3447053/1st-floor-plan/li-xiaodong-atelier-liyuan-library.jpg" }
   - { kind: floor-plan, url: "https://images.divisare.com//images/c_limit,f_auto,h_2000,q_auto,w_3000/v1/project_images/3447058/2nd-floor-plan/li-xiaodong-atelier-liyuan-library.jpg" }
   - { kind: elevation, url: "https://images.divisare.com//images/c_limit,f_auto,h_2000,q_auto,w_3000/v1/project_images/3447063/East-and-north-elevation/li-xiaodong-atelier-liyuan-library.jpg" }
   - { kind: section, url: "https://images.divisare.com//images/c_limit,f_auto,h_2000,q_auto,w_3000/v1/project_images/3447068/Section-1-1/li-xiaodong-atelier-liyuan-library.jpg" }
-summary: 在怀柔山村外，以分层阅读地形、通透玻璃与当地柴枝表皮，把小型图书馆变成通往山景的安静阅读容器。
+  - { kind: section, url: "https://images.divisare.com//images/c_limit,f_jpg,w_1400/v1/project_images/3447073/Section-3-3/li-xiaodong-atelier-liyuan-library.jpg" }
+summary: 在怀柔村庄外的山地，李晓东事务所以分层阅读空间、玻璃围护和当地柴枝表皮回应周围景观，并将步行抵达纳入阅读体验。
 ---
 
 # Liyuan Library
 
 ## 1. 初始条件
-项目是怀柔村庄旁、距北京城区约两小时车程的一座小型图书馆与阅读空间；建筑师选择距村中心步行约五分钟的山地环境，而非在村中心另置建筑。
+
+篱苑书屋位于北京怀柔村外的山地。李晓东工作室称项目距村中心约五分钟步行路程。ArchDaily 项目表列 2011 年、建筑面积 175 m²。[工作室项目说明](https://divisare.com/projects/212216-li-xiaodong-atelier-liyuan-library) · [项目表](https://www.archdaily.com/256525/liyuan-library-li-xiaodong-atelier)
 
 ## 2. 核心设计问题
-如何在自然景观占主导的地点放入一个公共阅读功能，同时避免建筑以强烈形象压过环境。
+
+如何在山地布置小型公共书屋，让从村道到读席的过程兼顾坡地到达、停留及取景？
 
 ## 3. 核心设计意图
-事务所称建筑应成为村庄的现代功能补充，并通过“有意识地走向阅读室”的路径创造安静思考的场所；材料与位置均用来融入景观。
+
+事务所将村外步行路径描述为有意识地前往阅览室的过程，并希望由此形成清晰思考的环境。团队考察村庄常见材料后，选择村民收集作燃料的木枝作为外层材料；室内则通过台阶和小高差形成不同停留位置，并框取周边景观。以上为设计意图，实际使用体验和环境表现仍需现场或运营资料验证。
 
 ## 4. 概念 → 体量
-体量保持低矮、克制；室内用台阶和小高差形成不同的阅读停留处。具体体量尺寸资料未提供。
+
+建筑体量沿坡布置，内部以台阶和小高差划分阅读位置。可在两张剖面追踪外部地面、楼梯和读席的高差变化。
 
 ## 5. 体量 → 总图
-建筑位于村外山地、距村中心约五分钟步行路程，以步行抵达作为阅读体验的前奏；完整总平面及入口朝向资料未提供。
+
+工作室将选址和村道步行作为抵达体验的一部分。推演类似项目时，可把村内服务半径、坡度、天气和可达路线放在一张到达图里核对。本案完整的总图和路径实测仍待补充。
 
 ## 6. 总图 → 功能
-项目公开说明的主要功能为图书馆和阅读空间；其他功能房、管理与后勤布置资料未提供。
+
+首层图标阅览、储藏、厕所和盥洗。二层图标阅览及两端讨论空间，各层公共、服务和管理边界可对照图签，实际开放条件需馆方资料。
 
 ## 7. 功能 → 平面
-项目页公开一层、二层平面。来源文字说明内部由台阶和小高差组织出不同的阅读位置；各区名称、面积和家具定位应以原图复核。
+
+一层及二层切平面均标有入口。把入口、讨论区、阅览位置和台阶分别标在图上，再用剖面核对哪些空间与两侧地面相接。[一层平面](https://images.divisare.com//images/c_limit,f_auto,h_2000,q_auto,w_3000/v1/project_images/3447053/1st-floor-plan/li-xiaodong-atelier-liyuan-library.jpg) · [二层平面](https://images.divisare.com//images/c_limit,f_auto,h_2000,q_auto,w_3000/v1/project_images/3447058/2nd-floor-plan/li-xiaodong-atelier-liyuan-library.jpg)
 
 ## 8. 平面 → 剖面
-项目页公开两张剖面图。文字说明台阶与高差构成内部空间层次，并将视线引向周围景观；精确标高和层高资料未提供。
+
+1–1 可读场地坡面和不同高度的外部平台。3–3 图签为 1:50，切过坡地、阶梯式阅读区、外围护和低侧外伸平台。对读两张剖面时沿用同一基准和空间图例，在各自切线处对应室外地面、室内读席和平台。[1–1 剖面](https://images.divisare.com//images/c_limit,f_auto,h_2000,q_auto,w_3000/v1/project_images/3447068/Section-1-1/li-xiaodong-atelier-liyuan-library.jpg) · [3–3 剖面](https://images.divisare.com//images/c_limit,f_jpg,w_1400/v1/project_images/3447073/Section-3-3/li-xiaodong-atelier-liyuan-library.jpg)
 
 ## 9. 平剖 → 立面与形体
-建筑采用全玻璃围护以取得日光，外覆当地常见的柴枝；柴枝过滤强光并使建筑的外部纹理接近村庄的材料景观。项目页公开东、北立面图。
+
+东、北立面同页图签为 1:100。东立面可读侧向延伸的柴枝屏分段及开口，北立面可辨两个不同高度的外伸平台。设计方说明柴枝在玻璃外侧，可在立面与剖面之间逐项对照连续屏层和开口位置。[东、北立面](https://images.divisare.com//images/c_limit,f_auto,h_2000,q_auto,w_3000/v1/project_images/3447063/East-and-north-elevation/li-xiaodong-atelier-liyuan-library.jpg) · [工作室项目说明](https://divisare.com/projects/212216-li-xiaodong-atelier-liyuan-library)
 
 ## 10. 人流与服务流线
-读者经村外步行路径进入阅读空间；内部以台阶和高差串联。工作人员、藏书与消防流线资料未提供。
+
+村道步行到达与内部阶梯是两种尺度的路径，可以分别用总图与平剖表达。两处图示入口、外伸平台的实际开放、无障碍和服务物流需结合运营资料核实。
 
 ## 11. 尺度与模数
-公开图纸可供尺度复核，但项目文字未说明房间尺寸、跨度或模数；资料未提供。
+
+ArchDaily 所列 175 m² 为建筑面积。公开图的比例标记用于对照图面可读层次，净高、进深及构造尺寸以详细图纸为准。
 
 ## 12. 室内外关系
-通透玻璃把阅读空间与山景相连；柴枝表皮调节直射光，使景观视线与适读的均匀日光并存。
+
+玻璃围护引入自然光并框取景观。李晓东工作室用当地柴枝屏削弱强光，希望形成均匀的阅读光环境，实际照度、眩光和季节变化需现场数据核实。[工作室项目说明](https://divisare.com/projects/212216-li-xiaodong-atelier-liyuan-library)
 
 ## 13. 最值得学习的设计手法
-- 把到达路径纳入“离开村庄、进入阅读”的使用仪式。
-- 以台阶而非隔墙划分多种阅读停留尺度。
-- 用当地普通柴枝作为可识别的遮光表皮。
-- 以全玻璃保持连续景观视线，再用外层材料修正光环境。
+
+把坡地到达、读席、框景开口和外伸平台画在同一剖面上，再回到平面核对两种入口标记的落点。室内高差划出的阅读位置、立面屏层的透光与取景，可在同图讨论。
 
 ## 14. 可以迁移到其他项目的方法
-适合山地、乡村或景观敏感地带的小型公共阅读、教育与展览空间。迁移时应按当地日照、雨雪、维护与防火要求重新确定外层材料和玻璃性能。
+
+景观敏感场地可先核对到达、地形和服务范围，再用两条剖切研究不同标高的停留位置和开口。选用外层遮光材料时，可画朝向与屏层分区，比较遮阳、采光、耐候、维护及防火条件。
 
 ## 15. 不应该机械照搬的内容
-柴枝表皮依赖当地材料供应、耐久性和消防许可；“远离村中心”的安静路径也只适合不以高频通勤为主的公共设施。
+
+村外步行距离、材料和平台形式依据新项目的地形、服务和环境条件推演。入口间连通、维护责任与无障碍条件需用对应资料核实。

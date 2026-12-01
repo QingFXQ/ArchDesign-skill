@@ -7,7 +7,7 @@ year: 2025
 location: 浙江嘉兴, 中国
 area_m2: 26082.06
 site_area_m2: 14412
-floors: 地上三层（来源公开1F、2F、3F图）
+floors: 公开图示地上首层至三层
 building_height:
 type: [cultural-center]
 site: [waterfront]
@@ -19,71 +19,74 @@ sources:
     url: https://www.gooood.cn/jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad.htm
     accessed: 2026-08-11
 images:
-  - { kind: floor-plan, url: "https://oss.gooood.cn/uploads/2026/01/007-jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad-960x640.jpg" }
+  - { kind: photo, url: "https://oss.gooood.cn/uploads/2026/01/007-jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad-960x640.jpg" }
   - { kind: photo, url: "https://oss.gooood.cn/uploads/2026/01/008-jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad-960x640.jpg" }
-summary: 以可攀登的“山体台地”、全天开放的立体街道和光伏大屋面，把两面临水的文化中心转化为不阻水岸的城市客厅。
+  - { kind: analysis, url: "https://oss.gooood.cn/uploads/2026/01/031-jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad-960x523.jpg" }
+  - { kind: floor-plan, url: "https://oss.gooood.cn/uploads/2026/01/032-jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad-960x678.jpg" }
+  - { kind: floor-plan, url: "https://oss.gooood.cn/uploads/2026/01/033-jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad-960x766.jpg" }
+  - { kind: floor-plan, url: "https://oss.gooood.cn/uploads/2026/01/034-jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad-960x757.jpg" }
+  - { kind: section, url: "https://oss.gooood.cn/uploads/2026/01/035-jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad-960x562.jpg" }
+summary: 素朴工作室以三组台地、立体步行街和光伏大屋面联系嘉兴高铁新城的两侧水岸，集中大跨展演空间，并在各层平台布局可分区使用的文化与社区单元。
 ---
 
 # 嘉兴高铁新城文化中心（Jiaxing HRNT Cultural Center）
 
 ## 1. 初始条件
 
-项目位于浙江嘉兴高铁新城一块两面临水的半岛用地，南、东临主要道路，周边有住宅、学校和医院。用地面积14,412平方米，建筑面积26,082.06平方米；设计时间为2021.01—2022.11，建设时间为2023.05—2025.06。
+项目位于嘉兴高铁新城两面临水的半岛，南、东临主要道路。用地 14,412 m²，建筑面积 26,082.06 m²。设计期为 2021 年 1 月至 2022 年 11 月，建设期为 2023 年 5 月至 2025 年 6 月。[素朴工作室项目说明](https://www.gooood.cn/jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad.htm)
 
 ## 2. 核心设计问题
 
-在大型公共建筑与珍贵滨水界面之间，避免建筑阻隔水岸，并容纳演出、展览、沙龙、论坛、餐饮、书店、市集等多元、全天候使用。
+如何把大型展演空间、滨水步行和不同开放时段的社区功能放在同一地块？
 
 ## 3. 核心设计意图
 
-项目以“城市客厅”和“新城之眼”为定位，让文化中心成为开放、包容且可持续演化的日常公共场所。
+设计方用“城市客厅”描述项目的日常公共用途，以外部台地、檐下街道和中庭联系不同高度的活动。[素朴工作室项目说明](https://www.gooood.cn/jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad.htm)
 
 ## 4. 概念 → 体量
 
-建筑外部塑造为可攀登的“山体台地”。展厅、接待门厅和多功能剧场等大体量空间置于首层，沙龙论坛与独立商店叠置其上，形成“三山夹两水”的立体公共街道。
+素朴工作室将展厅、门厅与多功能剧场布置在较低处，公共服务和独立社区单元在上层延伸，台地和平台之间形成室外步行空间。
 
 ## 5. 体量 → 总图
 
-面向北、西两侧滨水景观，台地与立体街道让出并接近水岸；餐厅和书店直接面向沿岸步道。项目设置多级生态湿地台地，并纳入海绵城市雨洪管理。
+面向北、西两侧水岸布置步行空间，餐厅和书店朝岸边打开。分析总图时把城市道路到达、临水步行、雨水花园和平台起点分别标出。雨洪表现以计算或实测资料检验。[素朴工作室项目说明](https://www.gooood.cn/jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad.htm)
 
 ## 6. 总图 → 功能
 
-首层布置展厅、接待门厅、多功能剧场及服务滨水空间的餐厅、书吧；上部设置沙龙论坛与独立商店。剧场设西北侧独立入口，可在周末和夜间独立运营。
+首层可辨展厅、剧场、两类前厅及沿岸餐饮商业。设计说明提出西北侧剧场独立入口，可在分析图标出入口与共享前厅的关系，并用运营资料核对实际分区。[首层平面](https://oss.gooood.cn/uploads/2026/01/032-jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad-960x678.jpg) · [素朴工作室项目说明](https://www.gooood.cn/jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad.htm)
 
 ## 7. 功能 → 平面
 
-来源公开1F、2F、3F平面图。各单元由完整门厅系统串联，同时可从户外街道与平台独立进出；精确房间尺度及柱网资料未提供。
+二层的 2 号多功能小剧场和 3 号剧场门厅标注为上空。该层另有市民公共服务、独立社区商业和社区服务。三层标户外信息亭、观众休息区、影音欣赏厅及前厅、会议室和独立社区商业。将三层平面配准，用不同图例表示楼板、上空与室外平台。[首层平面](https://oss.gooood.cn/uploads/2026/01/032-jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad-960x678.jpg) · [二层平面](https://oss.gooood.cn/uploads/2026/01/033-jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad-960x766.jpg) · [三层平面](https://oss.gooood.cn/uploads/2026/01/034-jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad-960x757.jpg)
 
 ## 8. 平面 → 剖面
 
-公开剖面A-A、C-C及局部构造图。双螺旋坡道串联立体游览路径；“嘉兴之眼”中庭将通风采光引入深檐下空间。具体层高资料未提供。
+用设计方 A–A、C–C 长剖追踪双螺旋坡道、平台及展演空间的高差。#035 局部剖面穿过室外平台、平台步行街、展厅与屋面，用于对应坡道和屋面下方空间。[局部构造剖面](https://oss.gooood.cn/uploads/2026/01/035-jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad-960x562.jpg) · [素朴工作室项目说明](https://www.gooood.cn/jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad.htm)
 
 ## 9. 平剖 → 立面与形体
 
-钢木复合、光伏一体化的大屋面形成连续檐下空间；屋架西高东低、南高北低，实体屋面与ETFE天窗协同引入柔和天光，屋顶将结构、遮阳、排水和光伏整合。
+钢木复合大屋面在结构单元内整合光伏、排水和膜材天窗。#035 的 R2 是光伏板、R3 是排水槽，R4 标为 PTFE 膜材天窗。发表正文写 ETFE，具体实装膜材需材料表或竣工资料确认。[局部构造剖面](https://oss.gooood.cn/uploads/2026/01/035-jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad-960x562.jpg) · [素朴工作室项目说明](https://www.gooood.cn/jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad.htm)
 
 ## 10. 人流与服务流线
 
-市民无需进入展馆即可沿立体街道登上平台，使用文化服务单元并观景；剧场、餐厅、书店等设独立可达路径，支持分区运营。后勤流线资料未提供。
+用平面与剖面分绘面向水岸的平台步行、展演前厅和独立社区单元到达。各单元的营业、票控、夜间开放与技术后勤需项目管理资料。
 
 ## 11. 尺度与模数
 
-用地面积14,412平方米，建筑面积26,082.06平方米；光伏装机容量约500kW，钢木屋面抬高1.1米。其他尺度资料未提供。
+约 500 kW 是项目说明的光伏装机容量。英文正文在光伏排布与排水构造语境中提到屋面抬高 1.1 m，测量基准需详图确认。运行发电量应另取计量记录。[素朴工作室项目说明](https://www.gooood.cn/jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad.htm)
 
 ## 12. 室内外关系
 
-半户外平台、立体街道、屋顶广场和滨水湿地把公共活动延展到室外；BIPV雨棚与本土植被改善微气候，ETFE天窗和中庭保持檐下的采光通风感知。
+#031 表达光、风、雨水和供电的设计关系，可与雨水花园、中庭、檐下平台和屋面图核对。照度、风环境和热舒适需专项数据。[环境策略图](https://oss.gooood.cn/uploads/2026/01/031-jiaxing-hrnt-cultural-center-by-sup-atelier-of-thad-960x523.jpg)
 
 ## 13. 最值得学习的设计手法
 
-- 用全天候、可攀登的公共地形换取滨水可达性。
-- 将独立入口和可分区运营预置在功能布局中。
-- 把大屋面作为遮阳、采光、排水、能源与城市识别的一体化构件。
+对齐首层与上层图，先标可用空间、上空、室外行走面，再用长剖和局部构造剖面对应遮蔽、屋面构造与室内净高。
 
 ## 14. 可以迁移到其他项目的方法
 
-适用于临水新城、复合文化设施和气候温和湿润地区。迁移时需按照当地气候、开放时段、无障碍与运营能力调整半室外比例。
+复合文化项目可通过总图、分层图和剖面比较水岸到达、观演入口和可独立使用的公共单元，再依据气候、无障碍、维护及运营条件调整平台和雨棚。
 
 ## 15. 不应该机械照搬的内容
 
-“三山夹两水”的体量和约500kW的光伏配置依赖半岛水岸、功能规模及日照条件；双螺旋坡道应先校核客流、消防与维护。
+台地组合、坡道尺度及光伏容量随场地、展演需求和环境条件确定。材料标注冲突应回到实际工程资料解决。

@@ -98,6 +98,47 @@ def extract_sections(record: Mapping[str, Any], markdown: str) -> List[Dict[str,
     return sections
 
 
+def embedding_input(section: Mapping[str, Any]) -> str:
+    """Return the exact prompt text used to embed one indexed section."""
+    return f"建筑案例：{section.get('title', '')}\n章节：{section.get('section', '')}\n{section.get('text', '')}"
+
+
+def _embedding_inputs_sha256(sections: Iterable[Mapping[str, Any]]) -> str:
+    inputs = [embedding_input(section) for section in sections]
+    return hashlib.sha256(
+        json.dumps(inputs, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+
+
+def indexed_sections(records: Iterable[Mapping[str, Any]], rag_root: Path) -> List[Dict[str, Any]]:
+    """Extract the current indexable sections in their corpus order."""
+    sections: List[Dict[str, Any]] = []
+    for record in records:
+        path = rag_root / str(record.get("path", ""))
+        sections.extend(extract_sections(record, path.read_text(encoding="utf-8")))
+    return sections
+
+
+def _valid_embedding_vector(vector: Any) -> bool:
+    if not isinstance(vector, list) or not vector:
+        return False
+    try:
+        return all(type(value) in (int, float) and math.isfinite(value) for value in vector)
+    except OverflowError:
+        return False
+
+
+def _validate_embedding_batch(embeddings: Any, expected_count: int) -> List[List[float]]:
+    if not isinstance(embeddings, list) or len(embeddings) != expected_count:
+        raise SemanticIndexError("Ollama embedding API 返回的向量数量不正确")
+    if not all(_valid_embedding_vector(vector) for vector in embeddings):
+        raise SemanticIndexError("Ollama embedding API 返回了无效向量")
+    dimensions = len(embeddings[0]) if embeddings else 0
+    if any(len(vector) != dimensions for vector in embeddings):
+        raise SemanticIndexError("Ollama embedding API 返回了维度不一致的向量")
+    return [[float(value) for value in vector] for vector in embeddings]
+
+
 def cosine_similarity(left: Sequence[float], right: Sequence[float]) -> float:
     """Calculate cosine similarity without a numerical dependency."""
     if len(left) != len(right) or not left:
@@ -141,16 +182,13 @@ def embed_texts(
     try:
         with _open_url(request, timeout=timeout) as response:
             payload = json.loads(response.read().decode("utf-8"))
-    except (URLError, OSError, json.JSONDecodeError) as exc:
+    except (URLError, OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise SemanticIndexError(
             f"无法调用本地 Ollama embedding API（{url}）：{exc}"
         ) from exc
-    embeddings = payload.get("embeddings")
-    if not isinstance(embeddings, list) or len(embeddings) != len(texts):
-        raise SemanticIndexError("Ollama embedding API 返回的向量数量不正确")
-    if not all(isinstance(vector, list) and vector for vector in embeddings):
-        raise SemanticIndexError("Ollama embedding API 返回了无效向量")
-    return [[float(value) for value in vector] for vector in embeddings]
+    if not isinstance(payload, dict):
+        raise SemanticIndexError("Ollama embedding API 返回了无效响应")
+    return _validate_embedding_batch(payload.get("embeddings"), len(texts))
 
 
 def build_semantic_records(
@@ -162,67 +200,80 @@ def build_semantic_records(
     batch_size: int = 32,
 ) -> List[Dict[str, Any]]:
     """Parse every case section and add one local embedding per section."""
-    sections: List[Dict[str, Any]] = []
-    for record in records:
-        path = rag_root / str(record["path"])
-        sections.extend(extract_sections(record, path.read_text(encoding="utf-8")))
+    sections = indexed_sections(records, rag_root)
     for start in range(0, len(sections), batch_size):
         batch = sections[start : start + batch_size]
-        vectors = embedder(
-            [
-                f"建筑案例：{item['title']}\n章节：{item['section']}\n{item['text']}"
-                for item in batch
-            ],
-            model=model,
+        vectors = _validate_embedding_batch(
+            embedder([embedding_input(item) for item in batch], model=model), len(batch)
         )
         for item, vector in zip(batch, vectors):
             item["embedding"] = vector
     return sections
 
 
-def corpus_fingerprint(records: Iterable[Mapping[str, Any]], rag_root: Path) -> str:
-    """Fingerprint the exact section corpus represented by an embedding index.
-
-    This intentionally fingerprints only retrieval inputs, not generated vectors,
-    so a Markdown or summary edit is detected before an obsolete index is used.
-    """
-    corpus: List[Dict[str, Any]] = []
-    for record in records:
-        path = rag_root / str(record.get("path", ""))
-        markdown = path.read_text(encoding="utf-8")
-        for section in extract_sections(record, markdown):
-            corpus.append(
-                {key: section.get(key) for key in ("case_id", "section", "text", "path")}
-            )
+def _legacy_corpus_sha256(sections: Iterable[Mapping[str, Any]]) -> str:
+    corpus = [
+        {key: section.get(key) for key in ("case_id", "section", "text", "path")}
+        for section in sections
+    ]
     return hashlib.sha256(
         json.dumps(corpus, ensure_ascii=False, sort_keys=True).encode("utf-8")
     ).hexdigest()
+
+
+def corpus_fingerprint(records: Iterable[Mapping[str, Any]], rag_root: Path) -> str:
+    """Return the unchanged v1 fingerprint of section identity and text."""
+    return _legacy_corpus_sha256(indexed_sections(records, rag_root))
+
+
+def semantic_index_matches(
+    payload: Mapping[str, Any], records: Iterable[Mapping[str, Any]], rag_root: Path
+) -> bool:
+    """Compare an index with current inputs, including legacy v1 indexes.
+
+    New indexes use the exact embedding prompt fingerprint. Legacy indexes with
+    a v1 corpus fingerprint also compare stored prompt inputs, since that v1 hash
+    did not include titles. Minimal historical fixtures without either fingerprint
+    remain loadable and are treated as matching.
+    """
+    stored_corpus_digest = payload.get("corpus_sha256")
+    stored_embedding_digest = payload.get("embedding_inputs_sha256")
+    if stored_corpus_digest is None and stored_embedding_digest is None:
+        return True
+
+    stored_sections = payload["sections"]
+    current = indexed_sections(records, rag_root)
+    if stored_corpus_digest is not None and stored_corpus_digest != _legacy_corpus_sha256(current):
+        return False
+    expected = stored_embedding_digest if stored_embedding_digest is not None else _embedding_inputs_sha256(stored_sections)
+    return expected == _embedding_inputs_sha256(current)
 
 
 def write_semantic_index(
     sections: Sequence[Mapping[str, Any]], output: Path, *, model: str = DEFAULT_MODEL
 ) -> None:
     """Write deterministic local section index payload."""
-    corpus = [
-        {key: item.get(key) for key in ("case_id", "section", "text", "path")}
-        for item in sections
-    ]
-    dimensions = len(sections[0].get("embedding", [])) if sections else 0
+    vectors = [item.get("embedding") for item in sections]
+    _validate_embedding_batch(vectors, len(sections))
+    dimensions = len(vectors[0]) if vectors else 0
+    corpus_sha256 = _legacy_corpus_sha256(sections)
     payload = {
         "version": 1,
         "model": model,
         "embedding_dimensions": dimensions,
-        "corpus_sha256": hashlib.sha256(
-            json.dumps(corpus, ensure_ascii=False, sort_keys=True).encode("utf-8")
-        ).hexdigest(),
+        "corpus_sha256": corpus_sha256,
+        "embedding_inputs_sha256": _embedding_inputs_sha256(sections),
         "sections": list(sections),
     }
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    output.write_text(
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
 
 
 def load_semantic_index(path: Path) -> Dict[str, Any]:
-    """Load and minimally validate a generated semantic section index."""
+    """Load and validate a generated semantic section index."""
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
@@ -230,10 +281,16 @@ def load_semantic_index(path: Path) -> Dict[str, Any]:
     if not isinstance(payload, dict) or not isinstance(payload.get("sections"), list):
         raise SemanticIndexError("语义索引缺少 sections 数组")
     dimensions = payload.get("embedding_dimensions")
-    if not isinstance(dimensions, int) or dimensions < 1:
+    if not isinstance(dimensions, int) or isinstance(dimensions, bool) or dimensions < 1:
         raise SemanticIndexError("语义索引缺少有效 embedding_dimensions")
-    if any(len(item.get("embedding", [])) != dimensions for item in payload["sections"]):
-        raise SemanticIndexError("语义索引包含维度不一致的 embedding")
+    for item in payload["sections"]:
+        if not isinstance(item, dict) or not _valid_embedding_vector(item.get("embedding")):
+            raise SemanticIndexError("语义索引包含无效 embedding")
+        if len(item["embedding"]) != dimensions:
+            raise SemanticIndexError("语义索引包含维度不一致的 embedding")
+    digest = payload.get("embedding_inputs_sha256")
+    if digest is not None and digest != _embedding_inputs_sha256(payload["sections"]):
+        raise SemanticIndexError("语义索引内容与 embedding_inputs_sha256 不一致")
     return payload
 
 

@@ -5,8 +5,8 @@ architect: OPEN建筑事务所
 design_team: 李虎、黄文菁（主持建筑师）
 year: 2019
 location: 广东深圳坪山, 中国
-area_m2:
-site_area_m2:
+area_m2: 23542
+site_area_m2: 14302
 floors: 资料未提供
 building_height:
 type: [performing-arts, cultural-center]
@@ -15,74 +15,78 @@ strategy: [public-space, terrace, landscape-integration]
 problem: [public-access, program-integration, indoor-outdoor]
 quality: ★★★★
 sources:
-  - name: gooood
+  - name: gooood 项目介绍与参数
     url: https://www.gooood.cn/pingshan-performing-arts-center-open-architecture.htm
-    accessed: 2026-08-12
+    accessed: 2026-11-28
+  - name: OPEN Architecture 项目页
+    url: https://www.openarch.com/en/task/121
+    accessed: 2026-11-28
 images:
+  - { kind: analysis, caption: "#24 功能流线分析图 / OPEN建筑事务所", url: "https://oss.gooood.cn/uploads/2020/09/24-Pingshan-Performing-Arts-Center_OPEN-Architecture-960x622.jpg" }
   - { kind: photo, url: "https://oss.gooood.cn/uploads/2020/09/03-Pingshan-Performing-Arts-Center_OPEN-Architecture-960x640.jpg" }
-summary: 把剧场由单一演出容器改为可日常使用的多孔公共文化建筑，以步道串联花园、平台、教育与经营空间，并用适应深圳气候的双层表皮和绿化屋顶组织室内外环境。
+  - { kind: floor-plan, caption: "#26 二层平面 / Lobby Level Plan", url: "https://oss.gooood.cn/uploads/2020/09/26-Pingshan-Performing-Arts-Center_OPEN-Architecture.jpg", credit: "OPEN建筑事务所" }
+  - { kind: section, caption: "#27 剧场剖面", url: "https://oss.gooood.cn/uploads/2020/09/27-Pingshan-Performing-Arts-Center_OPEN-Architecture.jpg", credit: "OPEN建筑事务所" }
+summary: 以公共步道串联广场、各层户外花园和屋顶，在大剧院周边布置黑盒剧场、文化教育、排练和餐饮。
 ---
 
 # 坪山演艺中心（Pingshan Performing Arts Center）
 
 ## 1. 初始条件
 
-项目位于深圳坪山新区。OPEN通过竞赛取得设计，后在原单一剧院任务中加入市民文化教育空间、餐厅和咖啡等经营功能；具体面积、用地和层数资料未提供。
+项目位于深圳坪山，由 OPEN 建筑事务所设计。其官网列 2019 年完成。设计由单一剧院任务扩展至文化教育、排练和餐饮等使用。[OPEN 项目页](https://www.openarch.com/en/task/121)
 
 ## 2. 核心设计问题
 
-如何避免剧场只在演出时使用、平时远离大众的资源浪费，使专业演艺设施在非演出时仍成为可进入的城市公共空间。
+如何在满足专业剧场要求的同时，为演出以外的文化教育、城市步行和休憩安排可以独立组织的空间？
 
 ## 3. 核心设计意图
 
-设计以“打破地标式剧院类型”为目标，建设运营更可持续、对所有人开放的复合演艺中心，而非只服务购票观众（gooood）。
+OPEN 以“戏剧方盒”容纳大剧院，在主体周围设置跨层公共步道和花园，期望使剧场兼顾日常公共使用。[OPEN 项目页](https://www.openarch.com/en/task/121)
 
 ## 4. 概念 → 体量
 
-建筑被描述为“疏松多孔的盒子”，把不同标高的户外花园与平台插入体量中。公共步道贯穿并串联多种开放功能，形成比单一大厅更分散的体量关系。
+红褐木饰面的剧场构成主体，台塔穿出屋面。不同标高的花园和平台嵌入外部体量，可从 #24 概览它们与剧场盒体、屋顶及沿街边界的关系。[#24 功能流线分析图](https://oss.gooood.cn/uploads/2020/09/24-Pingshan-Performing-Arts-Center_OPEN-Architecture-960x622.jpg)
 
 ## 5. 体量 → 总图
 
-步道将一系列花园和平台接入建筑，并把公共空间延伸到不同高度。来源未公开可可靠转录的总平面、出入口方位、停车和市政接驳资料。
+#24 标出公众之园、室外剧场、音乐庭院、餐饮平台与上部花园。图中线路可用于研究广场至屋顶的设计到达。更完整的市政接驳与现场开放范围需运营和场地图件。[#24 功能流线分析图](https://oss.gooood.cn/uploads/2020/09/24-Pingshan-Performing-Arts-Center_OPEN-Architecture-960x622.jpg)
 
 ## 6. 总图 → 功能
 
-除剧场外，项目含演艺相关市民文化教育、餐厅和咖啡等经营空间；公共步道把它们与花园联系。各剧场座位数、排练/后台及功能面积资料未提供。
+大剧院是核心，另设黑盒剧场、排练、艺培、咖啡与餐厅。可在入口层定位教育与观演空间，再沿步道分析图核对外部花园及餐饮的接入位置。[设计说明](https://www.gooood.cn/pingshan-performing-arts-center-open-architecture.htm)
 
 ## 7. 功能 → 平面
 
-平面以公共步道和多点公共空间组织，不将所有到达集中于一个仅服务演出的门厅。来源未提供可可靠转录的房间表、柱网及平面尺寸；资料未提供。
+#26 图签为二层平面 Lobby Level Plan，标舞台、侧舞台、大剧院观众厅、黑盒剧场、两处门厅、舞蹈教室、化妆与后勤。可分别追踪观演入口、艺培入口及后台边界，精确路径需补其他层图纸。[#26 二层平面](https://oss.gooood.cn/uploads/2020/09/26-Pingshan-Performing-Arts-Center_OPEN-Architecture.jpg)
 
 ## 8. 平面 → 剖面
 
-不同高度的花园和平台进入建筑，说明剖面承担公共性分层及气候缓冲。各层标高、剧场净高、舞台塔楼和结构跨度资料未提供。
+#27 显示主舞台、台塔、主台仓、乐池、观众楼座、屋顶花园，以及化妆、设备和停车的相对标高。台塔越出屋面。将门厅、楼座、屋顶花园与剖面中的服务空间对应，净高、构件尺度及设备参数需详图。[#27 剧场剖面](https://oss.gooood.cn/uploads/2020/09/27-Pingshan-Performing-Arts-Center_OPEN-Architecture.jpg)
 
 ## 9. 平剖 → 立面与形体
 
-立面采用适应深圳气候的双层复合生态表皮：外层为V形剖面单元的穿孔铝板，用于遮挡夏季阳光并保持视觉通透和自然通风；绿化屋顶用于降低热负荷。
+设计方记载双层表皮外层为 V 形截面的穿孔铝板，用于过滤夏季日照并保留视觉与通风条件。绿化屋面用于减少热负荷。实际温度、通风量和能耗需性能资料。[设计说明](https://www.gooood.cn/pingshan-performing-arts-center-open-architecture.htm)
 
 ## 10. 人流与服务流线
 
-公共步道让不看演出的市民也可到达花园和经营/教育空间。演员、装台、货运、后台和观众安检的独立流线资料未提供。
+按图分别画观众到达、广场至屋顶的公共步道和图示后台区域。门禁、安检、实际开放时段、演职员和装台路径需运营依据和专项图核实。
 
 ## 11. 尺度与模数
 
-来源说明了双层表皮、V形单元和绿化屋顶，但未给出面积、开间、层高、剧场容量、舞台尺度或遮阳单元尺寸；资料未提供。
+OPEN 项目表列建筑面积 23,542 m²。项目发布列用地面积 14,302 m²、大剧院 1,200 座、黑盒剧场 260 座。舞台、墙体和结构的具体尺度需技术图纸。[OPEN 项目表](https://www.openarch.com/en/task/121) · [发布参数](https://www.gooood.cn/pingshan-performing-arts-center-open-architecture.htm)
 
 ## 12. 室内外关系
 
-花园、平台、公共步道、绿化屋顶和可通风表皮共同使室内外关系成为建筑基本组织，而不是门厅外的残余景观。具体开窗比例与热工数据资料未提供。
+用 #24 图示的户外花园和活动平台对读 #27 的屋顶、台塔及出入口高度，标出建筑内外相接的位置。植被、外层表皮和遮蔽策略的实际环境表现需专项证据。
 
 ## 13. 最值得学习的设计手法
 
-- 重新编排任务书，把教育、餐饮和日常公共空间作为剧场的核心功能。
-- 用贯通步道而非单一前厅组织多时段开放。
-- 让遮阳、自然通风和绿化屋顶参与立面形象与气候性能。
+在一张专业剧场剖面上标台塔、台仓、乐池与观众厅。另画广场至屋顶的步道展开图，沿用楼层基准对齐花园、教育和餐饮落点，再标出各段的管理边界。
 
 ## 14. 可以迁移到其他项目的方法
 
-适用于演出时段有限但需提高公共使用率的剧场/文化中心。迁移时应把收费边界、安防、噪声控制、后台物流和花园维护与公共步道一起校核。
+复合演艺建筑可先用场地平面定位日常到达，再以室内外两组路线检查演出与非演出时段的空间共享。根据运营方的开放安排和后台需求细化门位。
 
 ## 15. 不应该机械照搬的内容
 
-“多孔盒子”不自动带来开放性；在高温多雨气候中，平台与双层表皮需要防水、排烟、遮阳和维护设计。没有稳定运营计划时，额外经营空间可能反而成为闲置负担。
+屋顶花园、穿孔表皮及独立公共步道取决于气候、运营和专业剧场条件。地面接入、排水、排烟、遮阳和维护按新项目核实。
