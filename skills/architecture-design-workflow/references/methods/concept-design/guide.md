@@ -37,6 +37,6 @@
 
 ## 按问题选读
 
-- 比例、序列、空间主次和构成见[建筑创作](design-studio.md)、[空间组合](spatial-composition-theory.md)和[空间操作](spatial-operations.md)。
+- 比例、序列、空间主次和构成见[建筑创作](design-studio.md)、[空间组合](spatial-composition-theory.md)和[空间操作](spatial-operations.md)。想看选图与局部试画的具体例子，可读[概念试画](../production-notes-concept-design.md)。
 - 立面与群体、庭园与场所见[立面与群体](facade-and-ensemble.md)、[园林空间](garden-space.md)。
 - 建筑类型与图面表达见[类型设计资料](building-type-study.md)、[草图与建筑表现](sketch-and-representation.md)。

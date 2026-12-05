@@ -1,62 +1,23 @@
-# 内部专业资料
+# 专业资料索引
 
-按当前问题选读。规范研究须核现行适用性；历史软件条件须重新发现。
+当前工作从[任务索引](process/PIPELINE_WORKFLOW.md)进入。这里按问题补查专业资料。
 
-- [editable-delivery.md](editable-delivery.md)
-- [methods/building-code-check/guide.md](methods/building-code-check/guide.md)
-- [methods/concept-design/guide.md](methods/concept-design/guide.md)
-- [methods/drawing-standard/guide.md](methods/drawing-standard/guide.md)
-- [methods/kindergarten-design/guide.md](methods/kindergarten-design/guide.md)
-- [methods/museum-design/guide.md](methods/museum-design/guide.md)
-- [methods/production-notes-concept-design.md](methods/production-notes-concept-design.md)
-- [methods/production-notes-drawing-production.md](methods/production-notes-drawing-production.md)
-- [methods/production-notes-presentation.md](methods/production-notes-presentation.md)
-- [methods/production-notes-visualization.md](methods/production-notes-visualization.md)
-- [methods/render-fidelity/guide.md](methods/render-fidelity/guide.md)
-- [methods/revit-expert/guide.md](methods/revit-expert/guide.md)
-- [methods/revit-expert/references/advanced-workflows.md](methods/revit-expert/references/advanced-workflows.md)
-- [methods/revit-expert/references/bim-competition-fastwork.md](methods/revit-expert/references/bim-competition-fastwork.md)
-- [methods/revit-expert/references/fbx-export-render.md](methods/revit-expert/references/fbx-export-render.md)
-- [methods/revit-expert/references/revit-mcp-patterns.md](methods/revit-expert/references/revit-mcp-patterns.md)
-- [methods/revit-expert/references/revit-mcp-revit2021-validated.md](methods/revit-expert/references/revit-mcp-revit2021-validated.md)
-- [methods/revit-final-check/guide.md](methods/revit-final-check/guide.md)
-- [methods/revit-model-hardening/guide.md](methods/revit-model-hardening/guide.md)
-- [methods/revit-model-hardening/references/graphic-hierarchy-revit.md](methods/revit-model-hardening/references/graphic-hierarchy-revit.md)
-- [methods/revit-model-hardening/references/revit-api-field-notes.md](methods/revit-model-hardening/references/revit-api-field-notes.md)
-- [methods/scheme-development/guide.md](methods/scheme-development/guide.md)
-- [presentation.md](presentation.md)
-- [process/CONCEPT_WORKFLOW.md](process/CONCEPT_WORKFLOW.md)
-- [process/FEEDBACK_WORKFLOW.md](process/FEEDBACK_WORKFLOW.md)
-- [从方案到制图](process/SCHEME_TO_DRAWINGS.md)
-- [process/PIPELINE_WORKFLOW.md](process/PIPELINE_WORKFLOW.md)
-- [process/SCHEME_DRAWING_REVIEW.md](process/SCHEME_DRAWING_REVIEW.md)
-- [production.md](production.md)
-- [project-state.md](project-state.md)
-- [RAG.md](RAG.md)
-- [research/blender-upscale/blender-mcp-survey.md](research/blender-upscale/blender-mcp-survey.md)
-- [research/blender-upscale/upscaler-survey.md](research/blender-upscale/upscaler-survey.md)
-- [research/building-codes/01-gb55037-fire.md](research/building-codes/01-gb55037-fire.md)
-- [research/building-codes/02-gb50352-general.md](research/building-codes/02-gb50352-general.md)
-- [research/building-codes/03-gb50763-accessibility.md](research/building-codes/03-gb50763-accessibility.md)
-- [research/building-codes/04-sunlight.md](research/building-codes/04-sunlight.md)
-- [research/building-codes/05-museum.md](research/building-codes/05-museum.md)
-- [research/building-codes/06-kindergarten.md](research/building-codes/06-kindergarten.md)
-- [research/building-codes/07-school.md](research/building-codes/07-school.md)
-- [research/building-codes/08-library.md](research/building-codes/08-library.md)
-- [research/revit-materials/01-native-components.md](research/revit-materials/01-native-components.md)
-- [research/revit-materials/02-families.md](research/revit-materials/02-families.md)
-- [research/revit-materials/03-groups-arrays.md](research/revit-materials/03-groups-arrays.md)
-- [research/revit-materials/04-view-templates.md](research/revit-materials/04-view-templates.md)
-- [research/revit-materials/05-schedules.md](research/revit-materials/05-schedules.md)
-- [research/revit-materials/06-sheets.md](research/revit-materials/06-sheets.md)
-- [research/revit-materials/07-bim-competition.md](research/revit-materials/07-bim-competition.md)
-- [research/revit-materials/08-dynamo.md](research/revit-materials/08-dynamo.md)
-- [research/revit-materials/09-coursework.md](research/revit-materials/09-coursework.md)
-- [research/revit-materials/10-pitfalls.md](research/revit-materials/10-pitfalls.md)
-- [resources.md](resources.md)
-- [TOOLS.md](TOOLS.md)
-- [verification.md](verification.md)
+## 设计与场地
 
-案例库：[资料与检索说明](../assets/knowledge/architecture-case-rag/README.md)。
-设计知识库：[条目](knowledge/design-knowledge.md)与[读写说明](knowledge/README.md)。
-历史工程证据保存在维护者私有归档中（开发检出为 `assets/history`），不随公开发行版提供；只用于追溯，不作为当前指令。
+- [案例检索](RAG.md) · [资源配置](resources.md) · [设计知识库](knowledge/README.md)。
+- [概念设计](methods/concept-design/guide.md) · [方案深化](methods/scheme-development/guide.md) · [方案评审](spatial-review.md)。
+- [场地、道路与高程](site-terrain.md) · [几何与面积](geometry-area.md)。
+- [规范自查与类型条文索引](methods/building-code-check/guide.md) · [博物馆设计](methods/museum-design/guide.md) · [幼儿园设计](methods/kindergarten-design/guide.md)。条文适用性按实际地区、任务和现行依据核实。
+
+## 建模、制图与交付
+
+- [复杂形态与 Blender／Revit 协同](production.md) · [工具与宿主验证](TOOLS.md) · [Revit 原生建模](methods/revit-expert/guide.md) · [Revit 模型整理](methods/revit-model-hardening/guide.md)。
+- [方案与图纸对读](process/SCHEME_DRAWING_REVIEW.md) · [制图标准](methods/drawing-standard/guide.md) · [Revit 图纸复核](methods/revit-final-check/guide.md)。
+- [建筑表现与实模对照](methods/render-fidelity/guide.md) · [视觉实验](visual-studies.md) · [分析图选法](methods/production-notes-presentation.md) · [展板与图册排版](presentation.md)。
+- [可编辑交付](editable-delivery.md) · [验证方法](verification.md) · [项目状态](project-state.md) · [反馈记录](process/FEEDBACK_WORKFLOW.md)。
+
+## 研究与历史实测
+
+- [Blender MCP 历史调研](research/blender-upscale/blender-mcp-survey.md) · [图像放大历史调研](research/blender-upscale/upscaler-survey.md) · [既往 Revit 连接实测](methods/revit-expert/references/revit-mcp-revit2021-validated.md) · [课程项目回顾](practice-audit.md)。历史版本、配置和结果按当时记录理解，当前能力按目标宿主核实。
+- Revit 研究笔记：[原生构件](research/revit-materials/01-native-components.md) · [族](research/revit-materials/02-families.md) · [组与阵列](research/revit-materials/03-groups-arrays.md) · [视图模板](research/revit-materials/04-view-templates.md) · [明细表](research/revit-materials/05-schedules.md) · [图纸](research/revit-materials/06-sheets.md) · [竞赛](research/revit-materials/07-bim-competition.md) · [Dynamo](research/revit-materials/08-dynamo.md) · [课程设计](research/revit-materials/09-coursework.md) · [常见问题](research/revit-materials/10-pitfalls.md)。
+- 私有项目图纸与模型通过维护者的项目档案追溯。

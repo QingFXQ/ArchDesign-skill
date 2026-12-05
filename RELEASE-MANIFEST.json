@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-01T02:26:19+00:00",
-  "source_head": "0ef1ae08ac9fbbe28580e71e3c0d5f3d8a8eb01e",
+  "built_at": "2026-12-05T07:31:24+00:00",
+  "source_head": "b34bf18f2b689aaa9338ad525786ee909e384592",
   "files": [
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
@@ -940,8 +940,8 @@
     },
     {
       "path": "skills/architecture-design-workflow/CHANGELOG.md",
-      "bytes": 1485,
-      "sha256": "d82244e996aff3666954bcc954cc19c50059abe1d3d8decd07e34fc15c0542a4"
+      "bytes": 1768,
+      "sha256": "01cc924c757fe3e34e61f7fcb19fcc890530ab0dafcfec31c134b32ee09478de"
     },
     {
       "path": "skills/architecture-design-workflow/README.md",
@@ -970,8 +970,8 @@
     },
     {
       "path": "skills/architecture-design-workflow/references/library.md",
-      "bytes": 4838,
-      "sha256": "c6978fa07bb9a37b78babb14521c8ecf38e36d50e97e93de192b0a8879afdab5"
+      "bytes": 2627,
+      "sha256": "22e3eeb71435c778f7984b415deda0a1310fd5e216ab58103802d0a7d14bee99"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/building-code-check/guide.md",
@@ -1000,8 +1000,8 @@
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/concept-design/guide.md",
-      "bytes": 4616,
-      "sha256": "6d1893c1b45f760da88d85fe4574c9c4ff57ce5627cc52a96b9430958baa77ff"
+      "bytes": 4723,
+      "sha256": "3cad4d0bbed2b33ccf3a3d0be01878319e8696337f8cac3c9374459f15539b7d"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/concept-design/precedent-transfer.md",
@@ -1050,8 +1050,8 @@
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/production-notes-drawing-production.md",
-      "bytes": 1754,
-      "sha256": "458d52e086478d13781bd8c2a067e4b6eb514114e1752882958d46acb34564e7"
+      "bytes": 214,
+      "sha256": "cc00cf8493feed441efb8fad3133d4a9adef6d9ef0397b174f56a136a247178c"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/production-notes-presentation.md",
@@ -1060,13 +1060,13 @@
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/production-notes-visualization.md",
-      "bytes": 1710,
-      "sha256": "f7e2dc8094ae3990aa7c107d1bd719e177c0373fa879b0ff5b0f13f4c37db779"
+      "bytes": 216,
+      "sha256": "acd53d0552f0417ab5a9a75ddc5252d00850a1b4a82009901dbf1ebcbd752962"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/render-fidelity/guide.md",
-      "bytes": 2462,
-      "sha256": "17e34bb7a45d1ea2ffe1f15721687ff92e1e19abaf77e4da1b3e5957dadd0106"
+      "bytes": 2844,
+      "sha256": "ff526fe6f7001d902c014423378be7be161fe46b2443725c79a86cdc0bc3b56b"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/revit-expert/guide.md",
@@ -1085,8 +1085,8 @@
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/revit-expert/references/fbx-export-render.md",
-      "bytes": 3835,
-      "sha256": "6a16641f3984f55c3a1e5cd69cd3a3dd00cdc7254de99ee6e8ff166c39135d4d"
+      "bytes": 3759,
+      "sha256": "60204df1ccf0e441386d7dc2f2fd57ef163317ff66b09b9bc6728e4b9a306e0b"
     },
     {
       "path": "skills/architecture-design-workflow/references/methods/revit-expert/references/revit-mcp-patterns.md",
@@ -1140,8 +1140,8 @@
     },
     {
       "path": "skills/architecture-design-workflow/references/process/CONCEPT_WORKFLOW.md",
-      "bytes": 1455,
-      "sha256": "300c05602090799cfd5a756409c91d39c5a7014cc66bab62fec7f3a21bfebda9"
+      "bytes": 272,
+      "sha256": "b55148f0408ad0d3d3aee67c66c6d17233137c95671ef5af81607edf2329e1a1"
     },
     {
       "path": "skills/architecture-design-workflow/references/process/FEEDBACK_WORKFLOW.md",
@@ -1150,23 +1150,23 @@
     },
     {
       "path": "skills/architecture-design-workflow/references/process/PIPELINE_WORKFLOW.md",
-      "bytes": 2485,
-      "sha256": "cf25a223cdfc15b826e6e02393ec8ce4e21f6bdd343a19d943f24cea72e9ddb6"
+      "bytes": 1364,
+      "sha256": "8369a1cde53e44967d6037c6aaa65e015a6e07141a32fa33f4acb2d7e1d2bfc0"
     },
     {
       "path": "skills/architecture-design-workflow/references/process/SCHEME_DRAWING_REVIEW.md",
-      "bytes": 3646,
-      "sha256": "f8220596e6866840a67e8c898428fd2881e34aaa08e0889ade5c6c955311b031"
+      "bytes": 4228,
+      "sha256": "5a6b3f80de5c95cd0ccb2d0aeb24a8f530e22c96e04db0831a8c8a029aad8de1"
     },
     {
       "path": "skills/architecture-design-workflow/references/process/SCHEME_TO_DRAWINGS.md",
-      "bytes": 2328,
-      "sha256": "df654fe125fd57c81feb2b00cdf371d334ada3c738a93227d3a127c1856e525f"
+      "bytes": 232,
+      "sha256": "6589c1062aea6e1acdc2e7cf7ed4d11f40a6b5c646bf5c9cdc0cd1ac4dacaaa5"
     },
     {
       "path": "skills/architecture-design-workflow/references/production.md",
-      "bytes": 6316,
-      "sha256": "d1d7b993ce6c8a3a15eb7f5c1e1a4deedb949e2aadc0f5f423a2a2e836c7dd8e"
+      "bytes": 14522,
+      "sha256": "0eda262febeec4112c27ae6995a9429a8b37d9831be83c654bd273c15030addb"
     },
     {
       "path": "skills/architecture-design-workflow/references/project-state.md",
@@ -1300,8 +1300,8 @@
     },
     {
       "path": "skills/architecture-design-workflow/references/TOOLS.md",
-      "bytes": 3108,
-      "sha256": "d29da8f5a81077dbeb16fa0f4cf85ec5b5200125f9de582400af38001c8988bc"
+      "bytes": 3172,
+      "sha256": "77fe93b56aa63326d788919c0f5d9d0b0259627a85fcf25561662eba5a9af087"
     },
     {
       "path": "skills/architecture-design-workflow/references/verification.md",
@@ -1439,5 +1439,5 @@
     "scripts/check_external_links.py",
     "skills/architecture-design-workflow/assets/history/"
   ],
-  "total_bytes": 47129300
+  "total_bytes": 47129203
 }

@@ -9,7 +9,7 @@
 | 原生族库 | `scripts/resources.py revit --query ... --revit 实际年份` | 外部工具查询结果和类型/文件 | 未绑定数据库或查询器明确失败；不静默创建空库 |
 | CAD | 环境提供的连接或宿主脚本；文档路径、单位、图层、块、坐标 | DWG重开、图层/块与尺寸查询、PDF视觉对照 | 不以SVG冒充DWG；无宿主时标记未验证 |
 | Revit | 环境连接；活动文档、宿主年版、恢复点、原生对象范围 | 提交后独立回读对象/参数/警告/保存，导出平剖三维 | Pending/超时先查事务和模态，有限诊断，不重放写入 |
-| Blender | 环境连接或本机Python；同版几何、坐标、稳定ID、机位 | 对象核查、保存重开、真实渲染及图纸一致 | 导入失败保留源；不让图像生成填补缺失几何 |
+| Blender | 本机 Blender CLI 批处理；按当前连接局部查询、取景或交互。见[建模与自动化](production.md) | 核实模、关键尺寸和保存重开；按问题显示所需视图 | 保留源文件，仅复查受影响的对象或文件后再重试 |
 | PDF/排版 | `scripts/check_layout.py layout.json --pdf boards.pdf` | 实际纸幅、边界、比例和碰撞报告，整板查看 | 自动报告不证明美感与字体完整 |
 | PSD | Photoshop/相应宿主；文字/置入/蒙版代表小样 | 保存重开后修改文字、替换图像、检查图层与PDF一致 | 未实测标记未验证，不能以扁平图冒充可编辑源 |
 | 项目状态与交付复核 | `scripts/project.py --root … artifact/require/review/check/deliver/status` | `status` 读取记录，`check` 对声明的排版与 PDF 生成检查记录，`deliver` 核对登记的成果与证据并返回状态 | 按 `errors` 核对缺失声明或证据；按任务需要使用该检查。交付文件另行导出和整理 |
