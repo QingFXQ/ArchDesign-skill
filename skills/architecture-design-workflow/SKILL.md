@@ -27,6 +27,8 @@ description: 从优秀建筑案例的完整图纸和作品集出发，提取可�
 
 ## 需要时打开
 
+- [Blender 自由形态与局部编辑](references/freeform-geometry.md)。
+- [构造与几何质量检查](references/structural-construction-qa.md)。
 - [几何与面积](references/geometry-area.md)、[场地专项](references/site-terrain.md)、[规范自查](references/methods/building-code-check/guide.md)和[专业资料](references/library.md)。
 - [工作流程](references/process/PIPELINE_WORKFLOW.md)、[工具入口](references/TOOLS.md)和[检查方法](references/verification.md)。项目采用版本、产物或故障记录工具时，从[项目状态](references/project-state.md)和[反馈](references/process/FEEDBACK_WORKFLOW.md)接续。
 - 评图成果按读者需要组织图面和短说明。技术依据、计算和待核事项按需要留在工作资料中。交付看整页、打印局部和平剖与模型的对应关系。案例用法与已验证经验可写回[知识库](references/knowledge/README.md)。

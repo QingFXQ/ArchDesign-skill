@@ -156,6 +156,51 @@ class GeometryTests(unittest.TestCase):
         self.assertEqual(result["area_m2"]["gross"], 184)
 
 
+class OfflineHelperTests(unittest.TestCase):
+    def test_sloped_member_inset_and_ruled_panel_residual(self):
+        from arch_geom_helpers import RuledSurface, member_end_inset
+        inset = member_end_inset([0, 0, 0], [1, 0, 1], .15, .225, [0, 1, 0], [0, 0, 1])
+        self.assertAlmostEqual(inset, .1125)
+        surface = RuledSurface([0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, .4])
+        panel = surface.quad_frame_residual(0, 1, 0, 1)
+        self.assertGreater(panel["out_of_plane_residual_m"], 0)
+
+    def test_opening_decomposition_preserves_wall_area(self):
+        from arch_geom_helpers import signed_area_2d, wall_pieces_convex
+        wall = [(0, 0), (10, 0), (10, 4), (0, 4)]
+        pieces = wall_pieces_convex(wall, [(3, 6, 1, 3)])
+        self.assertAlmostEqual(sum(abs(signed_area_2d(p)) for p in pieces), 34)
+
+    def test_sat_four_relations_and_rotated_bearing(self):
+        import numpy as np
+        from arch_geom_helpers import OrientedBox, sat_box_relation
+        def make(name, center, axes=None, half=(.5, .5, .1)):
+            return OrientedBox(name, np.asarray(center, float), np.eye(3) if axes is None else axes, np.asarray(half, float))
+        base = make("base", [0, 0, 0])
+        self.assertEqual(sat_box_relation(base, make("top", [0, 0, .2]))["status"], "effective_bearing")
+        self.assertEqual(sat_box_relation(base, make("embed", [0, 0, .19]))["status"], "interpenetration")
+        self.assertEqual(sat_box_relation(base, make("side", [1, 0, 0]))["status"], "surface_contact_only")
+        self.assertEqual(sat_box_relation(base, make("away", [0, 0, .21]))["status"], "separated")
+        angle = np.pi / 4
+        rotated = np.array([[np.cos(angle), -np.sin(angle), 0], [np.sin(angle), np.cos(angle), 0], [0, 0, 1]])
+        self.assertEqual(sat_box_relation(make("wide", [0, 0, 0], rotated, (1, 1, .1)),
+                                          make("rotated", [1.2, 0, .2], rotated, (1, 1, .1)))["status"],
+                         "effective_bearing")
+
+    def test_visual_effect_no_effect_visible_noise_and_small_roi(self):
+        import numpy as np
+        from visual_effect_check import evaluate_visual_effect
+        a = np.zeros((32, 32, 3), dtype=np.uint8)
+        b = a.copy()
+        roi = np.ones((32, 32), dtype=np.uint8)
+        self.assertEqual(evaluate_visual_effect(a, b, a, roi)["verdict"], "NO_EFFECT")
+        changed = a.copy(); changed[8:24, 8:24] = 100
+        self.assertEqual(evaluate_visual_effect(a, b, changed, roi)["verdict"], "VISIBLE")
+        noisy = b.copy(); noisy[::2] = 80
+        self.assertEqual(evaluate_visual_effect(a, noisy, a, roi)["reason"], "baseline_noise_too_high")
+        self.assertEqual(evaluate_visual_effect(a, b, a, np.zeros_like(roi))["reason"], "too_few_pixels")
+
+
 class StageTests(unittest.TestCase):
     def test_revision_advances_by_stage_and_revisiting_history_keeps_lineage(self):
         state = new_project(["concept", "develop"])
