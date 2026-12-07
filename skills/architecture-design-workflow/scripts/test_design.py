@@ -320,5 +320,88 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(routes(data)["issues"][0]["code"], "join_gap")
 
 
+class SurfaceCraftAdapterTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import surfacecraft_cli
+        cls.adapter = surfacecraft_cli
+
+    def test_metre_obj_scales_coordinates_and_keeps_geometry_only(self):
+        with TemporaryDirectory() as folder:
+            source = Path(folder) / "roof.obj"
+            scaled = Path(folder) / "roof_mm.obj"
+            source.write_text(
+                "# tiny roof\nv 1 0 0\nv 0 2 0\nv 0 0 0.5\n"
+                "vt 0 0\nvn 0 0 1\nf 1/1/1 2/1/1 3/1/1\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(self.adapter.scale_obj_to_mm(source, scaled), 3)
+            lines = scaled.read_text(encoding="ascii").splitlines()
+            self.assertEqual(lines[1:4], ["v 1000 0 0", "v 0 2000 0", "v 0 0 500"])
+            self.assertEqual(lines[4], "f 1 2 3")
+            self.assertFalse(any(line.startswith(("vt ", "vn ")) for line in lines))
+
+    def test_nonfinite_vertex_is_rejected(self):
+        with TemporaryDirectory() as folder:
+            source = Path(folder) / "bad.obj"
+            scaled = Path(folder) / "bad_mm.obj"
+            source.write_text("v 0 nan 1\nv 1 0 0\nv 0 1 0\nf 1 2 3\n", encoding="ascii")
+            with self.assertRaisesRegex(ValueError, "Invalid OBJ vertex at line 1"):
+                self.adapter.scale_obj_to_mm(source, scaled)
+
+    def test_batch_has_default_sized_order_and_explicit_millimetres(self):
+        batch = self.adapter.build_autosurface_batch(36, 350)
+        commands = batch["commands"]
+        self.assertEqual(
+            [item["command"] for item in commands],
+            ["mesh.import", "quad.create", "surface.auto", "export.step", "import.step",
+             "deviation.stats", "surface.thicken", "export.step", "import.step"],
+        )
+        self.assertEqual(commands[0]["params"]["units"], "mm")
+        self.assertEqual(commands[0]["params"]["path"], "roof_mm.obj")
+        self.assertEqual(commands[1]["params"]["target_quads"], 36)
+        self.assertEqual(commands[2]["params"]["tolerance"], 5.0)
+        self.assertEqual(commands[5]["params"]["against"], 4)
+        self.assertEqual(commands[5]["params"]["facing"], False)
+        self.assertEqual(commands[6]["params"]["thickness"], 350)
+
+    @staticmethod
+    def valid_fit_report():
+        results = [
+            {"vertices": 3, "source_units": "mm", "scale_factor": 1.0,
+             "bbox_min": [0, 0, 0], "bbox_max": [1000, 1000, 500]}, {},
+            {"blocks": [{"patches": 2}], "within_tolerance": True, "max": 4.5}, {},
+            {"bodies": [4], "refused": []},
+            {"stats": {"min": -4.0, "max": 4.5, "rms": 2.0, "count": 3,
+                       "unmeasured": 0, "not_facing": 0}},
+            {"faces": 6}, {"content": "solids", "bodies": 1},
+            {"bodies": [5], "faces": [6], "refused": []},
+        ]
+        return {"ok": True, "steps": [
+            {"ok": True, "command": str(i), "result": result} for i, result in enumerate(results)
+        ]}
+
+    def test_fit_gates_negative_deviation_unmeasured_samples_and_bad_solid(self):
+        base = self.valid_fit_report()
+        accepted = self.adapter.evaluate_autosurface_report(base, 3)
+        self.assertTrue(accepted["passed"])
+        self.assertEqual(accepted["step_sheet_max_abs_mm"], 4.5)
+
+        cases = []
+        too_negative = deepcopy(base)
+        too_negative["steps"][5]["result"]["stats"]["min"] = -5.01
+        cases.append(("negative deviation magnitude", too_negative))
+        missing = deepcopy(base)
+        missing["steps"][5]["result"]["stats"]["unmeasured"] = 1
+        cases.append(("unmeasured vertex", missing))
+        bad_solid = deepcopy(base)
+        bad_solid["steps"][8]["result"]["refused"] = ["body rejected"]
+        cases.append(("refused STEP solid", bad_solid))
+        for label, report in cases:
+            with self.subTest(label=label):
+                result = self.adapter.evaluate_autosurface_report(report, 3)
+                self.assertFalse(result["passed"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
