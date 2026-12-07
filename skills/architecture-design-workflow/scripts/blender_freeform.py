@@ -98,25 +98,22 @@ def attach_lattice_and_stack(roof_obj, ctrl_coll, cantilever_lift_m: float = 1.2
 
     mod_sol = roof_obj.modifiers.new("Solidify", "SOLIDIFY")
     mod_sol.thickness = 0.35
-    mod_sol.offset = -1.0  # Grow thickness downward from master top surface
+    mod_sol.offset = -1.0  # Keep the original loft as the underside of this one-sided shell.
     return lat_obj
 
 
-def add_gn_ridge_rib(struct_coll, span_x: float = 30.0):
-    """Create a Bezier spine curve + Blender 5.2/5.3 Geometry Nodes swept structural rib."""
-    curve_data = bpy.data.curves.new("CTRL-Spine_Curve", type="CURVE")
-    curve_data.dimensions = "3D"
-    curve_data.resolution_u = 24
-    spline = curve_data.splines.new("BEZIER")
-    spline.bezier_points.add(2)
-    coords = [(0.0, 0.0, 0.0), (span_x / 2, 0.0, 3.6), (span_x, 0.0, 8.2)]
-    for pt, co in zip(spline.bezier_points, coords):
-        pt.co = co
-        pt.handle_left_type = "AUTO"
-        pt.handle_right_type = "AUTO"
+def add_gn_ridge_rib(roof, struct_coll):
+    """Sweep an editable profile along the evaluated roof's underside centreline."""
+    mesh = roof.data
+    centerline = mesh.attributes.new("Ridge_Centreline", "BOOLEAN", "EDGE")
+    for edge, mark in zip(mesh.edges, centerline.data):
+        mark.value = all(mesh.vertices[index].co.y == 0.0 for index in edge.vertices)
+    outer_shell = roof.vertex_groups.new(name="VG_RIDGE_OUTER_SHELL")
+    roof.modifiers["Solidify"].shell_vertex_group = outer_shell.name
 
-    curve_obj = bpy.data.objects.new("STR-Spine_Rib", curve_data)
-    struct_coll.objects.link(curve_obj)
+    rib = bpy.data.objects.new("STR-Spine_Rib", bpy.data.meshes.new("STR-Spine_Rib_Mesh"))
+    struct_coll.objects.link(rib)
+    rib.parent = roof
 
     ng = bpy.data.node_groups.new("GN_Arch_Swept_Rib", "GeometryNodeTree")
     ng.is_modifier = True
@@ -130,20 +127,59 @@ def add_gn_ridge_rib(struct_coll, span_x: float = 30.0):
     nodes, links = ng.nodes, ng.links
     n_in = nodes.new("NodeGroupInput")
     n_out = nodes.new("NodeGroupOutput")
+    n_roof = nodes.new("GeometryNodeObjectInfo")
+    n_roof.transform_space = "RELATIVE"
+    n_roof.inputs["Object"].default_value = roof
+    n_centerline = nodes.new("GeometryNodeInputNamedAttribute")
+    n_centerline.data_type = "BOOLEAN"
+    n_centerline.inputs["Name"].default_value = centerline.name
+    n_shell = nodes.new("GeometryNodeInputNamedAttribute")
+    n_shell.data_type = "FLOAT"
+    n_shell.inputs["Name"].default_value = outer_shell.name
+    n_underside = nodes.new("FunctionNodeBooleanMath")
+    n_underside.operation = "NOT"
+    n_intersection = nodes.new("FunctionNodeBooleanMath")
+    n_intersection.operation = "AND"
+    n_path = nodes.new("GeometryNodeMeshToCurve")
+    n_normal = nodes.new("GeometryNodeSetCurveNormal")
+    n_normal.inputs["Mode"].default_value = "Z Up"
     n_rect = nodes.new("GeometryNodeCurvePrimitiveQuadrilateral")
     n_rect.mode = "RECTANGLE"
+    n_offset = nodes.new("ShaderNodeMath")
+    n_offset.operation = "MULTIPLY"
+    # Seat the top of the rib slightly into the underside to keep the contact closed.
+    n_offset.inputs[1].default_value = 0.45
+    n_translation = nodes.new("ShaderNodeCombineXYZ")
+    n_profile = nodes.new("GeometryNodeTransform")
     n_c2m = nodes.new("GeometryNodeCurveToMesh")
     n_c2m.inputs["Fill Caps"].default_value = True
 
+    links.new(n_roof.outputs["Geometry"], n_path.inputs["Mesh"])
+    links.new(n_centerline.outputs["Attribute"], n_intersection.inputs[0])
+    links.new(n_shell.outputs["Attribute"], n_underside.inputs[0])
+    links.new(n_underside.outputs["Boolean"], n_intersection.inputs[1])
+    links.new(n_intersection.outputs["Boolean"], n_path.inputs["Selection"])
+    links.new(n_path.outputs["Curve"], n_normal.inputs["Curve"])
     links.new(n_in.outputs["RibWidth"], n_rect.inputs["Width"])
     links.new(n_in.outputs["RibDepth"], n_rect.inputs["Height"])
-    links.new(n_in.outputs["Geometry"], n_c2m.inputs["Curve"])
-    links.new(n_rect.outputs["Curve"], n_c2m.inputs["Profile Curve"])
+    links.new(n_in.outputs["RibDepth"], n_offset.inputs[0])
+    links.new(n_offset.outputs["Value"], n_translation.inputs["Y"])
+    links.new(n_translation.outputs["Vector"], n_profile.inputs["Translation"])
+    links.new(n_rect.outputs["Curve"], n_profile.inputs["Geometry"])
+    links.new(n_normal.outputs["Curve"], n_c2m.inputs["Curve"])
+    links.new(n_profile.outputs["Geometry"], n_c2m.inputs["Profile Curve"])
     links.new(n_c2m.outputs["Mesh"], n_out.inputs["Geometry"])
 
-    mod = curve_obj.modifiers.new("GN_Rib", "NODES")
+    n_roof.location, n_centerline.location, n_shell.location = (-960, 540), (-960, 280), (-960, 80)
+    n_underside.location, n_intersection.location = (-730, 80), (-510, 260)
+    n_path.location, n_normal.location = (-290, 540), (-90, 540)
+    n_in.location, n_rect.location = (-960, -190), (-730, -190)
+    n_offset.location, n_translation.location, n_profile.location = (-730, -410), (-510, -410), (-290, -190)
+    n_c2m.location, n_out.location = (120, 320), (340, 320)
+
+    mod = rib.modifiers.new("GN_Rib", "NODES")
     mod.node_group = ng
-    return curve_obj
+    return rib
 
 
 def roof_snapshot(obj, fixed_index=None):
@@ -281,7 +317,7 @@ def build_scene(span_x, span_y):
     controls.hide_render = True
     roof = build_lofted_roof(ensure_collection("Hero_Shell"), span_x=span_x, span_y=span_y)
     attach_lattice_and_stack(roof, controls)
-    rib = add_gn_ridge_rib(ensure_collection("Derived_Structure"), span_x=span_x)
+    rib = add_gn_ridge_rib(roof, ensure_collection("Derived_Structure"))
     node = next(node for node in rib.modifiers["GN_Rib"].node_group.nodes
                 if node.bl_idname == "GeometryNodeCurveToMesh")
     return {"roof": mesh_summary(roof), "rib": mesh_summary(rib),
