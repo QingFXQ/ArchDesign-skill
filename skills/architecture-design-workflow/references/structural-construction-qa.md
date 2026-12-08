@@ -13,4 +13,25 @@
 
 SAT 将构件对分类为穿透、有效支承、仅表面贴触或分离。有效支承需满足输入的接触容差、支承方向及实际相向面水平投影的最窄重叠宽度，而非包围盒宽度；默认穿透容差 1 mm、接触容差 3 mm、最窄投影支承宽 50 mm，支承方向竖向分量至少 0.85。前三项可按项目尺寸与容差输入调整，所有这些值均属于几何筛查口径。接触不等于可靠传力，碰撞或分离也需结合预埋、榫接和构造意图判读。该工具不验证荷载、连接承载力、稳定性或规范符合性，不能替代结构工程师计算。
 
+## 栅格疏散距离
+
+连通可达 ≠ 疏散步行距离达标。根据实际楼层净轮廓、墙体或固定障碍、挑空、后勤禁入区及安全出口布置，计算单层待检查区域到最近出口的绕行距离。限值须按项目所在地适用规范、建筑用途及实际疏散场景输入。检查门洞和狭窄通道是否在栅格中保留，临界路线用更细栅格和实测平面复核。距离按相邻格中心累加，斜向步进要求两侧格均可通行。
+
+从 Skill 根目录运行下例。把示例距离限值换成项目的实际输入。
+
+```python
+import sys
+
+sys.path.insert(0, "scripts")
+from arch_geom_helpers import verify_egress_floor
+
+floor = [(0, 0), (12, 0), (12, 8), (0, 8)]
+wall = [(5, 0), (5.25, 0), (5.25, 6), (5, 6)]
+result = verify_egress_floor(floor, [wall], [(0.25, 0.25)], limit_m=14, res_m=0.5)
+distances = result["distance_field_m"]
+print(result["passed"], result["max_travel_m"], result["unreachable_cells"])
+```
+
+已有格网时可用 `verify_egress_dijkstra(walkable_mask, exits_rc, res_m=..., limit_m=...)`。出口零距离从出口格起算。距离场以米计，阻挡格为 `NaN`，不可达的待检查格为 `inf` 并触发失败。绘制热力图时，行沿 +Y，列沿 +X，`origin_xy_m` 是左下角格点。详见[建筑规范专项核查](methods/building-code-check/guide.md)。
+
 来源：CraftBot，MIT License，Copyright (c) 2026 Luka Piskorec；相关实现的完整许可声明见脚本。

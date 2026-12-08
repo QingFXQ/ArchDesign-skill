@@ -403,5 +403,145 @@ class SurfaceCraftAdapterTests(unittest.TestCase):
                 self.assertFalse(result["passed"])
 
 
+
+@unittest.skipUnless(importlib.util.find_spec("numpy"), "NumPy unavailable")
+class NewWorkflowRegressionTests(unittest.TestCase):
+    def test_egress_winding_path_exceeds_limit_and_blocked_diagonal_prevents_corner_crossing(self):
+        import numpy as np
+        from arch_geom_helpers import verify_egress_dijkstra
+        winding = np.ones((9, 9), dtype=bool)
+        winding[1:8, 4] = False
+        winding[4, 4] = True
+        measured = verify_egress_dijkstra(winding, [(0, 0)], res_m=1.0, limit_m=8.0)
+        self.assertFalse(measured["passed"])
+        self.assertGreater(measured["max_travel_m"], 8.0)
+
+        isolated = np.array([[True, False], [False, True]])
+        blocked = verify_egress_dijkstra(isolated, [(0, 0)], res_m=1.0, limit_m=5.0)
+        self.assertFalse(blocked["passed"])
+        self.assertEqual(blocked["unreachable_cells"], 1)
+        self.assertTrue(np.isinf(blocked["distance_field_m"][1, 1]))
+        self.assertTrue(np.isnan(blocked["distance_field_m"][0, 1]))
+
+    @unittest.skipUnless(importlib.util.find_spec("scipy"), "SciPy unavailable")
+    @unittest.skipUnless(importlib.util.find_spec("shapely"), "Shapely unavailable")
+    def test_laguerre_targets_balance(self):
+        import numpy as np
+        from shapely.geometry import Polygon
+        from layout_solvers import solve_laguerre_power_diagram
+        sites = np.array([[1., 5.], [5., 5.], [9., 5.]])
+        anchors = np.array([[1., 5.], [5., 5.], [9., 5.]])
+        polygon = Polygon([(0, 0), (10, 0), (10, 10), (0, 10)])
+        result = solve_laguerre_power_diagram(
+            sites, anchors, [30., 40., 30.], 1.0, site_polygon=polygon,
+        )
+        self.assertTrue(result["success"])
+        self.assertAlmostEqual(sum(result["actual_areas"]), polygon.area, places=4)
+        self.assertLess(max(abs(x) for x in result["area_error"]), 1.0)
+
+
+    @unittest.skipUnless(importlib.util.find_spec("scipy"), "SciPy unavailable")
+    def test_hotel_rooms_satisfy_deluxe_ratio_and_frontage(self):
+        from layout_solvers import optimize_hotel_typical_floor
+        hotel = optimize_hotel_typical_floor([12, 12], min_deluxe_ratio=.25, min_rooms=4)
+        self.assertTrue(hotel["success"])
+        self.assertGreaterEqual(hotel["deluxe_ratio"], .25)
+        self.assertTrue(all(room["frontage_m"] > 0 for room in hotel["rooms"]))
+
+    @unittest.skipUnless(importlib.util.find_spec("scipy"), "SciPy unavailable")
+    def test_library_assignment_satisfies_daylight_and_default_neighbor_grade(self):
+        import numpy as np
+        from layout_solvers import optimize_library_acoustic_daylight
+        daylight = np.array([[3, 3, 3], [3, 0, 3], [3, 3, 3]])
+        levels = {"reading": 0, "buffer": 1, "stacks": 2}
+        result = optimize_library_acoustic_daylight(
+            daylight, {"reading": 4, "buffer": 4, "stacks": 1}, levels,
+            min_daylight={"reading": 3}, max_daylight={"stacks": 1},
+        )
+        self.assertTrue(result["success"])
+        assignment = result["assignment"]
+        self.assertEqual(result["counts"], {"reading": 4, "buffer": 4, "stacks": 1})
+        self.assertTrue(np.all(daylight[assignment == "reading"] >= 3))
+        self.assertTrue(np.all(daylight[assignment == "stacks"] <= 1))
+        grade = np.vectorize(levels.__getitem__)(assignment)
+        self.assertTrue(np.all(np.abs(np.diff(grade, axis=0)) <= 1))
+        self.assertTrue(np.all(np.abs(np.diff(grade, axis=1)) <= 1))
+
+    @unittest.skipUnless(importlib.util.find_spec("scipy"), "SciPy unavailable")
+    def test_library_infeasible_acoustic_adjacency_fails(self):
+        import numpy as np
+        from layout_solvers import optimize_library_acoustic_daylight
+        result = optimize_library_acoustic_daylight(
+            np.ones((1, 2)), {"quiet": 1, "active": 1}, {"quiet": 0, "active": 2},
+        )
+        self.assertFalse(result["success"])
+
+    @unittest.skipUnless(importlib.util.find_spec("scipy"), "SciPy unavailable")
+    def test_shapeop_planarization_preserves_fixed_boundary(self):
+        import numpy as np
+        from layout_solvers import planarize_pq_shapeop
+        vertices = np.array([[0., 0., 0.], [1., 0., 0.], [1., 1., .2], [0., 1., 0.]])
+        from layout_solvers import quad_planarity_warp_mm
+        original_warp = quad_planarity_warp_mm(vertices, [[0, 1, 2, 3]]).max()
+        result = planarize_pq_shapeop(vertices, [[0, 1, 2, 3]], fixed_set=[0, 1, 3])
+        self.assertLess(result["max_warp_mm"], original_warp)
+        np.testing.assert_array_equal(result["vertices"][[0, 1, 3]], vertices[[0, 1, 3]])
+
+    def test_auto_quads_parses_positive_integers_and_preserves_order(self):
+        import argparse
+        from surfacecraft_cli import parse_quads_ladder
+        self.assertEqual(parse_quads_ladder("80,36,64"), [80, 36, 64])
+        for value in ("36,0,80", "x,36", ""):
+            with self.subTest(value=value), self.assertRaises(argparse.ArgumentTypeError):
+                parse_quads_ladder(value)
+
+    def test_autosurface_ladder_stops_after_second_attempt_passes(self):
+        from unittest.mock import patch
+        import surfacecraft_cli
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            source, cli = root / "roof.obj", root / "surfacecraft.exe"
+            source.write_text("fixture", encoding="ascii")
+            cli.write_text("fixture", encoding="ascii")
+            calls = []
+            def attempt(src, output, executable, quads, thickness, timeout, *, keep_unqualified=False):
+                calls.append(quads)
+                output.mkdir()
+                (output / ("roof.step" if quads == 64 else "unqualified_roof.step")).write_text("STEP")
+                return {"passed": quads == 64, "step_sheet_max_abs_mm": 8.0 if quads == 36 else 4.0,
+                        "measured_vertices": 20}
+            with patch.object(surfacecraft_cli, "run_autosurface", side_effect=attempt):
+                result = surfacecraft_cli.run_autosurface_ladder(
+                    source, root / "out", cli, [36, 64, 80], 350, 1.0,
+                )
+            self.assertTrue(result["passed"])
+            self.assertEqual(calls, [36, 64])
+            self.assertEqual([x["target_quads"] for x in result["attempts"]], [36, 64])
+            self.assertEqual(result["selected_target_quads"], 64)
+            self.assertTrue((root / "out" / "roof.step").is_file())
+
+    def test_autosurface_ladder_all_fail_keeps_best_unqualified_only(self):
+        from unittest.mock import patch
+        import surfacecraft_cli
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            source, cli = root / "roof.obj", root / "surfacecraft.exe"
+            source.write_text("fixture", encoding="ascii")
+            cli.write_text("fixture", encoding="ascii")
+            def attempt(src, output, executable, quads, thickness, timeout, *, keep_unqualified=False):
+                output.mkdir()
+                (output / "unqualified_roof.step").write_text(str(quads))
+                return {"passed": False, "step_sheet_max_abs_mm": float(100 - quads),
+                        "measured_vertices": 20}
+            with patch.object(surfacecraft_cli, "run_autosurface", side_effect=attempt):
+                result = surfacecraft_cli.run_autosurface_ladder(
+                    source, root / "out", cli, [36, 64], 350, 1.0,
+                )
+            self.assertFalse(result["passed"])
+            self.assertEqual(result["selected_target_quads"], 64)
+            self.assertTrue((root / "out" / "best_unqualified.step").is_file())
+            self.assertFalse((root / "out" / "roof.step").exists())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

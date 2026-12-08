@@ -32,13 +32,127 @@ Units: metres (m).
 
 from __future__ import annotations
 
+import heapq
 import math
+from operator import index
 from dataclasses import dataclass
 from typing import List, Optional, Sequence, Tuple
 
 import numpy as np
 
 EPS = 1e-6
+
+
+def verify_egress_dijkstra(walkable_mask, exits_rc, res_m=0.5, limit_m=30.0):
+    """Measure shortest paths to any exit over eight neighbours of a metre grid.
+
+    Every walkable cell is checked. Blocked cells return NaN, and unreachable
+    walkable cells return infinity and cause failure.
+    """
+    if not math.isfinite(res_m) or res_m <= 0 or not math.isfinite(limit_m) or limit_m < 0:
+        raise ValueError("Raster resolution must be positive and the travel limit nonnegative")
+    walkable = np.asarray(walkable_mask, dtype=bool)
+    if walkable.ndim != 2 or not walkable.any():
+        raise ValueError("Provide a two-dimensional mask with walkable cells")
+    nrows, ncols = walkable.shape
+    distances = np.where(walkable, np.inf, np.nan)
+    queue = []
+    for r, c in exits_rc:
+        r, c = index(r), index(c)
+        if not (0 <= r < nrows and 0 <= c < ncols and walkable[r, c]):
+            raise ValueError(f"Exit {(r, c)} is outside the walkable mask")
+        if distances[r, c] != 0:
+            distances[r, c] = 0
+            heapq.heappush(queue, (0, r, c))
+
+    moves = [(dr, dc, res_m * math.hypot(dr, dc))
+             for dr in (-1, 0, 1) for dc in (-1, 0, 1) if dr or dc]
+    while queue:
+        distance, r, c = heapq.heappop(queue)
+        if distance > distances[r, c]:
+            continue
+        for dr, dc, step in moves:
+            nr, nc = r + dr, c + dc
+            if not (0 <= nr < nrows and 0 <= nc < ncols and walkable[nr, nc]):
+                continue
+            if dr and dc and not (walkable[nr, c] and walkable[r, nc]):
+                continue
+            candidate = distance + step
+            if candidate < distances[nr, nc]:
+                distances[nr, nc] = candidate
+                heapq.heappush(queue, (candidate, nr, nc))
+
+    travel = distances[walkable]
+    maximum = float(travel.max())
+    p95_index = math.ceil(0.95 * travel.size) - 1
+    return {
+        "max_travel_m": maximum,
+        "p95_travel_m": float(np.partition(travel, p95_index)[p95_index]),
+        "mean_travel_m": float(travel.mean()),
+        "limit_m": float(limit_m),
+        "passed": maximum <= limit_m + 1e-9,
+        "unreachable_cells": int(np.isinf(travel).sum()),
+        "distance_field_m": distances,
+    }
+
+
+def _polygon_raster(ring, x, y, half_cell):
+    """Ray-cast cell centres and mark cells whose interiors meet a ring edge."""
+    ring = np.asarray(ring, dtype=float)
+    if ring.ndim != 2 or ring.shape[1] != 2 or len(ring) < 3 or not np.isfinite(ring).all():
+        raise ValueError("Provide finite XY polygon rings with at least three points")
+    grid_shape = (y.size, x.size)
+    inside = np.zeros(grid_shape, dtype=bool)
+    crossed = np.zeros(grid_shape, dtype=bool)
+    # Shrink the test box slightly so a grid-aligned wall edge can lie on a cell border.
+    half = half_cell * (1 - 1e-9)
+    for (x0, y0), (x1, y1) in zip(ring, np.roll(ring, -1, axis=0)):
+        dx, dy = x1 - x0, y1 - y0
+        if dy != 0:
+            inside ^= ((y0 > y) != (y1 > y)) & (x < x0 + (y - y0) * dx / dy)
+        # Separating axes for a segment and an axis-aligned cell.
+        if dx or dy:
+            x_near = (x + half > min(x0, x1)) & (x - half < max(x0, x1))
+            y_near = (y + half > min(y0, y1)) & (y - half < max(y0, y1))
+            crossed |= x_near & y_near & (
+                np.abs((x - x0) * dy - (y - y0) * dx) < half * (abs(dx) + abs(dy))
+            )
+    return inside, crossed
+
+
+def verify_egress_floor(floor_xy, blocked_polygons, exits_xy, *, limit_m, res_m=0.5):
+    """Rasterize metre XY rings, then measure travel from the exit cells.
+
+    Rows increase along +Y, columns along +X. The origin is the lower-left
+    cell corner. Put exit points on the walkable side of the opening.
+    """
+    if not np.isfinite(res_m) or res_m <= 0:
+        raise ValueError("Raster resolution must be positive")
+    floor = np.asarray(floor_xy, dtype=float)
+    if floor.ndim != 2 or floor.shape[1] != 2 or len(floor) < 3 or not np.isfinite(floor).all():
+        raise ValueError("Provide a finite floor XY ring with at least three points")
+    origin = floor.min(axis=0)
+    nx, ny = np.ceil((floor.max(axis=0) - origin) / res_m).astype(int)
+    x = origin[0] + (np.arange(nx)[None, :] + 0.5) * res_m
+    y = origin[1] + (np.arange(ny)[:, None] + 0.5) * res_m
+    inside, crossed = _polygon_raster(floor, x, y, res_m / 2)
+    walkable = inside & ~crossed
+    for polygon in blocked_polygons:
+        inside, crossed = _polygon_raster(polygon, x, y, res_m / 2)
+        walkable &= ~(inside | crossed)
+    exits_rc = []
+    for ex, ey in exits_xy:
+        adjacent = (np.abs(x - ex) <= res_m / 2 + 1e-9) & (np.abs(y - ey) <= res_m / 2 + 1e-9)
+        cells = np.argwhere(adjacent & walkable)
+        if not len(cells):
+            raise ValueError(f"Exit {(ex, ey)} has no walkable cell. Refine the grid or check the opening.")
+        exits_rc.extend(map(tuple, cells))
+    return {
+        **verify_egress_dijkstra(walkable, exits_rc, res_m=res_m, limit_m=limit_m),
+        "walkable_mask": walkable,
+        "origin_xy_m": tuple(map(float, origin)),
+        "res_m": res_m,
+    }
 
 
 # ---------------------------------------------------------------------------

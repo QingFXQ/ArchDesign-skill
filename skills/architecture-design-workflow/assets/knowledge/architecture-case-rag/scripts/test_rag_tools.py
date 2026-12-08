@@ -34,7 +34,7 @@ build_index = load_module("build_index")
 search_cases = load_module("search_cases")
 semantic_index = load_module("semantic_index")
 validate_case = load_module("validate_case")
-rerank_cases = load_module("rerank_cases")
+rerank_cases = importlib.import_module("rerank_cases")
 audit_case_quality = load_module("audit_case_quality")
 
 
@@ -579,8 +579,9 @@ class RerankTests(unittest.TestCase):
                     {"response": json.dumps([{**complete, "limitations": None}])})
         for payload in payloads:
             stream = BytesIO(json.dumps(payload).encode("utf-8"))
-            with self.subTest(payload=payload), patch.object(rerank_cases, "urlopen", return_value=stream):
+            with self.subTest(payload=payload), patch.object(rerank_cases, "urlopen", return_value=stream) as request:
                 results, message = search_cases.rerank_with_fallback("剖面", candidates)
+                request.assert_called_once()
                 self.assertEqual(results, candidates)
                 self.assertIsNotNone(message)
 
