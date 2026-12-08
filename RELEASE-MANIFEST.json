@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-07T16:42:49+00:00",
-  "source_head": "8e192617397ab80a4bac35024d7db24f118d9e47",
+  "built_at": "2026-12-08T04:01:21+00:00",
+  "source_head": "46568c1e64f14ecce23d0bda18874d64bd80b575",
   "files": [
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
@@ -870,8 +870,8 @@
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/scripts/test_rag_tools.py",
-      "bytes": 28496,
-      "sha256": "7422ed75d6c491124e3d79310878aceee1f92b14bf8bba0e714503de17eb6270"
+      "bytes": 28564,
+      "sha256": "a61194379556e80688c213cd6deffc4fe5a8d54b19b1d7d4d89babd62411e4e1"
     },
     {
       "path": "skills/architecture-design-workflow/assets/knowledge/architecture-case-rag/scripts/validate_case.py",
@@ -977,6 +977,11 @@
       "path": "skills/architecture-design-workflow/references/knowledge/README.md",
       "bytes": 1242,
       "sha256": "ae839f256cf13d61f111bebd30d84612058862363ffc973b648d4c569269c985"
+    },
+    {
+      "path": "skills/architecture-design-workflow/references/layout-solvers.md",
+      "bytes": 3206,
+      "sha256": "5e1795aaba0cc107bdc0b101de37960733ef8acb3d6ef1bc72e241b592c6b6a7"
     },
     {
       "path": "skills/architecture-design-workflow/references/library.md",
@@ -1175,8 +1180,8 @@
     },
     {
       "path": "skills/architecture-design-workflow/references/production.md",
-      "bytes": 15705,
-      "sha256": "58c2cf85b17c98db214e638ff60b916bde032ec0b6b639fa23c4f8634131b359"
+      "bytes": 15608,
+      "sha256": "3210a9447dd8e995ce194d79b9b7e885900e1ff1b93adb10558ada9127789283"
     },
     {
       "path": "skills/architecture-design-workflow/references/project-state.md",
@@ -1310,13 +1315,13 @@
     },
     {
       "path": "skills/architecture-design-workflow/references/structural-construction-qa.md",
-      "bytes": 2712,
-      "sha256": "336527cd3d0043d1fdfce8a1ef926d62fca6c7e02234590f373ddd88a5147347"
+      "bytes": 4073,
+      "sha256": "895cd0ac5c46d271e090807bfc462901d5618a3c778749ef503d7000ecf11e8f"
     },
     {
       "path": "skills/architecture-design-workflow/references/TOOLS.md",
-      "bytes": 4194,
-      "sha256": "3fbe98dad5061bea6781220ab237e42a5c7a4acdb3b7e1248475be86cb7576cc"
+      "bytes": 4833,
+      "sha256": "b2d10265737037d1a6a80553ca289b1702a37e8cfaa3068124c93b5ead62fccd"
     },
     {
       "path": "skills/architecture-design-workflow/references/verification.md",
@@ -1330,8 +1335,8 @@
     },
     {
       "path": "skills/architecture-design-workflow/scripts/arch_geom_helpers.py",
-      "bytes": 15737,
-      "sha256": "a14240ca5ba84a1b584c856703f303d4ab04d5b4c90ddd6401c3526dcb0da78f"
+      "bytes": 20930,
+      "sha256": "fd0ee573f71bc632e872f91c6069ef143633cefb0d03ff8d1f2118cbeb803ae1"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/blender_freeform.py",
@@ -1379,6 +1384,11 @@
       "sha256": "fa560255893e9ca6cba96f99cad4a918bf7250f1dacd140f3d6832b83a609f0c"
     },
     {
+      "path": "skills/architecture-design-workflow/scripts/layout_solvers.py",
+      "bytes": 16061,
+      "sha256": "0b647af9c1bf0986c1c0602f090fdad6e10cc630dc68f55f765f42b4c271d470"
+    },
+    {
       "path": "skills/architecture-design-workflow/scripts/project.py",
       "bytes": 27850,
       "sha256": "5b345c36580f2892a3cd747bcd6cac0c09e49fee2f8c1a6251973e62ebb2728f"
@@ -1415,13 +1425,13 @@
     },
     {
       "path": "skills/architecture-design-workflow/scripts/surfacecraft_cli.py",
-      "bytes": 9301,
-      "sha256": "d82312f01d9fb6a9bb9b8e62fae91542ca12218db362cea6cef432fa68059e53"
+      "bytes": 14082,
+      "sha256": "677bcbbc21c7d1162e8fe8422d236ce0e488e73b66b2b5fce5b8f2e100342762"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/test_design.py",
-      "bytes": 21099,
-      "sha256": "26dcdb3f82ec318ea2421fab0cc5f1c34e206f60767eb908c98c0ea435d890df"
+      "bytes": 28747,
+      "sha256": "7bc946a1c37b3d65f87eec6b882c724bcaf688f83d9551887a680af5305df577"
     },
     {
       "path": "skills/architecture-design-workflow/scripts/test_tools.py",
@@ -1474,5 +1484,5 @@
     "scripts/check_external_links.py",
     "skills/architecture-design-workflow/assets/history/"
   ],
-  "total_bytes": 47195315
+  "total_bytes": 47234175
 }
