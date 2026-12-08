@@ -9,7 +9,8 @@
 | 原生族库 | `scripts/resources.py revit --query ... --revit 实际年份` | 外部工具查询结果和类型/文件 | 未绑定数据库或查询器明确失败；不静默创建空库 |
 | CAD | 环境提供的连接或宿主脚本；文档路径、单位、图层、块、坐标 | DWG重开、图层/块与尺寸查询、PDF视觉对照 | 不以SVG冒充DWG；无宿主时标记未验证 |
 | Revit | 已连接时优先用 pyRevit 7.0+ Agent Runtime，核对活动文档、宿主年版、恢复点和写入范围 | 批量事务脚本在 Revit 预览并确认，提交后回读对象和参数，复查平剖三维 | Pending/超时先查事务和模态，有限诊断，确认结果后再决定是否重试 |
-| Blender | 本机 Blender CLI 批处理；按当前连接局部查询、取景或交互。见[建模与自动化](production.md) | 核实模、关键尺寸和保存重开；按问题显示所需视图 | 保留源文件，仅复查受影响的对象或文件后再重试 |
+| Blender 体量/雕刻/联动 | `scripts/blender_massing.py`、`scripts/blender_sculpt.py`、`scripts/blender_arch_linkage.py`、`scripts/blender_freeform.py`（后台单次 JSON 批处理） | 返回 `@@JSON@@` 摘要、冻结锚点零漂移、保存重开及固定机位视图核查。见[自由形态与雕刻](freeform-geometry.md) | 保留源文件，按失败步骤核查对象名、顶点组与修改器堆叠后重试 |
+| 参考图建模与表现自动化 | `scripts/blender_reference_edit.py`、`scripts/blender_arch_viz.py`、`scripts/render_study.py`、`scripts/visual_effect_check.py` | 输出剪影 IoU/双基线报告、白模/材质视图及 Depth/Normal/LineArt 控制通道。见[参考图编辑](reference-driven-modeling.md)与[表现自动化](arch-viz-automation.md) | `compare` 与 `visual_effect_check.py` 可离线运行；Blender 通道渲染需在目标版本核对输出图像 |
 | SurfaceCraft（可选） | `python scripts/surfacecraft_cli.py roof_m.obj 新输出目录 --auto-quads 36,64,80`。可指定 `--cli 路径`，省略阶梯时默认单跑 36 档 | 输入未加厚的米制屋盖表面，脚本统一乘 1,000，首档满足 STEP 回读最大偏差 ≤ 5 mm、全样本覆盖与单个实体时交付 `roof.step` | `report.json` 记录逐档结果。全档失败时退出码为 2，已有的最佳拟合存为 `best_unqualified.step` 供排查 |
 | 疏散距离与公建方案计算 | 按消防复核、异形场地分区、酒店排房、图书馆分区或 PQ 分板需求调用。见[疏散距离](structural-construction-qa.md#栅格疏散距离)和[求解器示例](layout-solvers.md) | 输出距离场、分区多边形、房间模数位置、功能格网或可编辑面板网格 | 按项目限值及实际平剖、流线和构造复核 |
 | PDF/排版 | `scripts/check_layout.py layout.json --pdf boards.pdf` | 实际纸幅、边界、比例和碰撞报告，整板查看 | 自动报告不证明美感与字体完整 |
