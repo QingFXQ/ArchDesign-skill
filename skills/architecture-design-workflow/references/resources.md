@@ -19,7 +19,7 @@ Skill 自带案例索引和方法资料；外部案例库、工程资料、Revit
 | Revit 族或项目资源 | `python -X utf8 scripts/resources.py revit --query "窗" --asset-kind family --revit 2021` | 使用当前宿主的实际年份；选中后再查看类型信息，并在宿主里验证。RFT 是族样板，不是可直接载入的族。 |
 | 展板构图与图面关系 | `python -X utf8 scripts/cases.py --query "竖向 景观 爆炸"` | 查看案例目录可用的整页图像，用当前项目的真实图件按实际纸幅试排。 |
 
-排版目录依次取 `--catalog`、环境变量 `ARCH_LAYOUT_CATALOG`、本机配置的 `layout_catalog`。排版查询列出匹配图像的路径。加 `--contact layout-review.jpg` 可另存图像对照。先看整页的主图位置和图组对应，再打开原图看比例、标注和局部。案例目录也可能包含截取的细节图，应确认哪张是完整展板。
+排版目录依次取 `--catalog`、环境变量 `ARCH_LAYOUT_CATALOG`、本机配置的 `layout_catalog` 和[随附排版案例索引](../assets/knowledge/layout-cases/README.md)。随附索引返回来源入口和构图笔记。配置本地图像目录后，可加 `--contact layout-review.jpg` 保存整图对照。先看主图位置和图组对应，再打开原图核比例、标注、细节与展板完整性。
 
 `design` 的 `auto` 优先用语义检索，语义后端运行失败时尝试词检索。默认模式返回空结果时，换一组关键词或手动查类型、场地与策略标签。无需语义服务时直接用 `lexical`。更多用法见[案例检索](RAG.md)。
 

@@ -1,4 +1,4 @@
-"""Read a local board catalog and build uncropped visual comparisons, without editing it."""
+"""Search the bundled or local board catalog and compare available local images."""
 import argparse
 import json
 import os
@@ -19,7 +19,7 @@ def catalog_path(explicit=None):
         if value:
             p = Path(value).expanduser()
             return (p if p.is_absolute() else cfg.parent/p).resolve()
-    raise ValueError('No catalog configured; use --catalog or local architecture-resources.json')
+    return Path(__file__).resolve().parents[1] / 'assets/knowledge/layout-cases/cases.json'
 
 
 def load_cases(path):
@@ -155,6 +155,8 @@ def main():
                 'format_claim': c.get('format', 'unknown'), 'format_evidence': c.get('format_evidence', ''),
                 'complete_set_claim': c.get('complete_set'), 'images': [str(p) for p in images],
                 'missing_images': [str(p) for p in images if not p.is_file()],
+                'source_links': c.get('source_links', []),
+                'source_search_url': c.get('source_search_url'),
                 'borrow_notes': c.get('borrow', c.get('lesson', [])),
                 'limitations': c.get('avoid', c.get('limits', [])),
                 'review': 'Read catalog claim; visual approval still requires opening actual images'})

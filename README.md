@@ -37,6 +37,7 @@ Revit、CAD 或 Blender 的连接由运行环境提供。使用宿主功能时�
 ## 专业资料与发行
 
 - [内部专业资料索引](skills/architecture-design-workflow/references/library.md)
+- [建筑展板排版目录](skills/architecture-design-workflow/assets/knowledge/layout-cases/README.md) · [在线浏览](https://qingfxq.github.io/ArchDesign-skill/layout-cases/) · [HTML 源码](docs/layout-cases/index.html)
 - [发行说明](docs/release.md)、[许可选择](docs/licensing.md)、[社区配置现状](docs/community-setup.md)
 
 历史工程、迁移过程和验证记录由维护者私下归档。向社区贡献前确认有权公开相关图纸与资料。
