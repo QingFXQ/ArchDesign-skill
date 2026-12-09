@@ -17,7 +17,7 @@
 
 案例语料（128 条中文摘要 + 来源链接 + 检索索引）随发行版提供，图片仅保留外链，不转载原文或图片本体。
 
-另含 [261 组建筑展板排版索引](../skills/architecture-design-workflow/assets/knowledge/layout-cases/README.md) 和 [HTML 浏览页](layout-cases/index.html)。收录图面分类、构图笔记和发布来源，展板原图由原发布方提供。
+另含 [261 组建筑展板排版索引](../skills/architecture-design-workflow/assets/knowledge/layout-cases/README.md) 和 [HTML 图库](layout-cases/index.html)。图库提供 1,135 张参考图的缩略图和原尺寸图片，保留构图笔记和发布来源。
 
 ## 不包含什么
 
